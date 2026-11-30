@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ATAG - Workspace Operacional</title>
-    
+    <title>ATAG - Central de Módulos</title>
+
     <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#0F172A">
+    <meta name="theme-color" content="#0B0F19">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ATAG Portal">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -16,39 +21,57 @@
             theme: {
                 extend: {
                     fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: { atag: { red: '#E53E3E', bg: '#0F172A', card: 'rgba(30, 41, 59, 0.92)', border: '#334155', accent: '#38BDF8' } }
+                    colors: {
+                        atag: {
+                            red: '#E53E3E',
+                            redDark: '#9B2C2C',
+                            bg: '#0B0F19',
+                            card: 'rgba(30, 41, 59, 0.88)',
+                            border: '#334155',
+                            accent: '#38BDF8',
+                            success: '#22C55E',
+                            warning: '#F59E0B'
+                        }
+                    }
                 }
             }
-        }
+        };
     </script>
+
     <style>
-        body { 
-            background-color: #0B0F19; 
-            color: #F8FAFC; 
-            min-height: 100vh; 
+        body {
+            background-color: #0B0F19;
+            color: #F8FAFC;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
             position: relative;
+            min-height: 100vh;
             overflow-x: hidden;
         }
 
-        /* LUZ RADIAL INDUSTRIAL DE FUNDO (AZUL E VERMELHO ATAG) */
         body::after {
             content: "";
             position: fixed;
-            top: 50%; left: 50%;
+            top: 50%;
+            left: 50%;
             transform: translate(-50%, -50%);
-            width: 90vw; height: 90vh;
-            max-width: 800px; max-height: 800px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(229, 62, 62, 0.05) 45%, transparent 70%);
+            width: 90vw;
+            height: 90vh;
+            max-width: 900px;
+            max-height: 900px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, rgba(229, 62, 62, 0.04) 45%, transparent 70%);
             pointer-events: none;
             z-index: 0;
         }
 
-        /* FUNDO D'ÁGUA CENTRALIZADO */
         body::before {
             content: "";
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background-image: url('atag_logo.png');
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('./atag_logo.png');
             background-repeat: no-repeat;
             background-position: center center;
             background-size: contain;
@@ -57,247 +80,287 @@
             z-index: 0;
         }
 
-        /* GLASSMORPHISM COM BORDA DE LUZ SUPERIOR */
-        .glass-card { 
-            background-color: rgba(30, 41, 59, 0.85); 
-            backdrop-filter: blur(16px); 
+        .glass-card {
+            background-color: rgba(30, 41, 59, 0.88);
+            backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            position: relative; 
-            z-index: 10; 
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        /* ANIMAÇÃO DE ENTRADA ESCALONADA (FADE-IN STAGGERED) */
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
+        .module-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.25);
         }
-        .animate-header { animation: fadeInUp 0.4s ease-out forwards; }
-        .animate-title { animation: fadeInUp 0.5s ease-out 0.1s forwards; opacity: 0; }
-        .animate-cards { animation: fadeInUp 0.6s ease-out 0.2s forwards; opacity: 0; }
-        .animate-footer { animation: fadeInUp 0.7s ease-out 0.3s forwards; opacity: 0; }
 
-        /* BRILHO SUTIL NOS CARDS NO HOVER (GLOW) */
-        .card-coletor:hover {
-            border-color: rgba(229, 62, 62, 0.6);
-            box-shadow: 0 12px 30px rgba(229, 62, 62, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
-            transform: translateY(-4px);
+        .atag-logo-glow {
+            filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.25));
         }
-        .card-followup:hover {
-            border-color: rgba(56, 189, 248, 0.6);
-            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
-            transform: translateY(-4px);
+
+        input:focus {
+            border-color: #38BDF8 !important;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important;
+            outline: none;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between p-4 relative z-10">
+<body class="min-h-screen flex flex-col justify-between antialiased relative z-10">
 
-    <!-- CABEÇALHO COM ANIMAÇÃO -->
-    <header class="max-w-2xl w-full mx-auto flex items-center justify-between py-4 border-b border-slate-800 relative z-10 animate-header">
-        <div class="flex items-center gap-3">
-            <img src="atag_logo.png" alt="Logo ATAG" class="h-9 w-9 rounded-lg object-cover border border-slate-700 shadow">
-            <div>
-                <h1 class="text-xs sm:text-sm font-black text-white uppercase tracking-wider leading-tight">ATAG Distribuidora</h1>
-                <p class="text-[10px] sm:text-[11px] text-gray-400 font-medium">Portal de Sistemas Operacionais | Dourados - MS</p>
+    <!-- HEADER -->
+    <header class="glass-card border-b border-atag-border p-3.5 px-4 sticky top-0 z-30 shadow-xl">
+        <div class="max-w-5xl mx-auto flex justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <img src="./atag_logo.png" alt="Logo ATAG" class="h-9 w-auto atag-logo-glow object-contain">
+                <div>
+                    <h1 class="text-xs sm:text-sm font-black text-white uppercase tracking-wider leading-tight">
+                        ATAG Distribuidora
+                    </h1>
+                    <p class="text-[11px] text-gray-400 font-medium">
+                        Central Operacional • Dourados - MS
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <div id="admin-badge" class="hidden items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] px-2.5 py-1 rounded-full font-bold">
+                    <i class="fa-solid fa-shield-check text-emerald-400"></i>
+                    <span>ADMIN ATIVO</span>
+                </div>
+
+                <button id="btn-auth-toggle" onclick="abrirOuSairAdmin()" class="bg-slate-800 hover:bg-slate-700 text-gray-200 border border-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95">
+                    <i id="icon-auth-toggle" class="fa-solid fa-lock text-atag-accent"></i>
+                    <span id="text-auth-toggle">Modo Admin</span>
+                </button>
             </div>
         </div>
-        <button onclick="abrirModalLogin()" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-atag-accent text-xs font-bold px-3 py-2 rounded-xl transition-all shadow flex items-center gap-1.5 flex-shrink-0">
-            <i class="fa-solid fa-lock"></i>
-            <span class="hidden sm:inline">Modo Administrador</span>
-        </button>
     </header>
 
-    <!-- CONTEÚDO PRINCIPAL COM SAUDAÇÃO E CLIMA AUTOMÁTICO -->
-    <main class="flex-1 max-w-2xl w-full mx-auto flex flex-col justify-center items-center my-8 gap-6 relative z-10">
-        <div class="text-center max-w-lg px-2 animate-title flex flex-col items-center gap-2">
-            <!-- Badge de Saudação Dinâmica -->
-            <div id="saudacao-dinamica" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-atag-accent text-[11px] font-bold uppercase tracking-wider shadow">
-                <i class="fa-solid fa-spinner fa-spin"></i> Carregando saudação...
-            </div>
-            
-            <!-- Badge de Clima em Tempo Real -->
-            <div id="clima-dinamico" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-gray-300 text-[11px] font-medium shadow transition-all">
-                <i class="fa-solid fa-cloud-sun text-amber-400"></i> <span id="texto-clima">Obtendo clima local...</span>
-            </div>
-
-            <h2 class="text-xl md:text-2xl font-black text-white uppercase tracking-wide mt-2">Módulos Operacionais</h2>
-            <p class="text-xs text-gray-400 mt-0.5">Por padrão, os sistemas abrem em <b>Modo Consulta</b>. Para alterar registros, faça login como Administrador.</p>
+    <!-- MAIN -->
+    <main class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center gap-6 relative z-10">
+        <div class="text-center max-w-2xl mx-auto">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-atag-accent bg-sky-500/10 border border-sky-500/25 px-3 py-1 rounded-full mb-2">
+                <i class="fa-solid fa-layer-group"></i>
+                Selecione o Módulo
+            </span>
+            <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">
+                Gestão de Estoque e Cargas
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1">
+                Acesse o coletor industrial de endereçamento ou o acompanhamento de notas fiscais e transportadoras.
+            </p>
         </div>
 
-        <!-- CARDS DOS MÓDULOS -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full animate-cards">
-            <!-- Módulo Coletor -->
-            <a href="./coletor.html" class="glass-card card-coletor border border-slate-700/80 rounded-2xl p-6 flex flex-col gap-4 group cursor-pointer transition-all">
-                <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 rounded-xl bg-atag-red/20 border border-atag-red/40 flex items-center justify-center text-atag-red text-xl font-bold group-hover:scale-110 transition-transform">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <!-- MÓDULO 1: COLETOR -->
+            <a href="./coletor.html" class="glass-card module-card border border-slate-700/80 hover:border-atag-accent/60 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 group">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 text-atag-accent flex items-center justify-center text-xl shadow-inner">
                         <i class="fa-solid fa-barcode"></i>
                     </div>
-                    <i class="fa-solid fa-arrow-right text-slate-500 group-hover:text-atag-red group-hover:translate-x-1 transition-all"></i>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider bg-slate-900 text-gray-300 border border-slate-700 px-2.5 py-1 rounded-full">
+                        Estoque & Ruas
+                    </span>
                 </div>
+
                 <div>
-                    <h3 class="text-base font-extrabold text-white group-hover:text-atag-red transition-colors">Coletor de Locação</h3>
-                    <p class="text-xs text-gray-400 mt-1">Consulta de posições, ruas e estoque em tempo real.</p>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-atag-accent transition-colors">
+                        Coletor Industrial
+                    </h3>
+                    <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+                        Leitura de códigos de barras por câmera ou bipagem, validação de ruas e posições, foto em cache e consulta em tempo real.
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-slate-700/60 text-xs font-bold text-atag-accent">
+                    <span>Abrir Coletor</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
                 </div>
             </a>
 
-            <!-- Módulo Follow-up -->
-            <a href="./followup.html" class="glass-card card-followup border border-slate-700/80 rounded-2xl p-6 flex flex-col gap-4 group cursor-pointer transition-all">
-                <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 rounded-xl bg-atag-accent/20 border border-atag-accent/40 flex items-center justify-center text-atag-accent text-xl font-bold group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-truck-ramp-box"></i>
+            <!-- MÓDULO 2: FOLLOW-UP -->
+            <a href="./followup.html" class="glass-card module-card border border-slate-700/80 hover:border-emerald-400/60 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 group">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl shadow-inner">
+                        <i class="fa-solid fa-truck-fast"></i>
                     </div>
-                    <i class="fa-solid fa-arrow-right text-slate-500 group-hover:text-atag-accent group-hover:translate-x-1 transition-all"></i>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider bg-slate-900 text-gray-300 border border-slate-700 px-2.5 py-1 rounded-full">
+                        Logística & NFs
+                    </span>
                 </div>
+
                 <div>
-                    <h3 class="text-base font-extrabold text-white group-hover:text-atag-accent transition-colors">Follow-up de Cargas</h3>
-                    <p class="text-xs text-gray-400 mt-1">Consulta simplificada de NFs, fornecedores e previsões.</p>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-emerald-400 transition-colors">
+                        Follow-up de Cargas & Transportes
+                    </h3>
+                    <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+                        Controle de notas fiscais em trânsito, previsões de entrega, importação em lote, histórico de baixas e relatório A4.
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-slate-700/60 text-xs font-bold text-emerald-400">
+                    <span>Abrir Follow-up</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
                 </div>
             </a>
         </div>
     </main>
 
-    <!-- RODAPÉ COM VERSÃO -->
-    <footer class="max-w-2xl w-full mx-auto text-center py-2 text-[10px] text-gray-500 border-t border-slate-800/80 relative z-10 flex justify-between items-center px-2 animate-footer">
-        <span>ATAG Distribuidora de Auto Peças &copy; 2026 - Painel Operacional</span>
-        <span class="font-mono text-gray-400 bg-slate-900/90 px-2 py-0.5 rounded border border-slate-800">v2.6 Pro</span>
+    <!-- FOOTER -->
+    <footer class="glass-card border-t border-atag-border p-3 px-4 text-center text-[11px] text-gray-400 relative z-10">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <span>ATAG Distribuidora de Auto Peças • Sistema Operacional</span>
+            <span id="pwa-status-text" class="text-gray-500 font-medium">PWA Pronto</span>
+        </div>
     </footer>
 
-    <!-- MODAL DE LOGIN ADMIN -->
-    <div id="modal-login" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="glass-card border border-slate-700 rounded-xl w-full max-w-sm p-5 shadow-2xl flex flex-col gap-4">
-            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
-                <h3 class="text-xs font-bold text-white uppercase"><i class="fa-solid fa-shield-halved text-atag-accent mr-1"></i> Acesso Restrito</h3>
-                <button onclick="fecharModalLogin()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div class="flex flex-col gap-3">
-                <div>
-                    <label class="text-[10px] font-bold text-gray-400 uppercase">Usuário</label>
-                    <input type="text" id="login-user" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white mt-1">
+    <!-- MODAL LOGIN ADMIN (SEM SENHA HARDCODED NO FRONTEND) -->
+    <div id="modal-login-admin" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-card border border-atag-border rounded-2xl w-full max-w-sm p-5 shadow-2xl flex flex-col gap-4">
+            <div class="flex justify-between items-center border-b border-slate-700/80 pb-2.5">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-user-shield text-atag-accent text-base"></i>
+                    <h3 class="text-sm font-extrabold text-white uppercase tracking-wide">Acesso Administrativo</h3>
                 </div>
-                <div>
-                    <label class="text-[10px] font-bold text-gray-400 uppercase">Senha</label>
-                    <input type="password" id="login-pass" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white mt-1">
-                </div>
+                <button type="button" onclick="fecharModalAdmin()" class="text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
             </div>
-            <button onclick="realizarLogin()" class="bg-atag-accent text-slate-950 py-2.5 rounded-lg font-black text-xs uppercase shadow">Entrar como Admin</button>
+
+            <form onsubmit="validarAcessoAdmin(event)" class="flex flex-col gap-3">
+                <div>
+                    <label for="input-admin-senha" class="text-[11px] font-bold text-gray-400 uppercase block mb-1">
+                        Chave / Senha de Acesso
+                    </label>
+                    <input type="password" id="input-admin-senha" required autocomplete="current-password"
+                        placeholder="Digite a senha..."
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                </div>
+
+                <p id="erro-login-admin" class="hidden text-xs text-red-400 font-semibold bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2"></p>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="fecharModalAdmin()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-gray-300 py-2.5 rounded-xl text-xs font-bold uppercase">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="btn-confirmar-admin" class="flex-1 bg-atag-accent hover:bg-sky-400 text-slate-950 py-2.5 rounded-xl text-xs font-black uppercase shadow">
+                        Entrar
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
     <script>
-        // LÓGICA DE SAUDAÇÃO E CLIMA EM TEMPO REAL
-        window.addEventListener('DOMContentLoaded', () => {
-            // 1. Saudação Dinâmica por Horário
-            const hora = new Date().getHours();
-            let textoSaudacao = "Bem-vindo, Ataguiano";
-            let iconeSaudacao = "fa-hand";
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzQDDnTJjPoOSnEOT97bOazZURRjXWGk_VXAwwaNlzA3bP5lEKJ8FqJjiAe45ZM0zhQ/exec";
+        const ADMIN_SESSION_KEY = "atag_admin_session";
 
-            if (hora >= 5 && hora < 12) {
-                textoSaudacao = "Bom dia, Ataguiano";
-                iconeSaudacao = "fa-sun text-amber-400";
-            } else if (hora >= 12 && hora < 18) {
-                textoSaudacao = "Boa tarde, Ataguiano";
-                iconeSaudacao = "fa-cloud-sun text-sky-400";
-            } else {
-                textoSaudacao = "Boa noite, Ataguiano";
-                iconeSaudacao = "fa-moon text-indigo-400";
-            }
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js")
+                    .then(() => {
+                        const el = document.getElementById("pwa-status-text");
+                        if (el) el.innerText = "PWA Ativo • Cache Sincronizado";
+                    })
+                    .catch(() => {});
+            });
+        }
 
-            const badgeSaudacao = document.getElementById('saudacao-dinamica');
-            if (badgeSaudacao) {
-                badgeSaudacao.innerHTML = `<i class="fa-solid ${iconeSaudacao}"></i> <span>${textoSaudacao}</span>`;
-            }
-
-            // 2. Clima e Localização Automática (Geolocalização + Open-Meteo)
-            buscarClimaLocal();
-        });
-
-        async function buscarClimaLocal() {
-            const textoClimaEl = document.getElementById('texto-clima');
-            
-            // Fallback padrão caso o usuário negue a localização (assume Dourados/MS)
-            let lat = -22.2211;
-            let lon = -54.8056;
-            let nomeCidade = "Dourados - MS";
-
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    async (position) => {
-                        lat = position.coords.latitude;
-                        lon = position.coords.longitude;
-                        await carregarDadosClima(lat, lon);
-                    },
-                    async (error) => {
-                        // Se bloquear, usa Dourados como padrão por IP/Fallback
-                        await carregarDadosClima(lat, lon, nomeCidade);
-                    },
-                    { timeout: 5000 }
-                );
-            } else {
-                await carregarDadosClima(lat, lon, nomeCidade);
+        function isAdminAutenticado() {
+            try {
+                const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                return Boolean(parsed && parsed.autenticado && parsed.expiraEm > Date.now());
+            } catch (e) {
+                return false;
             }
         }
 
-        async function carregarDadosClima(lat, lon, cidadeForcada = null) {
-            const textoClimaEl = document.getElementById('texto-clima');
+        function atualizarEstadoAdminUI() {
+            const autenticado = isAdminAutenticado();
+            const badge = document.getElementById("admin-badge");
+            const btnText = document.getElementById("text-auth-toggle");
+            const btnIcon = document.getElementById("icon-auth-toggle");
+
+            if (autenticado) {
+                badge.classList.remove("hidden");
+                badge.classList.add("flex");
+                btnText.innerText = "Sair Admin";
+                btnIcon.className = "fa-solid fa-lock-open text-emerald-400";
+            } else {
+                sessionStorage.removeItem(ADMIN_SESSION_KEY);
+                badge.classList.add("hidden");
+                badge.classList.remove("flex");
+                btnText.innerText = "Modo Admin";
+                btnIcon.className = "fa-solid fa-lock text-atag-accent";
+            }
+        }
+
+        function abrirOuSairAdmin() {
+            if (isAdminAutenticado()) {
+                sessionStorage.removeItem(ADMIN_SESSION_KEY);
+                atualizarEstadoAdminUI();
+                return;
+            }
+            document.getElementById("input-admin-senha").value = "";
+            const erroEl = document.getElementById("erro-login-admin");
+            erroEl.classList.add("hidden");
+            erroEl.innerText = "";
+            document.getElementById("modal-login-admin").classList.remove("hidden");
+            setTimeout(() => document.getElementById("input-admin-senha").focus(), 50);
+        }
+
+        function fecharModalAdmin() {
+            document.getElementById("modal-login-admin").classList.add("hidden");
+        }
+
+        async function validarAcessoAdmin(event) {
+            event.preventDefault();
+            const senhaInput = document.getElementById("input-admin-senha");
+            const erroEl = document.getElementById("erro-login-admin");
+            const btnSubmit = document.getElementById("btn-confirmar-admin");
+            const senhaDigitada = senhaInput.value.trim();
+
+            if (!senhaDigitada) return;
+
+            btnSubmit.disabled = true;
+            btnSubmit.innerText = "Validando...";
+            erroEl.classList.add("hidden");
+
             try {
-                // Se não temos nome forçado, tenta descobrir a cidade pelas coordenadas via Nominatim (OpenStreetMap)
-                let nomeLocal = cidadeForcada;
-                if (!nomeLocal) {
-                    try {
-                        const resGeo = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10`);
-                        const dataGeo = await resGeo.json();
-                        if (dataGeo && dataGeo.address) {
-                            nomeLocal = dataGeo.address.city || dataGeo.address.town || dataGeo.address.municipality || "sua região";
-                        } else {
-                            nomeLocal = "sua região";
-                        }
-                    } catch(e) {
-                        nomeLocal = "sua região";
-                    }
-                }
+                const res = await fetch(WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "verifyAdmin",
+                        senha: senhaDigitada
+                    })
+                });
 
-                // Busca o clima atual na API Open-Meteo (Gratuita, sem chave)
-                const resWeather = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code`);
-                const dataWeather = await resWeather.json();
-
-                if (dataWeather && dataWeather.current) {
-                    const temp = Math.round(dataWeather.current.temperature_2m);
-                    const wcode = dataWeather.current.weather_code;
-                    
-                    let condicaoTexto = "Tempo limpo";
-                    let iconeClima = "fa-sun text-amber-400";
-
-                    // Tabela WMO Weather interpretation codes (Open-Meteo)
-                    if (wcode >= 1 && wcode <= 3) { condicaoTexto = "Parcialmente nublado"; iconeClima = "fa-cloud-sun text-sky-300"; }
-                    else if (wcode >= 45 && wcode <= 48) { condicaoTexto = "Neblina"; iconeClima = "fa-smog text-gray-400"; }
-                    else if (wcode >= 51 && wcode <= 67) { condicaoTexto = "Chuvoso"; iconeClima = "fa-cloud-rain text-blue-400"; }
-                    else if (wcode >= 71 && wcode <= 77) { condicaoTexto = "Neve"; iconeClima = "fa-snowflake text-white"; }
-                    else if (wcode >= 80 && wcode <= 99) { condicaoTexto = "Tempestade"; iconeClima = "fa-cloud-bolt text-amber-300"; }
-
-                    document.getElementById('clima-dinamico').innerHTML = `<i class="fa-solid ${iconeClima}"></i> <span>Hoje em <b>${nomeLocal}</b>: ${temp}°C, ${condicaoTexto}</span>`;
+                const data = await res.json();
+                if (data && data.authorized === true) {
+                    sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
+                        autenticado: true,
+                        expiraEm: Date.now() + (1000 * 60 * 60 * 8)
+                    }));
+                    atualizarEstadoAdminUI();
+                    fecharModalAdmin();
                 } else {
-                    textoClimaEl.innerText = "Clima indisponível no momento";
+                    erroEl.innerText = data && data.message ? data.message : "Senha inválida.";
+                    erroEl.classList.remove("hidden");
                 }
             } catch (err) {
-                textoClimaEl.innerText = "Clima atualizado localmente";
+                erroEl.innerText = "Não foi possível validar com o servidor no momento.";
+                erroEl.classList.remove("hidden");
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.innerText = "Entrar";
             }
         }
 
-        function abrirModalLogin() { document.getElementById('modal-login').classList.remove('hidden'); }
-        function fecharModalLogin() { document.getElementById('modal-login').classList.add('hidden'); }
-        function realizarLogin() {
-            const u = document.getElementById('login-user').value.trim();
-            const p = document.getElementById('login-pass').value.trim();
-            if (u === 'admin' && p === 'Wpe2ksilva@') {
-                localStorage.setItem('atag_admin', 'true');
-                alert('Login realizado com sucesso! Agora você tem permissão de alteração nos módulos.');
-                fecharModalLogin();
-                window.location.reload();
-            } else {
-                alert('Usuário ou senha incorretos.');
-            }
-        }
+        window.addEventListener("DOMContentLoaded", atualizarEstadoAdminUI);
     </script>
 </body>
 </html>
