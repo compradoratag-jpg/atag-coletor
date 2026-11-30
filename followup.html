@@ -25,9 +25,9 @@
                         atag: {
                             red: '#E53E3E',
                             redDark: '#9B2C2C',
-                            bg: '#0B0F19',
-                            card: 'rgba(30, 41, 59, 0.90)',
-                            border: '#334155',
+                            bg: '#090D16',
+                            card: 'rgba(17, 24, 39, 0.94)',
+                            border: '#1E293B',
                             accent: '#38BDF8',
                             success: '#22C55E',
                             warning: '#F59E0B'
@@ -40,7 +40,7 @@
 
     <style>
         body {
-            background-color: #0B0F19;
+            background-color: #090D16;
             color: #F8FAFC;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
@@ -60,18 +60,18 @@
             background-repeat: no-repeat;
             background-position: 68% center;
             background-size: 52% auto;
-            opacity: 0.05;
+            opacity: 0.04;
             pointer-events: none;
             z-index: 0;
         }
 
         .glass-card {
-            background-color: rgba(30, 41, 59, 0.90);
+            background-color: rgba(17, 24, 39, 0.94);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             position: relative;
             z-index: 10;
-            box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
         }
 
         .atag-logo-glow {
@@ -80,7 +80,7 @@
 
         input:focus, textarea:focus, select:focus {
             border-color: #38BDF8 !important;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22) !important;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
             outline: none;
         }
 
@@ -90,11 +90,11 @@
         }
 
         .animate-fade-in {
-            animation: fadeIn 0.2s ease-out forwards;
+            animation: fadeIn 0.16s ease-out forwards;
         }
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-track { background: #090D16; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
 
         @media print {
@@ -151,7 +151,7 @@
     <header class="glass-card border-b border-atag-border p-3 px-4 sticky top-0 z-40 shadow-xl flex flex-col lg:flex-row justify-between items-center gap-3 no-print">
         <div class="flex items-center justify-between w-full lg:w-auto">
             <div class="flex items-center gap-3">
-                <a href="./index.html" class="bg-slate-800 hover:bg-slate-700 text-atag-accent border border-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow">
+                <a href="./index.html" class="bg-slate-900 hover:bg-slate-800 text-atag-accent border border-slate-800 px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow">
                     <i class="fa-solid fa-arrow-left text-xs"></i>
                     <span class="hidden sm:inline">Módulos</span>
                 </a>
@@ -173,7 +173,7 @@
         </div>
 
         <!-- NAVEGAÇÃO PRINCIPAL -->
-        <nav class="flex items-center gap-1.5 bg-slate-900/95 p-1.5 rounded-xl border border-slate-800 w-full lg:w-auto justify-center">
+        <nav class="flex items-center gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800 w-full lg:w-auto justify-center">
             <button onclick="mudarAba('cargas')" id="nav-desk-cargas" class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40">
                 <i class="fa-solid fa-truck-fast mr-1"></i> Cargas
             </button>
@@ -187,19 +187,19 @@
 
         <!-- INDICADORES & STATUS DESKTOP -->
         <div class="hidden lg:flex items-center gap-2">
-            <button onclick="sincronizarTudo()" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-atag-accent px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer" title="Sincronizar dados com a planilha">
+            <button onclick="sincronizarTudo()" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 text-atag-accent px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer" title="Sincronizar dados com a planilha">
                 <i id="icon-sync" class="fa-solid fa-rotate text-xs"></i>
                 <span>Atualizar</span>
             </button>
-            <button onclick="filtrarPorEstatistica('transito')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Filtrar cargas em trânsito">
+            <button onclick="filtrarPorEstatistica('transito')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Filtrar cargas em trânsito">
                 <span class="text-[10px] font-bold text-gray-400 uppercase">Trânsito</span>
                 <span id="stat-transito" class="text-xs font-black text-amber-400">0</span>
             </button>
-            <button onclick="filtrarPorEstatistica('pendentes')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-red-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Filtrar cargas pendentes ou atrasadas">
+            <button onclick="filtrarPorEstatistica('pendentes')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-red-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Filtrar cargas pendentes ou atrasadas">
                 <span class="text-[10px] font-bold text-gray-400 uppercase">Pendentes</span>
                 <span id="stat-pendentes" class="text-xs font-black text-atag-red">0</span>
             </button>
-            <button onclick="filtrarPorEstatistica('entregues')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Abrir histórico de cargas entregues">
+            <button onclick="filtrarPorEstatistica('entregues')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Abrir histórico de cargas entregues">
                 <span class="text-[10px] font-bold text-gray-400 uppercase">Entregues</span>
                 <span id="stat-entregues" class="text-xs font-black text-emerald-400">0</span>
             </button>
@@ -211,7 +211,7 @@
     </header>
 
     <!-- MAIN -->
-    <main class="flex-1 max-w-md lg:max-w-7xl w-full mx-auto p-3 sm:p-4 pb-24 lg:pb-6 flex flex-col gap-4 relative z-10">
+    <main class="flex-1 max-w-md lg:max-w-7xl w-full mx-auto p-3 sm:p-4 pb-24 lg:pb-8 flex flex-col gap-4 relative z-10">
 
         <!-- AVISO DE DIAGNÓSTICO QUANDO VAZIO / ERRO API -->
         <div id="aviso-conexao" class="hidden glass-card border border-amber-500/40 bg-amber-500/10 rounded-2xl p-3.5 text-xs text-amber-200 flex items-center justify-between gap-3">
@@ -229,38 +229,43 @@
 
         <!-- ABA 1: CARGAS -->
         <section id="view-cargas" class="flex flex-col gap-4">
-            <div class="lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
+            <div id="grid-cargas" class="lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
 
-                <!-- COLUNA ESQUERDA: FORMULÁRIO DE REGISTRO / EDIÇÃO -->
+                <!-- COLUNA ESQUERDA: FORMULÁRIO RECOLHÍVEL -->
                 <div id="coluna-formulario" class="lg:col-span-4 flex flex-col gap-3 mb-3 lg:mb-0 lg:sticky lg:top-20 z-20 no-print">
-                    <div class="glass-card border border-atag-border rounded-2xl p-4 shadow-xl flex flex-col gap-3">
-                        <div class="flex justify-between items-center border-b border-slate-700/70 pb-2">
-                            <h3 id="form-titulo" class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
-                                <i class="fa-solid fa-square-plus text-atag-accent"></i>
-                                Registrar ou Editar Carga
-                            </h3>
-                            <span id="form-badge" class="text-[10px] bg-atag-accent/20 text-atag-accent px-2 py-0.5 rounded-full font-bold">NOVO</span>
+                    <div class="glass-card border border-atag-border rounded-2xl p-3.5 shadow-xl flex flex-col gap-3">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                            <button type="button" onclick="alternarFormulario()" class="text-left flex items-center gap-2 text-xs font-extrabold text-white uppercase tracking-wider cursor-pointer">
+                                <i id="icon-form-toggle" class="fa-solid fa-chevron-down text-atag-accent text-[11px]"></i>
+                                <span id="form-titulo">Registrar ou Editar Carga</span>
+                            </button>
+                            <div class="flex items-center gap-1.5">
+                                <span id="form-badge" class="text-[10px] bg-atag-accent/20 text-atag-accent px-2 py-0.5 rounded-full font-bold">NOVO</span>
+                                <button type="button" onclick="alternarFormulario()" class="text-[10px] text-gray-400 hover:text-white px-1.5 py-0.5 rounded cursor-pointer" title="Recolher ou expandir formulário">
+                                    <span id="texto-form-toggle">Ocultar</span>
+                                </button>
+                            </div>
                         </div>
 
-                        <input type="hidden" id="reg-id-edicao" value="">
+                        <div id="corpo-formulario" class="flex flex-col gap-2.5">
+                            <input type="hidden" id="reg-id-edicao" value="">
 
-                        <div class="flex flex-col gap-2.5">
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
                                 <div>
                                     <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">NF / Nº Pedido *</label>
-                                    <input type="text" id="reg-nf" placeholder="Ex: 45892" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white uppercase font-mono font-bold">
+                                    <input type="text" id="reg-nf" placeholder="Ex: 45892" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white uppercase font-mono font-bold">
                                 </div>
 
                                 <div>
                                     <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Origem / Fornecedor *</label>
-                                    <input type="text" id="reg-origem" onblur="preencherDadosPorFornecedor()" placeholder="Ex: SCHADEK, NGK..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold">
+                                    <input type="text" id="reg-origem" onblur="preencherDadosPorFornecedor()" placeholder="Ex: SCHADEK, NGK..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold">
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <div>
                                     <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Filial Destino *</label>
-                                    <select id="reg-cnpj" onchange="preencherDadosPorFornecedor()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] font-bold text-atag-accent">
+                                    <select id="reg-cnpj" onchange="preencherDadosPorFornecedor()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-[11px] font-bold text-atag-accent">
                                         <option value="09.253.819/0001-35">Matriz (Dourados)</option>
                                         <option value="09.253.819/0002-16">Filial (Campo Grande)</option>
                                     </select>
@@ -271,7 +276,7 @@
                                         <label class="text-[10px] font-bold text-gray-400 uppercase">Transportadora *</label>
                                         <button type="button" onclick="mudarAba('transp')" class="text-[10px] text-atag-accent hover:underline font-bold">+ Nova</button>
                                     </div>
-                                    <select id="reg-transp" onchange="preencherDadosTransportadora()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] font-bold text-white">
+                                    <select id="reg-transp" onchange="preencherDadosTransportadora()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-[11px] font-bold text-white">
                                         <option value="">Selecione...</option>
                                     </select>
                                 </div>
@@ -280,12 +285,12 @@
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
                                     <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Previsão Entrega</label>
-                                    <input type="date" id="reg-previsao" onchange="calcularStatusAutomaticoFormulario()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-white">
+                                    <input type="date" id="reg-previsao" onchange="calcularStatusAutomaticoFormulario()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white">
                                 </div>
 
                                 <div>
                                     <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Status</label>
-                                    <select id="reg-status" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] font-bold text-amber-400">
+                                    <select id="reg-status" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-[11px] font-bold text-amber-400">
                                         <option value="EM TRÂNSITO">Em Trânsito</option>
                                         <option value="PENDENTE / ATRASADA">Pendente / Atrasada</option>
                                         <option value="ENTREGUE">Entregue</option>
@@ -295,36 +300,36 @@
 
                             <div>
                                 <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Observações</label>
-                                <input type="text" id="reg-obs" placeholder="Ex: Aguardando romaneio ou coleta..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                                <input type="text" id="reg-obs" placeholder="Ex: Aguardando romaneio ou coleta..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
                             </div>
 
                             <!-- CONTATOS / RASTREIO (AUTO-PREENCHIDOS) -->
-                            <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800 flex flex-col gap-2">
+                            <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/90 flex flex-col gap-2">
                                 <span class="text-[10px] font-bold text-gray-400 uppercase flex items-center justify-between">
                                     <span>Contato & Rastreio</span>
-                                    <span class="text-[9px] text-slate-500 font-normal">Preenchido ao escolher transp.</span>
+                                    <span class="text-[9px] text-slate-500 font-normal">Auto ao escolher transp.</span>
                                 </span>
                                 <div class="grid grid-cols-3 gap-1.5">
                                     <div>
                                         <span class="text-[9px] text-gray-400 font-semibold block uppercase">Site</span>
-                                        <input type="text" id="reg-site" placeholder="URL..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
+                                        <input type="text" id="reg-site" placeholder="URL..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
                                     </div>
                                     <div>
                                         <span class="text-[9px] text-gray-400 font-semibold block uppercase">Telefone</span>
-                                        <input type="text" id="reg-fone" placeholder="Tel..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
+                                        <input type="text" id="reg-fone" placeholder="Tel..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
                                     </div>
                                     <div>
                                         <span class="text-[9px] text-gray-400 font-semibold block uppercase">WhatsApp</span>
-                                        <input type="text" id="reg-whats" placeholder="Whats..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
+                                        <input type="text" id="reg-whats" placeholder="Whats..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
                                     </div>
                                 </div>
                             </div>
 
                             <div class="flex gap-2 pt-1">
-                                <button id="btn-salvar-carga" onclick="salvarNovaCarga()" class="flex-1 bg-atag-red hover:bg-atag-redDark text-white py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all">
+                                <button id="btn-salvar-carga" onclick="salvarNovaCarga()" class="flex-1 bg-atag-red hover:bg-atag-redDark text-white py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all cursor-pointer">
                                     <i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Carga
                                 </button>
-                                <button id="btn-cancelar-edicao" onclick="limparFormularioCarga()" class="hidden bg-slate-700 hover:bg-slate-600 text-white px-3.5 py-2.5 rounded-xl font-bold text-xs uppercase transition-all" title="Cancelar edição">
+                                <button id="btn-cancelar-edicao" onclick="limparFormularioCarga()" class="hidden bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-2.5 rounded-xl font-bold text-xs uppercase transition-all cursor-pointer" title="Cancelar edição">
                                     <i class="fa-solid fa-xmark"></i>
                                 </button>
                             </div>
@@ -332,24 +337,59 @@
                     </div>
                 </div>
 
-                <!-- COLUNA DIREITA: FILTROS EM DUAS LINHAS + LISTA DE ATUALIZAÇÃO -->
+                <!-- COLUNA DIREITA: CHIPS RÁPIDOS, FILTROS, AGRUPAMENTO & LISTA -->
                 <div id="coluna-lista" class="lg:col-span-8 flex flex-col gap-3">
-                    <div class="glass-card border border-atag-border rounded-2xl p-3 shadow-xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print bg-slate-900/95">
+                    <div class="glass-card border border-atag-border rounded-2xl p-3 shadow-xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print bg-[#0D1320]/95">
+
+                        <!-- CHIPS RÁPIDOS + MODO DE VISUALIZAÇÃO + AGRUPAMENTO -->
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-1.5 flex-wrap" id="chips-rapidos">
+                                <button type="button" data-chip="TODAS" onclick="selecionarChip('TODAS')" class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-atag-accent/20 text-atag-accent border-atag-accent/40 cursor-pointer">
+                                    Todas <span id="chip-count-todas" class="opacity-80">0</span>
+                                </button>
+                                <button type="button" data-chip="SEM_PREVISAO" onclick="selecionarChip('SEM_PREVISAO')" class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-amber-300 border-slate-800 hover:border-amber-500/40 cursor-pointer">
+                                    Sem Previsão <span id="chip-count-semprev" class="opacity-80">0</span>
+                                </button>
+                                <button type="button" data-chip="ATRASADAS" onclick="selecionarChip('ATRASADAS')" class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-red-300 border-slate-800 hover:border-red-500/40 cursor-pointer">
+                                    Atrasadas <span id="chip-count-atrasadas" class="opacity-80">0</span>
+                                </button>
+                                <button type="button" data-chip="MATRIZ" onclick="selecionarChip('MATRIZ')" class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-sky-300 border-slate-800 hover:border-sky-500/40 cursor-pointer">
+                                    Matriz <span id="chip-count-matriz" class="opacity-80">0</span>
+                                </button>
+                                <button type="button" data-chip="FILIAL" onclick="selecionarChip('FILIAL')" class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-purple-300 border-slate-800 hover:border-purple-500/40 cursor-pointer">
+                                    Filial <span id="chip-count-filial" class="opacity-80">0</span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <select id="select-agrupamento" onchange="resetLimiteERenderizar()" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[10px] font-bold text-gray-300" title="Agrupar lista">
+                                    <option value="NENHUM">Sem Agrupar</option>
+                                    <option value="FORNECEDOR">Agrupar: Fornecedor</option>
+                                    <option value="TRANSPORTADORA">Agrupar: Transportadora</option>
+                                </select>
+
+                                <button type="button" id="btn-modo-densidade" onclick="alternarDensidade()" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 text-atag-accent px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase flex items-center gap-1 cursor-pointer" title="Alternar entre Cards e Lista Compacta">
+                                    <i id="icon-densidade" class="fa-solid fa-table-list"></i>
+                                    <span id="texto-densidade">Compacto</span>
+                                </button>
+                            </div>
+                        </div>
+
                         <!-- LINHA 1: BUSCA E FILTROS -->
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                             <div class="sm:col-span-5 relative flex items-center">
                                 <i class="fa-solid fa-magnifying-glass text-atag-accent text-xs left-3 absolute pointer-events-none"></i>
-                                <input type="text" id="search-cargas" oninput="renderizarCargas()" placeholder="Buscar NF, fornecedor ou transp..." class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white">
+                                <input type="text" id="search-cargas" oninput="buscarComDebounce()" placeholder="Buscar NF, fornecedor ou transp..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white">
                             </div>
 
                             <div class="sm:col-span-4">
-                                <select id="filtro-transportadora" onchange="renderizarCargas()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-atag-accent truncate" title="Filtrar por Transportadora">
+                                <select id="filtro-transportadora" onchange="resetLimiteERenderizar()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-bold text-atag-accent truncate" title="Filtrar por Transportadora">
                                     <option value="TODAS">Todas Transportadoras</option>
                                 </select>
                             </div>
 
                             <div class="sm:col-span-3">
-                                <select id="select-filtro-status" onchange="renderizarCargas()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-300">
+                                <select id="select-filtro-status" onchange="resetLimiteERenderizar()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-300">
                                     <option value="TODAS">Todos Status</option>
                                     <option value="EM TRÂNSITO">Em Trânsito</option>
                                     <option value="PENDENTE / ATRASADA">Pendentes / Atrasadas</option>
@@ -359,53 +399,75 @@
                         </div>
 
                         <!-- LINHA 2: AÇÕES RÁPIDAS -->
-                        <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-800">
+                        <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-800/90">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <button onclick="abrirModalImportacaoLote()" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shadow transition-all active:scale-95">
+                                <button onclick="abrirModalImportacaoLote()" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shadow transition-all active:scale-95 cursor-pointer">
                                     <i class="fa-solid fa-file-import"></i>
                                     <span>Importar Lote</span>
                                 </button>
 
-                                <button onclick="copiarMensagemWhatsAppTransportadora()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shadow transition-all active:scale-95">
+                                <button onclick="copiarMensagemWhatsAppTransportadora()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shadow transition-all active:scale-95 cursor-pointer">
                                     <i class="fa-brands fa-whatsapp text-sm"></i>
                                     <span>Cobrar WhatsApp</span>
                                 </button>
 
-                                <button onclick="abrirRelatorioImpressao(false)" class="bg-slate-800 hover:bg-slate-700 text-gray-200 border border-slate-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-all">
+                                <button onclick="abrirRelatorioImpressao(false)" class="bg-slate-900 hover:bg-slate-800 text-gray-200 border border-slate-800 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer">
                                     <i class="fa-solid fa-print text-atag-accent"></i>
                                     <span>Relatório A4</span>
                                 </button>
 
-                                <button onclick="window.open('https://meudanfe.com.br/', 'MeuDanfeWindow', 'width=1200,height=800,scrollbars=yes,resizable=yes')" class="bg-slate-800 hover:bg-slate-700 text-gray-200 border border-slate-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-all" title="Consultar Nota Fiscal no Meu Danfe">
+                                <button onclick="window.open('https://meudanfe.com.br/', 'MeuDanfeWindow', 'width=1200,height=800,scrollbars=yes,resizable=yes')" class="bg-slate-900 hover:bg-slate-800 text-gray-200 border border-slate-800 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer" title="Consultar Nota Fiscal no Meu Danfe">
                                     <img src="https://meudanfe.com.br/favicon.ico" alt="Meu Danfe" class="w-3.5 h-3.5 rounded-sm object-contain bg-white p-0.5">
                                     <span>MeuDanfe</span>
                                 </button>
                             </div>
 
                             <div class="flex items-center gap-2">
-                                <button onclick="apagarSelecionadas()" class="bg-red-600/15 hover:bg-red-600/25 text-red-400 border border-red-500/30 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all" title="Excluir cargas marcadas">
+                                <button onclick="apagarSelecionadas()" class="bg-red-600/15 hover:bg-red-600/25 text-red-400 border border-red-500/30 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer" title="Excluir cargas marcadas">
                                     <i class="fa-solid fa-trash-can"></i>
                                     <span>Excluir</span>
                                 </button>
                                 <span id="total-cargas-contador" class="text-[11px] text-atag-accent font-extrabold bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-full">0 CARGAS</span>
                             </div>
                         </div>
+
+                        <!-- BARRA DE EDIÇÃO EM LOTE (QUANDO HÁ SELEÇÃO) -->
+                        <div id="barra-lote-selecao" class="hidden bg-sky-950/40 border border-sky-500/35 rounded-xl p-2 flex flex-wrap items-center justify-between gap-2 animate-fade-in">
+                            <div class="flex items-center gap-2 text-[11px] font-extrabold text-sky-300">
+                                <input type="checkbox" id="chk-todos-visiveis" onchange="alternarSelecionarTodosVisiveis(this.checked)" class="w-3.5 h-3.5 accent-sky-400 cursor-pointer">
+                                <span id="texto-selecionados">0 selecionadas</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <select id="lote-acao-transp" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-bold text-white">
+                                    <option value="">Alterar Transportadora...</option>
+                                </select>
+                                <button type="button" onclick="aplicarLoteTransportadora()" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase cursor-pointer">Aplicar</button>
+
+                                <input type="date" id="lote-acao-previsao" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-[11px] text-white">
+                                <button type="button" onclick="aplicarLotePrevisao()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase cursor-pointer">Data</button>
+
+                                <button type="button" onclick="aplicarLoteEntregue()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase cursor-pointer">
+                                    <i class="fa-solid fa-check mr-0.5"></i> Entregue
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
-                    <div id="lista-cargas" class="flex flex-col gap-2.5"></div>
+                    <div id="lista-cargas" class="flex flex-col gap-2"></div>
+                    <div id="paginacao-cargas" class="hidden justify-center pt-1 no-print"></div>
                 </div>
             </div>
         </section>
 
         <!-- ABA 2: HISTÓRICO -->
         <section id="view-historico" class="hidden flex-col gap-3">
-            <div class="glass-card border border-atag-border rounded-2xl p-3.5 shadow-xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print bg-slate-900/95">
+            <div class="glass-card border border-atag-border rounded-2xl p-3.5 shadow-xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print bg-[#0D1320]/95">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div class="relative flex items-center flex-1 min-w-[200px]">
                         <i class="fa-solid fa-magnifying-glass text-emerald-400 text-xs left-3 absolute pointer-events-none"></i>
-                        <input type="text" id="search-historico" oninput="renderizarHistorico()" placeholder="Buscar NF, fornecedor ou transportadora no histórico..." class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white">
+                        <input type="text" id="search-historico" oninput="renderizarHistorico()" placeholder="Buscar NF, fornecedor ou transportadora no histórico..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white">
                     </div>
-                    <button onclick="abrirRelatorioImpressao(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
+                    <button onclick="abrirRelatorioImpressao(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer">
                         <i class="fa-solid fa-print"></i>
                         <span>Relatório A4 (Histórico)</span>
                     </button>
@@ -422,19 +484,19 @@
         <!-- ABA 3: TRANSPORTADORAS -->
         <section id="view-transp" class="hidden flex-col gap-3">
             <div class="glass-card border border-atag-border rounded-2xl p-4 shadow-xl flex flex-col gap-3">
-                <div class="flex justify-between items-center border-b border-slate-700/70 pb-2">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                     <h3 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
                         <i class="fa-solid fa-truck text-atag-accent"></i>
                         Cadastrar ou Atualizar Transportadora
                     </h3>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                    <input type="text" id="transp-nome" placeholder="Nome da transportadora *" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold">
-                    <input type="text" id="transp-site" placeholder="Site de rastreio..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-                    <input type="text" id="transp-fone" placeholder="Telefone..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-                    <input type="text" id="transp-whats" placeholder="WhatsApp..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                    <input type="text" id="transp-nome" placeholder="Nome da transportadora *" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold">
+                    <input type="text" id="transp-site" placeholder="Site de rastreio..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                    <input type="text" id="transp-fone" placeholder="Telefone..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                    <input type="text" id="transp-whats" placeholder="WhatsApp..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
                 </div>
-                <button onclick="salvarTransportadora()" class="bg-atag-accent hover:bg-sky-400 text-slate-950 py-2.5 rounded-xl font-black text-xs uppercase shadow transition-all">
+                <button onclick="salvarTransportadora()" class="bg-atag-accent hover:bg-sky-400 text-slate-950 py-2.5 rounded-xl font-black text-xs uppercase shadow transition-all cursor-pointer">
                     Salvar Transportadora
                 </button>
             </div>
@@ -447,15 +509,15 @@
     <!-- FOOTER MOBILE -->
     <footer class="lg:hidden glass-card border-t border-atag-border p-1.5 fixed bottom-0 left-0 right-0 z-30 shadow-2xl no-print">
         <div class="max-w-md mx-auto grid grid-cols-3 gap-1">
-            <button onclick="mudarAba('cargas')" id="nav-mob-cargas" class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-800 text-atag-accent border border-atag-accent/40">
+            <button onclick="mudarAba('cargas')" id="nav-mob-cargas" class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-900 text-atag-accent border border-atag-accent/40">
                 <i class="fa-solid fa-truck-fast text-xs"></i>
                 <span>CARGAS</span>
             </button>
-            <button onclick="mudarAba('historico')" id="nav-mob-historico" class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-800/50">
+            <button onclick="mudarAba('historico')" id="nav-mob-historico" class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-900">
                 <i class="fa-solid fa-clipboard-check text-xs"></i>
                 <span>HISTÓRICO</span>
             </button>
-            <button onclick="mudarAba('transp')" id="nav-mob-transp" class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-800/50">
+            <button onclick="mudarAba('transp')" id="nav-mob-transp" class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-900">
                 <i class="fa-solid fa-address-book text-xs"></i>
                 <span>TRANSP.</span>
             </button>
@@ -549,10 +611,17 @@
 
     <script>
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzQDDnTJjPoOSnEOT97bOazZURRjXWGk_VXAwwaNlzA3bP5lEKJ8FqJjiAe45ZM0zhQ/exec";
+        const LOTE_RENDER = 50;
 
         let baseCargas = [];
         let baseTransp = [];
         let relatorioHistoricoAtual = false;
+        let chipAtivo = "TODAS";
+        let modoCompacto = false;
+        let formularioRecolhido = false;
+        let limiteRenderizacao = LOTE_RENDER;
+        let selecionadosSet = new Set();
+        let _debounceBusca = null;
 
         function obterDatasBaixaSalvas() {
             try { return JSON.parse(localStorage.getItem("atag_datas_baixa") || "{}"); } catch (e) { return {}; }
@@ -603,6 +672,73 @@
             if (titulo) document.getElementById("aviso-conexao-titulo").innerText = titulo;
             if (detalhe) document.getElementById("aviso-conexao-detalhe").innerHTML = detalhe;
             box.classList.remove("hidden");
+        }
+
+        function alternarFormulario(forcarExpandir = false) {
+            formularioRecolhido = forcarExpandir ? false : !formularioRecolhido;
+            const corpo = document.getElementById("corpo-formulario");
+            const icone = document.getElementById("icon-form-toggle");
+            const texto = document.getElementById("texto-form-toggle");
+            const colForm = document.getElementById("coluna-formulario");
+            const colLista = document.getElementById("coluna-lista");
+
+            if (formularioRecolhido) {
+                corpo.classList.add("hidden");
+                icone.className = "fa-solid fa-chevron-right text-atag-accent text-[11px]";
+                texto.innerText = "Expandir";
+                colForm.className = "lg:col-span-12 flex flex-col gap-3 mb-2 z-20 no-print";
+                colLista.className = "lg:col-span-12 flex flex-col gap-3";
+            } else {
+                corpo.classList.remove("hidden");
+                icone.className = "fa-solid fa-chevron-down text-atag-accent text-[11px]";
+                texto.innerText = "Ocultar";
+                colForm.className = "lg:col-span-4 flex flex-col gap-3 mb-3 lg:mb-0 lg:sticky lg:top-20 z-20 no-print";
+                colLista.className = "lg:col-span-8 flex flex-col gap-3";
+            }
+        }
+
+        function alternarDensidade() {
+            modoCompacto = !modoCompacto;
+            const icone = document.getElementById("icon-densidade");
+            const texto = document.getElementById("texto-densidade");
+            if (modoCompacto) {
+                icone.className = "fa-solid fa-grip";
+                texto.innerText = "Cards";
+            } else {
+                icone.className = "fa-solid fa-table-list";
+                texto.innerText = "Compacto";
+            }
+            renderizarCargas();
+        }
+
+        function selecionarChip(chip) {
+            chipAtivo = chip;
+            limiteRenderizacao = LOTE_RENDER;
+            document.querySelectorAll(".chip-btn").forEach(btn => {
+                const ativo = btn.dataset.chip === chip;
+                btn.className = ativo
+                    ? "chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-atag-accent/20 text-atag-accent border-atag-accent/40 cursor-pointer"
+                    : "chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-gray-300 border-slate-800 hover:border-slate-700 cursor-pointer";
+            });
+            renderizarCargas();
+        }
+
+        function buscarComDebounce() {
+            clearTimeout(_debounceBusca);
+            _debounceBusca = setTimeout(() => {
+                limiteRenderizacao = LOTE_RENDER;
+                renderizarCargas();
+            }, 160);
+        }
+
+        function resetLimiteERenderizar() {
+            limiteRenderizacao = LOTE_RENDER;
+            renderizarCargas();
+        }
+
+        function mostrarMaisCargas() {
+            limiteRenderizacao += LOTE_RENDER;
+            renderizarCargas();
         }
 
         async function sincronizarTudo() {
@@ -659,6 +795,33 @@
                 if (p.length === 3) return `${p[2]}/${p[1]}/${p[0]}`;
             }
             return s;
+        }
+
+        function obterIsoData(valor) {
+            if (!valor) return "";
+            let s = String(valor).trim();
+            if (s.includes(" ")) s = s.split(" ")[0];
+            if (s.includes("/")) {
+                const parts = s.split("/");
+                if (parts.length === 3) return `${parts[2]}-${parts[1]}-${parts[0]}`;
+            }
+            if (s.includes("-")) return s.substring(0, 10);
+            return "";
+        }
+
+        function estaAtrasada(item) {
+            const iso = obterIsoData(item.previsao || item["Previsão Entrega"] || item["Previsao Entrega"] || item["Previsão"] || "");
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+            if (iso) {
+                const parts = iso.split("-");
+                if (parts.length === 3 && new Date(parts[0], parts[1] - 1, parts[2]) < hoje) {
+                    return true;
+                }
+            }
+            const statusCampo = String(item.status || "").toUpperCase();
+            const obs = String(item.obs || item["OBSERVAÇÕES"] || "").toUpperCase();
+            return statusCampo.includes("PENDENTE") || statusCampo.includes("ATRASADA") || obs.includes("ATRASADA") || obs.includes("PENDENTE");
         }
 
         function mostrarToast(mensagem, duracao = 2200) {
@@ -818,23 +981,7 @@
                 const emitente = norm(i.origem || i["Emitente (Razão Social)"] || "");
                 if (!norm(nf).includes(search) && !emitente.includes(search)) return false;
 
-                let statusAtual = "EM TRÂNSITO";
-                const rawPrevisao = i.previsao || i["Previsão Entrega"] || i["Previsão"] || "";
-                const hoje = new Date();
-                hoje.setHours(0, 0, 0, 0);
-
-                if (rawPrevisao) {
-                    const parts = String(rawPrevisao).split("/");
-                    if (parts.length === 3 && new Date(parts[2], parts[1] - 1, parts[0]) < hoje) {
-                        statusAtual = "PENDENTE / ATRASADA";
-                    }
-                }
-                const obs = String(i.obs || i["OBSERVAÇÕES"] || "").toUpperCase();
-                const statusCampo = String(i.status || "").toUpperCase();
-                if (statusCampo.includes("PENDENTE") || statusCampo.includes("ATRASADA") || obs.includes("ATRASADA") || obs.includes("PENDENTE")) {
-                    statusAtual = "PENDENTE / ATRASADA";
-                }
-
+                const statusAtual = estaAtrasada(i) ? "PENDENTE / ATRASADA" : "EM TRÂNSITO";
                 return filtroStatus === "TODAS" || statusAtual === filtroStatus;
             });
 
@@ -940,20 +1087,20 @@
                 const deskBtn = document.getElementById(`nav-desk-${v}`);
                 const mobBtn = document.getElementById(`nav-mob-${v}`);
                 if (deskBtn) deskBtn.className = "flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white";
-                if (mobBtn) mobBtn.className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-800/50";
+                if (mobBtn) mobBtn.className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-900";
             });
 
             if (aba === "cargas") {
                 document.getElementById("nav-desk-cargas").className = "flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40";
-                document.getElementById("nav-mob-cargas").className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-800 text-atag-accent border border-atag-accent/40";
+                document.getElementById("nav-mob-cargas").className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-900 text-atag-accent border border-atag-accent/40";
                 renderizarCargas();
             } else if (aba === "historico") {
                 document.getElementById("nav-desk-historico").className = "flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
-                document.getElementById("nav-mob-historico").className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-800 text-emerald-400 border border-emerald-500/40";
+                document.getElementById("nav-mob-historico").className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-900 text-emerald-400 border border-emerald-500/40";
                 renderizarHistorico();
             } else {
                 document.getElementById("nav-desk-transp").className = "flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40";
-                document.getElementById("nav-mob-transp").className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-800 text-atag-accent border border-atag-accent/40";
+                document.getElementById("nav-mob-transp").className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-900 text-atag-accent border border-atag-accent/40";
                 renderizarTransportadoras();
             }
         }
@@ -965,8 +1112,13 @@
             }
             mudarAba("cargas");
             const selectFiltro = document.getElementById("select-filtro-status");
-            if (tipo === "transito") selectFiltro.value = "EM TRÂNSITO";
-            else if (tipo === "pendentes") selectFiltro.value = "PENDENTE / ATRASADA";
+            if (tipo === "transito") {
+                selectFiltro.value = "EM TRÂNSITO";
+                selecionarChip("TODAS");
+            } else if (tipo === "pendentes") {
+                selectFiltro.value = "TODAS";
+                selecionarChip("ATRASADAS");
+            }
             renderizarCargas();
         }
 
@@ -992,26 +1144,18 @@
                         atualizarAvisoConexao(
                             true,
                             "Planilha respondeu sem cargas (0 registros)",
-                            "A conexão com o Apps Script funcionou, mas a aba <b>followup</b> retornou vazia. Confira o nome da aba e os cabeçalhos na planilha."
+                            "A conexão com o Apps Script funcionou, mas a aba <b>followup</b> retornou vazia."
                         );
                     } else {
                         atualizarAvisoConexao(false);
                     }
                 } else {
                     setOnlineStatus(true, "ONLINE");
-                    atualizarAvisoConexao(
-                        true,
-                        "Formato inesperado na resposta do servidor",
-                        `Resposta recebida: <code>${JSON.stringify(data).slice(0, 180)}</code>`
-                    );
+                    atualizarAvisoConexao(true, "Formato inesperado na resposta do servidor", "");
                 }
             } catch (e) {
                 setOnlineStatus(false, "OFFLINE");
-                atualizarAvisoConexao(
-                    true,
-                    "Falha de comunicação com o Google Apps Script",
-                    `Não foi possível consultar <b>followup</b>: ${e.message || "erro de rede"}.`
-                );
+                atualizarAvisoConexao(true, "Falha de comunicação com o Google Apps Script", e.message || "erro de rede");
             }
         }
 
@@ -1061,16 +1205,27 @@
 
         function preencherSelectTransportadoras() {
             const select = document.getElementById("reg-transp");
+            const loteSelect = document.getElementById("lote-acao-transp");
             if (!select) return;
             const atual = select.value;
             select.innerHTML = '<option value="">Selecione...</option>';
+            if (loteSelect) loteSelect.innerHTML = '<option value="">Alterar Transportadora...</option>';
+
             baseTransp.forEach(t => {
                 const nome = t.nome || t["TRANSPORTADORA"] || t["Transportadora"] || t["Nome"] || "";
                 if (nome && String(nome).trim() !== "") {
+                    const limpo = nome.trim();
                     const opt = document.createElement("option");
-                    opt.value = nome.trim();
-                    opt.text = nome.trim();
+                    opt.value = limpo;
+                    opt.text = limpo;
                     select.appendChild(opt);
+
+                    if (loteSelect) {
+                        const optLote = document.createElement("option");
+                        optLote.value = limpo;
+                        optLote.text = limpo;
+                        loteSelect.appendChild(optLote);
+                    }
                 }
             });
             select.value = atual;
@@ -1102,8 +1257,7 @@
 
         function atualizarEstatisticas() {
             let transito = 0, pendentes = 0, entregues = 0;
-            const hoje = new Date();
-            hoje.setHours(0, 0, 0, 0);
+            let semPrev = 0, atrasadas = 0, matriz = 0, filial = 0;
 
             baseCargas.forEach(i => {
                 const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
@@ -1111,36 +1265,40 @@
                     entregues++;
                     return;
                 }
-                let isAtrasado = false;
-                const rawPrevisao = i.previsao || i["Previsão Entrega"] || i["Previsao Entrega"] || "";
-                if (rawPrevisao) {
-                    const parts = String(rawPrevisao).split("/");
-                    if (parts.length === 3 && new Date(parts[2], parts[1] - 1, parts[0]) < hoje) {
-                        isAtrasado = true;
-                    }
-                }
-                const obs = String(i.obs || i["OBSERVAÇÕES"] || "").toUpperCase();
-                const statusCampo = String(i.status || "").toUpperCase();
-                if (isAtrasado || statusCampo.includes("PENDENTE") || statusCampo.includes("ATRASADA") || obs.includes("ATRASADA") || obs.includes("PENDENTE")) {
+
+                const atraso = estaAtrasada(i);
+                if (atraso) {
                     pendentes++;
+                    atrasadas++;
                 } else {
                     transito++;
                 }
+
+                const prev = String(i.previsao || i["Previsão Entrega"] || "").trim();
+                if (!prev) semPrev++;
+
+                const cnpj = String(i.cnpj || i["CNPJ Destinatário"] || "09.253.819/0001-35");
+                if (cnpj.includes("0002-16")) filial++;
+                else matriz++;
             });
 
             document.getElementById("stat-transito").innerText = transito;
             document.getElementById("stat-pendentes").innerText = pendentes;
             document.getElementById("stat-entregues").innerText = entregues;
+
+            document.getElementById("chip-count-todas").innerText = transito + pendentes;
+            document.getElementById("chip-count-semprev").innerText = semPrev;
+            document.getElementById("chip-count-atrasadas").innerText = atrasadas;
+            document.getElementById("chip-count-matriz").innerText = matriz;
+            document.getElementById("chip-count-filial").innerText = filial;
         }
 
-        function renderizarCargas() {
-            const container = document.getElementById("lista-cargas");
+        function obterCargasFiltradas() {
             const search = norm(document.getElementById("search-cargas").value);
             const filtroStatus = document.getElementById("select-filtro-status").value;
             const filtroTransp = document.getElementById("filtro-transportadora").value;
-            container.innerHTML = "";
 
-            const itens = baseCargas.filter(i => {
+            return baseCargas.filter(i => {
                 const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
                 if (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE") return false;
 
@@ -1151,32 +1309,202 @@
                 if (!norm(nf).includes(search) && !emitente.includes(search) && !transp.includes(search)) return false;
                 if (filtroTransp !== "TODAS" && norm(i.transportadora || i["TRANSPORTADORA"] || i["Transp."] || i["Transportadora"] || "") !== norm(filtroTransp)) return false;
 
+                const cnpj = String(i.cnpj || i["CNPJ Destinatário"] || "09.253.819/0001-35");
+                if (chipAtivo === "MATRIZ" && cnpj.includes("0002-16")) return false;
+                if (chipAtivo === "FILIAL" && !cnpj.includes("0002-16")) return false;
+                if (chipAtivo === "SEM_PREVISAO") {
+                    const prev = String(i.previsao || i["Previsão Entrega"] || "").trim();
+                    if (prev !== "") return false;
+                }
+                if (chipAtivo === "ATRASADAS" && !estaAtrasada(i)) return false;
+
                 if (filtroStatus === "SEM_DADOS") {
                     const transpVal = String(i.transportadora || i["TRANSPORTADORA"] || "").trim();
                     const prevVal = String(i.previsao || i["Previsão Entrega"] || "").trim();
                     if (transpVal !== "" && prevVal !== "") return false;
                 } else {
-                    let statusAtual = "EM TRÂNSITO";
-                    const rawPrevisao = i.previsao || i["Previsão Entrega"] || i["Previsão"] || "";
-                    const hoje = new Date();
-                    hoje.setHours(0, 0, 0, 0);
-
-                    if (rawPrevisao) {
-                        const parts = String(rawPrevisao).split("/");
-                        if (parts.length === 3 && new Date(parts[2], parts[1] - 1, parts[0]) < hoje) {
-                            statusAtual = "PENDENTE / ATRASADA";
-                        }
-                    }
-                    const obs = String(i.obs || i["OBSERVAÇÕES"] || "").toUpperCase();
-                    const statusCampo = String(i.status || "").toUpperCase();
-                    if (statusCampo.includes("PENDENTE") || statusCampo.includes("ATRASADA") || obs.includes("ATRASADA") || obs.includes("PENDENTE")) {
-                        statusAtual = "PENDENTE / ATRASADA";
-                    }
+                    const statusAtual = estaAtrasada(i) ? "PENDENTE / ATRASADA" : "EM TRÂNSITO";
                     if (filtroStatus !== "TODAS" && statusAtual !== filtroStatus) return false;
                 }
                 return true;
             });
+        }
 
+        function atualizarBarraSelecao(itensVisiveis) {
+            const barra = document.getElementById("barra-lote-selecao");
+            const texto = document.getElementById("texto-selecionados");
+            const chkTodos = document.getElementById("chk-todos-visiveis");
+            if (!barra) return;
+
+            const qtd = selecionadosSet.size;
+            if (qtd === 0) {
+                barra.classList.add("hidden");
+                if (chkTodos) chkTodos.checked = false;
+                return;
+            }
+
+            barra.classList.remove("hidden");
+            texto.innerText = `${qtd} selecionada(s)`;
+            if (chkTodos) {
+                chkTodos.checked = itensVisiveis.length > 0 && itensVisiveis.every(i => selecionadosSet.has(String(i.id || i["ID_Registro"])));
+            }
+        }
+
+        function alternarSelecaoItem(id, marcado) {
+            const chave = String(id);
+            if (marcado) selecionadosSet.add(chave);
+            else selecionadosSet.delete(chave);
+            const itens = obterCargasFiltradas();
+            atualizarBarraSelecao(itens);
+        }
+
+        function alternarSelecionarTodosVisiveis(marcado) {
+            const itens = obterCargasFiltradas().slice(0, limiteRenderizacao);
+            itens.forEach(i => {
+                const chave = String(i.id || i["ID_Registro"]);
+                if (marcado) selecionadosSet.add(chave);
+                else selecionadosSet.delete(chave);
+            });
+            renderizarCargas();
+        }
+
+        async function aplicarLoteTransportadora() {
+            const novaTransp = document.getElementById("lote-acao-transp").value;
+            if (!novaTransp) {
+                alert("Selecione uma transportadora para aplicar em lote.");
+                return;
+            }
+            const ids = Array.from(selecionadosSet);
+            if (ids.length === 0) return;
+
+            const transpObj = baseTransp.find(t => norm(t.nome || t["TRANSPORTADORA"] || t["Transportadora"]) === norm(novaTransp)) || {};
+            const novoSite = transpObj.link || transpObj["SITE"] || transpObj["Site"] || "";
+            const novoFone = transpObj.telefone || transpObj["TELEFONE"] || transpObj["Telefone"] || "";
+            const novoWhats = transpObj.whatsapp || transpObj["WHATSAPP"] || transpObj["WHATS"] || novoFone;
+
+            const alvos = baseCargas.filter(i => ids.includes(String(i.id || i["ID_Registro"])));
+            alvos.forEach(c => {
+                c.transportadora = novaTransp;
+                c["TRANSPORTADORA"] = novaTransp;
+                if (novoSite) c.site = novoSite;
+                if (novoFone) c.telefone = novoFone;
+                if (novoWhats) c.whatsapp = novoWhats;
+            });
+
+            selecionadosSet.clear();
+            salvarCacheLocal("cargas", baseCargas);
+            atualizarSelectFiltroTransportadoras();
+            renderizarCargas();
+            mostrarToast(`Atualizando ${alvos.length} carga(s)... ⏳`, 2500);
+
+            await Promise.all(alvos.map(c => {
+                const cId = c.id || c["ID_Registro"];
+                return fetch(WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "updateFollowUp",
+                        modulo: "followup",
+                        id: cId,
+                        ID_Registro: cId,
+                        transportadora: c.transportadora,
+                        site: c.site,
+                        telefone: c.telefone,
+                        whatsapp: c.whatsapp
+                    })
+                }).catch(() => {});
+            }));
+            mostrarToast("Transportadora aplicada em lote! ✓");
+        }
+
+        async function aplicarLotePrevisao() {
+            const novaData = document.getElementById("lote-acao-previsao").value;
+            if (!novaData) {
+                alert("Escolha uma data de previsão para aplicar em lote.");
+                return;
+            }
+            const ids = Array.from(selecionadosSet);
+            if (ids.length === 0) return;
+
+            const alvos = baseCargas.filter(i => ids.includes(String(i.id || i["ID_Registro"])));
+            alvos.forEach(c => {
+                c.previsao = novaData;
+                c["Previsão Entrega"] = novaData;
+            });
+
+            selecionadosSet.clear();
+            salvarCacheLocal("cargas", baseCargas);
+            atualizarEstatisticas();
+            renderizarCargas();
+            mostrarToast(`Atualizando previsão de ${alvos.length} carga(s)... ⏳`, 2500);
+
+            await Promise.all(alvos.map(c => {
+                const cId = c.id || c["ID_Registro"];
+                return fetch(WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "updateFollowUp",
+                        modulo: "followup",
+                        id: cId,
+                        ID_Registro: cId,
+                        previsao: novaData
+                    })
+                }).catch(() => {});
+            }));
+            mostrarToast("Previsão atualizada em lote! ✓");
+        }
+
+        async function aplicarLoteEntregue() {
+            const ids = Array.from(selecionadosSet);
+            if (ids.length === 0) return;
+            if (!confirm(`Marcar ${ids.length} carga(s) selecionada(s) como ENTREGUES?`)) return;
+
+            const dataHojeIso = new Date().toISOString().split("T")[0];
+            const alvos = baseCargas.filter(i => ids.includes(String(i.id || i["ID_Registro"])));
+            alvos.forEach(c => {
+                const cId = c.id || c["ID_Registro"];
+                c.status = "ENTREGUE";
+                c["Entregue? (checkbox)"] = "TRUE";
+                c.dataBaixa = dataHojeIso;
+                salvarDataBaixaLocal(cId, dataHojeIso);
+            });
+
+            selecionadosSet.clear();
+            salvarCacheLocal("cargas", baseCargas);
+            atualizarEstatisticas();
+            renderizarCargas();
+            renderizarHistorico();
+            mostrarToast(`Baixando ${alvos.length} carga(s)... ⏳`, 2500);
+
+            await Promise.all(alvos.map(c => {
+                const cId = c.id || c["ID_Registro"];
+                return fetch(WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "updateFollowUp",
+                        modulo: "followup",
+                        id: cId,
+                        ID_Registro: cId,
+                        status: "ENTREGUE"
+                    })
+                }).catch(() => {});
+            }));
+            mostrarToast("Cargas marcadas como entregues! ✓");
+        }
+
+        function renderizarCargas() {
+            const container = document.getElementById("lista-cargas");
+            const pagBox = document.getElementById("paginacao-cargas");
+            const filtroStatus = document.getElementById("select-filtro-status").value;
+            const agrupamento = document.getElementById("select-agrupamento").value;
+            container.innerHTML = "";
+            pagBox.classList.add("hidden");
+            pagBox.innerHTML = "";
+
+            const itens = obterCargasFiltradas();
+            atualizarBarraSelecao(itens);
             document.getElementById("total-cargas-contador").innerText = `${itens.length} CARGAS`;
 
             if (itens.length === 0) {
@@ -1198,7 +1526,7 @@
                     const blocForn = document.createElement("div");
                     blocForn.className = "flex flex-col gap-2 mb-3";
                     blocForn.innerHTML = `
-                        <div class="bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl text-xs font-black text-atag-accent uppercase tracking-wider flex items-center justify-between shadow">
+                        <div class="bg-slate-950 border border-slate-800 px-3 py-2 rounded-xl text-xs font-black text-atag-accent uppercase tracking-wider flex items-center justify-between shadow">
                             <span><i class="fa-solid fa-boxes-packing mr-1.5 text-amber-400"></i> ${forn}</span>
                             <span class="text-[10px] text-gray-400 font-bold">${Object.values(grupos[forn]).flat().length} NOTAS</span>
                         </div>
@@ -1216,8 +1544,45 @@
 
                     container.appendChild(blocForn);
                 });
+                return;
+            }
+
+            const fatia = itens.slice(0, limiteRenderizacao);
+
+            if (agrupamento !== "NENHUM") {
+                const gruposSimples = {};
+                fatia.forEach(item => {
+                    const chaveGrupo = agrupamento === "FORNECEDOR"
+                        ? (item.origem || item["Emitente (Razão Social)"] || "FORNECEDOR NÃO INFORMADO").toUpperCase().trim()
+                        : (item.transportadora || item["TRANSPORTADORA"] || "SEM TRANSPORTADORA").toUpperCase().trim();
+                    if (!gruposSimples[chaveGrupo]) gruposSimples[chaveGrupo] = [];
+                    gruposSimples[chaveGrupo].push(item);
+                });
+
+                Object.keys(gruposSimples).sort().forEach(chave => {
+                    const bloco = document.createElement("div");
+                    bloco.className = "flex flex-col gap-1.5 mb-2.5";
+                    bloco.innerHTML = `
+                        <div class="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl text-[11px] font-black text-atag-accent uppercase tracking-wider flex items-center justify-between">
+                            <span><i class="fa-solid fa-layer-group mr-1.5 text-sky-400"></i> ${chave}</span>
+                            <span class="text-[10px] text-gray-400 font-bold">${gruposSimples[chave].length}</span>
+                        </div>
+                    `;
+                    gruposSimples[chave].forEach(item => montarCardCarga(item, bloco, false));
+                    container.appendChild(bloco);
+                });
             } else {
-                itens.forEach(i => montarCardCarga(i, container, false));
+                fatia.forEach(i => montarCardCarga(i, container, false));
+            }
+
+            if (itens.length > limiteRenderizacao) {
+                pagBox.classList.remove("hidden");
+                pagBox.classList.add("flex");
+                pagBox.innerHTML = `
+                    <button type="button" onclick="mostrarMaisCargas()" class="bg-slate-900 hover:bg-slate-800 text-atag-accent border border-slate-800 px-4 py-2 rounded-xl text-xs font-extrabold uppercase cursor-pointer">
+                        Mostrar mais cargas (${itens.length - limiteRenderizacao} restantes)
+                    </button>
+                `;
             }
         }
 
@@ -1248,6 +1613,7 @@
 
         function montarCardCarga(i, container, isHistorico) {
             const id = i.id || i["ID_Registro"];
+            const idStr = String(id);
             const nf = i.nota || i["Número da NF"] || i.nf || "S/N";
             const emitente = i.origem || i["Emitente (Razão Social)"] || "Fornecedor";
             const transpNome = i.transportadora || i["TRANSPORTADORA"] || i["Transp."] || i["Transportadora"] || "";
@@ -1261,51 +1627,29 @@
 
             const dataBaixaRaw = i.dataBaixa || i["DataBaixa"] || i.dataConclusao || i["Data Conclusão"] || "";
             const dataBaixaFmt = formatarDataExibicao(dataBaixaRaw);
-
-            let dataInputFormat = "";
-            const rawPrevisao = i.previsao || i["Previsão Entrega"] || i["Previsao Entrega"] || i["Previsão"] || i["Previsao"] || "";
-            if (rawPrevisao) {
-                const dStr = String(rawPrevisao).trim();
-                if (dStr.includes("/")) {
-                    const parts = dStr.split("/");
-                    if (parts.length === 3) dataInputFormat = `${parts[2]}-${parts[1]}-${parts[0]}`;
-                } else if (dStr.includes("-")) {
-                    dataInputFormat = dStr.substring(0, 10);
-                }
-            }
+            const dataInputFormat = obterIsoData(i.previsao || i["Previsão Entrega"] || i["Previsao Entrega"] || i["Previsão"] || i["Previsao"] || "");
 
             let statusAtualTexto = "EM TRÂNSITO";
             let borderColor = "border-l-amber-500";
             let badgeStatusClass = "bg-amber-500/15 text-amber-300 border-amber-500/40";
-            let glowRiscoClass = "";
 
             if (isHistorico) {
                 borderColor = "border-l-emerald-500";
                 statusAtualTexto = "ENTREGUE";
                 badgeStatusClass = "bg-emerald-500/15 text-emerald-300 border-emerald-500/40";
-            } else {
-                let isAtrasado = false;
-                if (dataInputFormat) {
-                    const parts = dataInputFormat.split("-");
-                    if (parts.length === 3 && new Date(parts[0], parts[1] - 1, parts[2]) < new Date().setHours(0, 0, 0, 0)) {
-                        isAtrasado = true;
-                    }
-                }
-                const statusCampo = String(i.status || "").toUpperCase();
-                if (isAtrasado || statusCampo.includes("PENDENTE") || statusCampo.includes("ATRASADA")) {
-                    statusAtualTexto = "PENDENTE / ATRASADA";
-                    borderColor = "border-l-atag-red";
-                    badgeStatusClass = "bg-atag-red/15 text-red-300 border-atag-red/40";
-                    glowRiscoClass = "border-red-500/40";
-                }
+            } else if (estaAtrasada(i)) {
+                statusAtualTexto = "PENDENTE / ATRASADA";
+                borderColor = "border-l-atag-red";
+                badgeStatusClass = "bg-atag-red/15 text-red-300 border-atag-red/40";
             }
 
+            const filialCurta = String(cnpj).includes("0002-16") ? "CG" : "DOU";
             const filialLabel = String(cnpj).includes("0002-16") ? "Filial • Campo Grande" : "Matriz • Dourados";
             const filialBadgeClass = String(cnpj).includes("0002-16")
                 ? "bg-purple-500/15 text-purple-300 border-purple-500/35"
                 : "bg-sky-500/15 text-sky-300 border-sky-500/35";
 
-            let optionsTransp = '<option value="">Selecione transportadora...</option>';
+            let optionsTransp = '<option value="">Selecione transp...</option>';
             baseTransp.forEach(t => {
                 const nomeT = (t.nome || t["TRANSPORTADORA"] || t["Transportadora"] || "").trim();
                 if (nomeT) {
@@ -1314,13 +1658,46 @@
                 }
             });
 
+            const checkedAttr = selecionadosSet.has(idStr) ? "checked" : "";
             const card = document.createElement("div");
-            card.className = `glass-card border border-atag-border border-l-4 ${borderColor} ${glowRiscoClass} rounded-2xl p-3.5 flex flex-col gap-3 shadow-lg animate-fade-in`;
+
+            if (!isHistorico && modoCompacto) {
+                card.className = `glass-card border border-atag-border border-l-4 ${borderColor} rounded-xl px-2.5 py-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2 shadow animate-fade-in`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0 lg:w-[34%]">
+                        <input type="checkbox" value="${id}" ${checkedAttr} onchange="alternarSelecaoItem('${id}', this.checked)" class="chk-carga w-3.5 h-3.5 accent-atag-red rounded cursor-pointer shrink-0">
+                        <button type="button" onclick="copiarTexto('${nf}', 'NF')" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-atag-accent font-mono font-black text-[11px] px-2 py-0.5 rounded cursor-pointer shrink-0" title="Copiar NF">${nf}</button>
+                        <button type="button" onclick="copiarTexto('${cnpj}', 'CNPJ')" class="text-[9px] font-black px-1.5 py-0.5 rounded border ${filialBadgeClass} shrink-0 cursor-pointer" title="${filialLabel}">${filialCurta}</button>
+                        <span class="font-bold text-[11px] text-white uppercase truncate" title="${emitente}">${emitente}</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 flex-1 items-center">
+                        <select onchange="salvarEdicaoRapida('${id}', 'transportadora', this.value)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[11px] font-bold text-white uppercase truncate">
+                            ${optionsTransp}
+                        </select>
+                        <input type="date" value="${dataInputFormat}" onchange="salvarEdicaoRapida('${id}', 'previsao', this.value)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-0.5 text-[11px] text-white font-bold">
+                        <input type="text" value="${obsText.replace(/"/g, "&quot;")}" placeholder="Observação..." onblur="salvarEdicaoRapida('${id}', 'obs', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[11px] text-white">
+                    </div>
+
+                    <div class="flex items-center justify-end gap-1.5 shrink-0">
+                        ${site ? `<a href="${site}" target="_blank" rel="noopener noreferrer" class="bg-slate-950 hover:bg-slate-800 text-atag-accent border border-slate-800 px-2 py-1 rounded-lg text-[10px] font-bold" title="Rastreio"><i class="fa-solid fa-globe"></i></a>` : ""}
+                        <button type="button" data-item="${encodeURIComponent(JSON.stringify(i))}" onclick="prepararEdicao(JSON.parse(decodeURIComponent(this.dataset.item)))" class="bg-slate-950 hover:bg-slate-800 text-sky-400 border border-slate-800 px-2 py-1 rounded-lg text-[10px] cursor-pointer" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                        <label class="flex items-center gap-1 cursor-pointer bg-slate-950 hover:bg-slate-800 px-2 py-1 rounded-lg border border-slate-800 text-[10px] font-bold text-emerald-400">
+                            <input type="checkbox" onchange="toggleEntrega('${id}', this.checked)" class="w-3 h-3 accent-emerald-500 cursor-pointer">
+                            <span>Baixa</span>
+                        </label>
+                    </div>
+                `;
+                container.appendChild(card);
+                return;
+            }
+
+            card.className = `glass-card border border-atag-border border-l-4 ${borderColor} rounded-2xl p-3.5 flex flex-col gap-3 shadow-lg animate-fade-in`;
 
             card.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
-                        ${!isHistorico ? `<input type="checkbox" value="${id}" class="chk-carga w-4 h-4 accent-atag-red rounded cursor-pointer">` : ""}
+                        ${!isHistorico ? `<input type="checkbox" value="${id}" ${checkedAttr} onchange="alternarSelecaoItem('${id}', this.checked)" class="chk-carga w-4 h-4 accent-atag-red rounded cursor-pointer">` : ""}
                         <button type="button" onclick="copiarTexto('${nf}', 'NF')" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-atag-accent font-mono font-black text-xs px-2.5 py-1 rounded-lg flex items-center gap-1.5 cursor-pointer" title="Copiar NF">
                             <span>NF ${nf}</span>
                             <i class="fa-regular fa-copy text-[10px]"></i>
@@ -1335,21 +1712,21 @@
                         <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStatusClass}">
                             ${statusAtualTexto}
                         </span>
-                        <button type="button" data-item="${encodeURIComponent(JSON.stringify(i))}" onclick="prepararEdicao(JSON.parse(decodeURIComponent(this.dataset.item)))" class="bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="Editar carga completa">
+                        <button type="button" data-item="${encodeURIComponent(JSON.stringify(i))}" onclick="prepararEdicao(JSON.parse(decodeURIComponent(this.dataset.item)))" class="bg-slate-900 hover:bg-slate-800 text-sky-400 border border-slate-800 w-7 h-7 rounded-lg flex items-center justify-center text-xs cursor-pointer" title="Editar carga completa">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </button>
-                        <button type="button" onclick="excluirCarga('${id}')" class="bg-slate-800 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-slate-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="Excluir carga">
+                        <button type="button" onclick="excluirCarga('${id}')" class="bg-slate-900 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-slate-800 w-7 h-7 rounded-lg flex items-center justify-center text-xs cursor-pointer" title="Excluir carga">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/90 items-center">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-950/75 p-2.5 rounded-xl border border-slate-800/90 items-center">
                     <div class="sm:col-span-5">
                         <label class="text-[9px] font-bold text-gray-400 uppercase block mb-1">Transportadora</label>
                         ${isHistorico
                             ? `<div class="text-xs font-bold text-white px-2 py-1.5 bg-slate-900 rounded-lg border border-slate-800 truncate">${transpNome || "Não informada"}</div>`
-                            : `<select onchange="salvarEdicaoRapida('${id}', 'transportadora', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white uppercase">
+                            : `<select onchange="salvarEdicaoRapida('${id}', 'transportadora', this.value)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white uppercase">
                                 ${optionsTransp}
                                </select>`
                         }
@@ -1361,7 +1738,7 @@
                         </label>
                         ${isHistorico
                             ? `<div class="text-xs font-mono font-bold text-emerald-400 px-2.5 py-1.5 bg-emerald-500/10 rounded-lg border border-emerald-500/30">${dataBaixaFmt}</div>`
-                            : `<input type="date" value="${dataInputFormat}" onchange="salvarEdicaoRapida('${id}', 'previsao', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white font-bold">`
+                            : `<input type="date" value="${dataInputFormat}" onchange="salvarEdicaoRapida('${id}', 'previsao', this.value)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-xs text-white font-bold">`
                         }
                     </div>
 
@@ -1369,7 +1746,7 @@
                         <label class="text-[9px] font-bold text-gray-400 uppercase block mb-1">Observação</label>
                         ${isHistorico
                             ? `<div class="text-xs text-gray-300 px-2.5 py-1.5 bg-slate-900 rounded-lg border border-slate-800 truncate">${obsText || "-"}</div>`
-                            : `<input type="text" value="${obsText.replace(/"/g, "&quot;")}" placeholder="Anotar atualização..." onblur="salvarEdicaoRapida('${id}', 'obs', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">`
+                            : `<input type="text" value="${obsText.replace(/"/g, "&quot;")}" placeholder="Anotar atualização..." onblur="salvarEdicaoRapida('${id}', 'obs', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">`
                         }
                     </div>
                 </div>
@@ -1377,7 +1754,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <div class="flex items-center gap-2 flex-wrap text-[11px]">
                         ${fone && fone !== "Não informado" ? `
-                            <button type="button" onclick="copiarTexto('${fone}', 'Telefone')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-gray-200 px-2.5 py-1 rounded-lg font-mono font-bold flex items-center gap-1.5 cursor-pointer" title="Copiar telefone">
+                            <button type="button" onclick="copiarTexto('${fone}', 'Telefone')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 text-gray-200 px-2.5 py-1 rounded-lg font-mono font-bold flex items-center gap-1.5 cursor-pointer" title="Copiar telefone">
                                 <i class="fa-solid fa-phone text-atag-accent text-[10px]"></i>
                                 <span>${fone}</span>
                             </button>` : ""}
@@ -1393,7 +1770,7 @@
                             </a>` : ""}
                     </div>
 
-                    <label class="flex items-center gap-2 cursor-pointer bg-slate-900 hover:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 select-none">
+                    <label class="flex items-center gap-2 cursor-pointer bg-slate-950 hover:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 select-none">
                         <input type="checkbox" ${isHistorico ? "checked" : ""} onchange="toggleEntrega('${id}', this.checked)" class="w-3.5 h-3.5 accent-emerald-500 cursor-pointer">
                         <span class="text-[11px] font-bold ${isHistorico ? "text-emerald-400" : "text-gray-200"}">
                             ${isHistorico ? "Entregue" : "Marcar Entregue"}
@@ -1415,7 +1792,7 @@
             }
 
             if (campo === "previsao") {
-                const atualIso = formatarDataExibicao(item.previsao || item["Previsão Entrega"] || "").split("/").reverse().join("-");
+                const atualIso = obterIsoData(item.previsao || item["Previsão Entrega"] || "");
                 if (String(valor || "").trim() === atualIso) return;
             }
 
@@ -1659,6 +2036,7 @@
 
         function prepararEdicao(item) {
             mudarAba("cargas");
+            alternarFormulario(true);
             document.getElementById("reg-id-edicao").value = item.id || item["ID_Registro"] || "";
             document.getElementById("reg-nf").value = item.nota || item["Número da NF"] || item.nf || "";
             document.getElementById("reg-origem").value = item.origem || item["Emitente (Razão Social)"] || "";
@@ -1673,18 +2051,11 @@
             document.getElementById("reg-fone").value = item.telefone || item["TELEFONE"] || transpInfo.telefone || transpInfo["TELEFONE"] || transpInfo["Telefone"] || "";
             document.getElementById("reg-whats").value = item.whatsapp || item.whats || item["WHATS"] || transpInfo.whatsapp || transpInfo["WHATSAPP"] || transpInfo["WHATS"] || "";
 
-            const prevOriginal = item.previsao || item["Previsão Entrega"] || "";
-            if (prevOriginal.includes("/")) {
-                const parts = prevOriginal.split("/");
-                if (parts.length === 3) document.getElementById("reg-previsao").value = `${parts[2]}-${parts[1]}-${parts[0]}`;
-            } else {
-                document.getElementById("reg-previsao").value = prevOriginal;
-            }
-
+            document.getElementById("reg-previsao").value = obterIsoData(item.previsao || item["Previsão Entrega"] || "");
             document.getElementById("reg-obs").value = item.obs || item["OBSERVAÇÕES"] || "";
             calcularStatusAutomaticoFormulario();
 
-            document.getElementById("form-titulo").innerHTML = `<i class="fa-solid fa-pen-to-square text-sky-400"></i> Editar Carga`;
+            document.getElementById("form-titulo").innerText = "Editar Carga";
             document.getElementById("form-badge").innerText = "EDIT";
             document.getElementById("btn-salvar-carga").innerHTML = `<i class="fa-solid fa-floppy-disk mr-1.5"></i> Atualizar Carga`;
             document.getElementById("btn-cancelar-edicao").classList.remove("hidden");
@@ -1703,7 +2074,7 @@
             document.getElementById("reg-transp").value = "";
             document.getElementById("reg-status").value = "EM TRÂNSITO";
 
-            document.getElementById("form-titulo").innerHTML = `<i class="fa-solid fa-square-plus text-atag-accent"></i> Registrar ou Editar Carga`;
+            document.getElementById("form-titulo").innerText = "Registrar ou Editar Carga";
             document.getElementById("form-badge").innerText = "NOVO";
             document.getElementById("btn-salvar-carga").innerHTML = `<i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Carga`;
             document.getElementById("btn-cancelar-edicao").classList.add("hidden");
@@ -1870,6 +2241,7 @@
         }
 
         async function toggleEntrega(id, status) {
+            selecionadosSet.delete(String(id));
             const item = baseCargas.find(i => String(i.id || i["ID_Registro"]) === String(id));
             if (item) {
                 item.status = status ? "ENTREGUE" : "EM TRÂNSITO";
@@ -1906,6 +2278,7 @@
 
         async function excluirCarga(id) {
             if (!confirm("Deseja realmente excluir este registro?")) return;
+            selecionadosSet.delete(String(id));
             baseCargas = baseCargas.filter(i => String(i.id || i["ID_Registro"]) !== String(id));
             salvarCacheLocal("cargas", baseCargas);
             atualizarEstatisticas();
@@ -1924,13 +2297,17 @@
         }
 
         async function apagarSelecionadas() {
-            const checks = document.querySelectorAll(".chk-carga:checked");
-            if (checks.length === 0) {
+            const idsParaExcluir = selecionadosSet.size > 0
+                ? Array.from(selecionadosSet)
+                : Array.from(document.querySelectorAll(".chk-carga:checked")).map(chk => String(chk.value));
+
+            if (idsParaExcluir.length === 0) {
                 alert("Marque ao menos uma carga na caixa de seleção para excluir.");
                 return;
             }
-            if (!confirm(`Excluir as ${checks.length} carga(s) selecionada(s)?`)) return;
-            const idsParaExcluir = Array.from(checks).map(chk => String(chk.value));
+            if (!confirm(`Excluir as ${idsParaExcluir.length} carga(s) selecionada(s)?`)) return;
+
+            selecionadosSet.clear();
             baseCargas = baseCargas.filter(i => !idsParaExcluir.includes(String(i.id || i["ID_Registro"])));
             salvarCacheLocal("cargas", baseCargas);
             atualizarEstatisticas();
