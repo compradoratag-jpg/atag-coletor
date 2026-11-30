@@ -187,6 +187,10 @@
 
         <!-- INDICADORES & STATUS DESKTOP -->
         <div class="hidden lg:flex items-center gap-2">
+            <button onclick="sincronizarTudo()" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-atag-accent px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer" title="Sincronizar dados com a planilha">
+                <i id="icon-sync" class="fa-solid fa-rotate text-xs"></i>
+                <span>Atualizar</span>
+            </button>
             <button onclick="filtrarPorEstatistica('transito')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Filtrar cargas em trânsito">
                 <span class="text-[10px] font-bold text-gray-400 uppercase">Trânsito</span>
                 <span id="stat-transito" class="text-xs font-black text-amber-400">0</span>
@@ -208,6 +212,20 @@
 
     <!-- MAIN -->
     <main class="flex-1 max-w-md lg:max-w-7xl w-full mx-auto p-3 sm:p-4 pb-24 lg:pb-6 flex flex-col gap-4 relative z-10">
+
+        <!-- AVISO DE DIAGNÓSTICO QUANDO VAZIO / ERRO API -->
+        <div id="aviso-conexao" class="hidden glass-card border border-amber-500/40 bg-amber-500/10 rounded-2xl p-3.5 text-xs text-amber-200 flex items-center justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-info text-amber-400 mt-0.5"></i>
+                <div>
+                    <strong id="aviso-conexao-titulo" class="block font-extrabold uppercase text-[11px] text-amber-300">Sem registros retornados pela planilha</strong>
+                    <span id="aviso-conexao-detalhe" class="text-[11px] text-amber-100/90">Verifique se as abas <b>followup</b> e <b>transportadoras</b> existem e contêm dados na implantação ativa do Apps Script.</span>
+                </div>
+            </div>
+            <button onclick="sincronizarTudo()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-[11px] uppercase shrink-0 cursor-pointer">
+                Tentar Novamente
+            </button>
+        </div>
 
         <!-- ABA 1: CARGAS -->
         <section id="view-cargas" class="flex flex-col gap-4">
@@ -565,6 +583,35 @@
             return null;
         }
 
+        function extrairListaResposta(payload) {
+            if (Array.isArray(payload)) return payload;
+            if (payload && typeof payload === "object") {
+                if (Array.isArray(payload.data)) return payload.data;
+                if (Array.isArray(payload.items)) return payload.items;
+                if (Array.isArray(payload.rows)) return payload.rows;
+            }
+            return null;
+        }
+
+        function atualizarAvisoConexao(mostrar, titulo = "", detalhe = "") {
+            const box = document.getElementById("aviso-conexao");
+            if (!box) return;
+            if (!mostrar) {
+                box.classList.add("hidden");
+                return;
+            }
+            if (titulo) document.getElementById("aviso-conexao-titulo").innerText = titulo;
+            if (detalhe) document.getElementById("aviso-conexao-detalhe").innerHTML = detalhe;
+            box.classList.remove("hidden");
+        }
+
+        async function sincronizarTudo() {
+            const icon = document.getElementById("icon-sync");
+            if (icon) icon.classList.add("fa-spin");
+            await Promise.all([carregarTransportadoras(), carregarCargas(true)]);
+            if (icon) icon.classList.remove("fa-spin");
+        }
+
         function iniciarFollowUp() {
             if (window._followupIniciado) return;
             window._followupIniciado = true;
@@ -572,16 +619,16 @@
             const cargasCache = obterCacheLocal("cargas");
             const transpCache = obterCacheLocal("transp");
 
-            if (transpCache) {
-                const listaT = Array.isArray(transpCache) ? transpCache : (Array.isArray(transpCache?.data) ? transpCache.data : []);
+            const listaT = extrairListaResposta(transpCache);
+            if (listaT) {
                 baseTransp = listaT;
                 preencherSelectTransportadoras();
                 atualizarSelectFiltroTransportadoras();
                 renderizarTransportadoras();
             }
 
-            if (cargasCache) {
-                const listaC = Array.isArray(cargasCache) ? cargasCache : (Array.isArray(cargasCache?.data) ? cargasCache.data : []);
+            const listaC = extrairListaResposta(cargasCache);
+            if (listaC) {
                 baseCargas = listaC;
                 processarDatasBaixaCarregamento();
                 atualizarEstatisticas();
@@ -590,14 +637,13 @@
                 renderizarHistorico();
             }
 
-            carregarTransportadoras();
-            carregarCargas(true);
+            sincronizarTudo();
         }
 
         function norm(str) {
             return String(str || "")
                 .normalize("NFD")
-                .replace(/[̀-ͯ]/g, "")
+                .replace(/[\u0300-\u036f]/g, "")
                 .toLowerCase()
                 .trim()
                 .replace(/\s+/g, " ");
@@ -652,14 +698,12 @@
                 return;
             }
 
-            const linhas = texto.split(/
-?
-/).map(l => l.trim()).filter(l => l.length > 0);
+            const linhas = texto.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
             const itensLote = [];
 
             for (const linha of linhas) {
-                if (linha.includes("	") || linha.includes(";")) {
-                    const partes = linha.split(/[	;]+/);
+                if (linha.includes("\t") || linha.includes(";")) {
+                    const partes = linha.split(/[\t;]+/);
                     const nf = (partes[0] || "").trim();
                     const origem = partes.slice(1).join(" ").trim();
                     if (nf) itensLote.push({ nf, origem });
@@ -680,9 +724,7 @@
                 return;
             }
 
-            if (!confirm(`Deseja importar/sincronizar o lote completo para a ${nomeFilial}?
-
-* Notas ausentes no lote colado serão marcadas automaticamente como ENTREGUES com a data de hoje.`)) {
+            if (!confirm(`Deseja importar/sincronizar o lote completo para a ${nomeFilial}?\n\n* Notas ausentes no lote colado serão marcadas automaticamente como ENTREGUES com a data de hoje.`)) {
                 return;
             }
 
@@ -746,10 +788,7 @@
 
                 if (resultado.status === "sucesso") {
                     await carregarCargas(true);
-                    alert(`Sincronização Concluída com Sucesso!
-
-• Novas adicionadas: ${resultado.inseridas}
-• Notas anteriores baixadas automaticamente: ${notasBaixadasLote.length}`);
+                    alert(`Sincronização Concluída com Sucesso!\n\n• Novas adicionadas: ${resultado.inseridas}\n• Notas anteriores baixadas automaticamente: ${notasBaixadasLote.length}`);
                 } else {
                     alert("Erro ao processar no servidor: " + (resultado.message || resultado.mensagem || "Falha desconhecida"));
                 }
@@ -811,20 +850,16 @@
                 gruposPorCnpj[cnpj].push(i);
             });
 
-            let textoMensagem = "Olá, por favor informar o status de rastreio e previsão das notas abaixo:
-";
+            let textoMensagem = "Olá, por favor informar o status de rastreio e previsão das notas abaixo:\n";
             for (const cnpj in gruposPorCnpj) {
                 const nomeFilial = cnpj.includes("0002-16") ? "Filial Campo Grande" : "Matriz Dourados";
-                textoMensagem += `
-*CNPJ Destinatário: ${cnpj} (${nomeFilial})*
-`;
+                textoMensagem += `\n*CNPJ Destinatário: ${cnpj} (${nomeFilial})*\n`;
                 gruposPorCnpj[cnpj].forEach(i => {
                     const nf = i.nota || i["Número da NF"] || i.nf || "S/N";
                     const emitente = (i.origem || i["Emitente (Razão Social)"] || "FORNECEDOR").toUpperCase();
                     const rawPrevisao = i.previsao || i["Previsão Entrega"] || "";
                     const dataFormatada = formatarDataExibicao(rawPrevisao);
-                    textoMensagem += `- NF *${nf}* (${emitente}) | Previsão: ${dataFormatada === "-" ? "N/A" : dataFormatada}
-`;
+                    textoMensagem += `- NF *${nf}* (${emitente}) | Previsão: ${dataFormatada === "-" ? "N/A" : dataFormatada}\n`;
                 });
             }
 
@@ -937,9 +972,10 @@
 
         async function carregarCargas(forceRedraw = true) {
             try {
-                const res = await fetch(`${WEB_APP_URL}?tipo=followup`);
+                const res = await fetch(`${WEB_APP_URL}?tipo=followup`, { cache: "no-store" });
                 const data = await res.json();
-                const listaCargas = Array.isArray(data) ? data : (Array.isArray(data?.data) ? data.data : (Array.isArray(data?.items) ? data.items : null));
+                const listaCargas = extrairListaResposta(data);
+
                 if (listaCargas) {
                     baseCargas = listaCargas;
                     salvarCacheLocal("cargas", listaCargas);
@@ -951,9 +987,31 @@
                         renderizarHistorico();
                     }
                     setOnlineStatus(true, "ONLINE");
+
+                    if (listaCargas.length === 0) {
+                        atualizarAvisoConexao(
+                            true,
+                            "Planilha respondeu sem cargas (0 registros)",
+                            "A conexão com o Apps Script funcionou, mas a aba <b>followup</b> retornou vazia. Confira o nome da aba e os cabeçalhos na planilha."
+                        );
+                    } else {
+                        atualizarAvisoConexao(false);
+                    }
+                } else {
+                    setOnlineStatus(true, "ONLINE");
+                    atualizarAvisoConexao(
+                        true,
+                        "Formato inesperado na resposta do servidor",
+                        `Resposta recebida: <code>${JSON.stringify(data).slice(0, 180)}</code>`
+                    );
                 }
             } catch (e) {
                 setOnlineStatus(false, "OFFLINE");
+                atualizarAvisoConexao(
+                    true,
+                    "Falha de comunicação com o Google Apps Script",
+                    `Não foi possível consultar <b>followup</b>: ${e.message || "erro de rede"}.`
+                );
             }
         }
 
@@ -988,9 +1046,9 @@
 
         async function carregarTransportadoras() {
             try {
-                const res = await fetch(`${WEB_APP_URL}?tipo=transportadoras`);
+                const res = await fetch(`${WEB_APP_URL}?tipo=transportadoras`, { cache: "no-store" });
                 const data = await res.json();
-                const listaTransp = Array.isArray(data) ? data : (Array.isArray(data?.data) ? data.data : (Array.isArray(data?.items) ? data.items : null));
+                const listaTransp = extrairListaResposta(data);
                 if (listaTransp) {
                     baseTransp = listaTransp;
                     salvarCacheLocal("transp", listaTransp);
@@ -1260,7 +1318,6 @@
             card.className = `glass-card border border-atag-border border-l-4 ${borderColor} ${glowRiscoClass} rounded-2xl p-3.5 flex flex-col gap-3 shadow-lg animate-fade-in`;
 
             card.innerHTML = `
-                <!-- ZONA 1: IDENTIFICAÇÃO, FILIAL E STATUS -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
                         ${!isHistorico ? `<input type="checkbox" value="${id}" class="chk-carga w-4 h-4 accent-atag-red rounded cursor-pointer">` : ""}
@@ -1287,7 +1344,6 @@
                     </div>
                 </div>
 
-                <!-- ZONA 2: CAMPOS DE ATUALIZAÇÃO RÁPIDA -->
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/90 items-center">
                     <div class="sm:col-span-5">
                         <label class="text-[9px] font-bold text-gray-400 uppercase block mb-1">Transportadora</label>
@@ -1318,7 +1374,6 @@
                     </div>
                 </div>
 
-                <!-- ZONA 3: CONTATOS, RASTREIO E ENTREGA -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <div class="flex items-center gap-2 flex-wrap text-[11px]">
                         ${fone && fone !== "Não informado" ? `
@@ -1381,9 +1436,7 @@
 
                 if (outrasAbertas.length > 0) {
                     const aplicarEmOutras = confirm(
-                        `Existem mais ${outrasAbertas.length} carga(s) em aberto de "${item.origem || fornecedorTarget}" para esta filial.
-
-Deseja aplicar a transportadora "${valor || "Sem transportadora"}" em todas elas?`
+                        `Existem mais ${outrasAbertas.length} carga(s) em aberto de "${item.origem || fornecedorTarget}" para esta filial.\n\nDeseja aplicar a transportadora "${valor || "Sem transportadora"}" em todas elas?`
                     );
                     if (aplicarEmOutras) {
                         cargasParaAtualizar = [item, ...outrasAbertas];
@@ -1469,7 +1522,7 @@ Deseja aplicar a transportadora "${valor || "Sem transportadora"}" em todas elas
             const dataAtual = new Date().toLocaleDateString("pt-BR");
             const tituloRelatorio = relatorioHistoricoAtual ? "RELATÓRIO DE HISTÓRICO DE ENTREGAS POR PERÍODO" : "RELATÓRIO DE CARGAS EM TRÂNSITO";
 
-            containerConteudo.innerHTML = `<div class="p-12 text-center text-slate-500 font-bold text-xs uppercase animate-pulse">Carregando relatório no servidor... ⏳</div>`;
+            containerConteudo.innerHTML = `<div class="p-12 text-center text-slate-500 font-bold text-xs uppercase animate-pulse">Carregando relatório... ⏳</div>`;
 
             let itensFiltrados = [];
             try {
@@ -1481,12 +1534,24 @@ Deseja aplicar a transportadora "${valor || "Sem transportadora"}" em todas elas
                     dtFim: dataFimVal
                 });
                 const res = await fetch(`${WEB_APP_URL}?${queryParams.toString()}`);
-                itensFiltrados = await res.json();
+                const data = await res.json();
+                itensFiltrados = extrairListaResposta(data) || [];
             } catch (e) {
                 itensFiltrados = [];
             }
 
-            if (!Array.isArray(itensFiltrados) || itensFiltrados.length === 0) {
+            if (itensFiltrados.length === 0 && baseCargas.length > 0) {
+                itensFiltrados = baseCargas.filter(i => {
+                    const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
+                    const isEntregue = (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE");
+                    if (relatorioHistoricoAtual !== isEntregue) return false;
+                    const cnpj = String(i.cnpj || i["CNPJ Destinatário"] || "09.253.819/0001-35");
+                    if (filialSelecionada !== "TODAS" && !cnpj.includes(filialSelecionada)) return false;
+                    return true;
+                });
+            }
+
+            if (itensFiltrados.length === 0) {
                 containerConteudo.innerHTML = `
                     <div class="flex justify-between items-center border-b-2 border-slate-800 pb-4 mb-4">
                         <div class="flex items-center gap-3">
