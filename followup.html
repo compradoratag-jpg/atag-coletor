@@ -779,10 +779,25 @@
         function norm(str) {
             return String(str || "")
                 .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[̀-ͯ]/g, "")
                 .toLowerCase()
                 .trim()
                 .replace(/\s+/g, " ");
+        }
+
+        function normNf(valor) {
+            return String(valor || "")
+                .trim()
+                .replace(/^0+/, "")
+                .toLowerCase();
+        }
+
+        function normDigitos(valor) {
+            return String(valor || "").replace(/\D/g, "");
+        }
+
+        function obterNfItem(item) {
+            return item.nota || item.nf || item["Número da NF"] || item["NF"] || "";
         }
 
         function formatarDataExibicao(valor) {
@@ -851,9 +866,23 @@
             document.getElementById("modal-import-lote").classList.add("hidden");
         }
 
+        async function executarChamadasEmLoteComLimite(tarefas, limite = 4) {
+            const fila = [...tarefas];
+            const executores = Array.from({ length: Math.min(limite, fila.length) }, async () => {
+                while (fila.length > 0) {
+                    const fn = fila.shift();
+                    if (fn) {
+                        try { await fn(); } catch (e) {}
+                    }
+                }
+            });
+            await Promise.all(executores);
+        }
+
         async function processarImportacaoLote() {
             const texto = document.getElementById("textarea-lote-nfs").value.trim();
             const cnpjSelecionado = document.getElementById("select-lote-cnpj").value;
+            const cnpjAlvoDigitos = normDigitos(cnpjSelecionado);
             const nomeFilial = cnpjSelecionado.includes("0002-16") ? "Filial (Campo Grande)" : "Matriz (Dourados)";
 
             if (!texto) {
@@ -861,12 +890,14 @@
                 return;
             }
 
-            const linhas = texto.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+            const linhas = texto.split(/
+?
+/).map(l => l.trim()).filter(l => l.length > 0);
             const itensLote = [];
 
             for (const linha of linhas) {
-                if (linha.includes("\t") || linha.includes(";")) {
-                    const partes = linha.split(/[\t;]+/);
+                if (linha.includes("	") || linha.includes(";")) {
+                    const partes = linha.split(/[	;]+/);
                     const nf = (partes[0] || "").trim();
                     const origem = partes.slice(1).join(" ").trim();
                     if (nf) itensLote.push({ nf, origem });
@@ -887,23 +918,41 @@
                 return;
             }
 
-            if (!confirm(`Deseja importar/sincronizar o lote completo para a ${nomeFilial}?\n\n* Notas ausentes no lote colado serão marcadas automaticamente como ENTREGUES com a data de hoje.`)) {
+            if (!confirm(`Deseja importar/sincronizar o lote completo para a ${nomeFilial}?
+
+* Notas que não aparecerem no lote serão marcadas como ENTREGUES com a data de hoje.`)) {
                 return;
             }
 
             fecharModalImportacaoLote();
+            mostrarToast("Sincronizando lote e baixando notas ausentes... ⏳", 4500);
 
-            const nfsNoLoteSet = new Set(itensLote.map(i => norm(i.nf)));
-            const notasParaMarcarEntregue = baseCargas.filter(i => {
-                const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
-                if (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE") return false;
+            const nfsNoLoteSet = new Set(itensLote.map(i => normNf(i.nf)).filter(Boolean));
+            const dataHojeIso = new Date().toISOString().split("T")[0];
 
-                const cnpjItem = String(i.cnpj || i["CNPJ Destinatário"] || "");
-                if (!cnpjItem.includes(cnpjSelecionado)) return false;
+            const notasParaBaixar = baseCargas.filter(i => {
+                const statusAtual = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
+                if (statusAtual === "TRUE" || statusAtual === "SIM" || statusAtual === "ENTREGUE") return false;
 
-                const nfItem = norm(i.nota || i["Número da NF"] || i.nf || "");
-                return nfItem && !nfsNoLoteSet.has(nfItem);
+                const cnpjItemDigitos = normDigitos(i.cnpj || i["CNPJ Destinatário"] || "09.253.819/0001-35");
+                if (cnpjAlvoDigitos && cnpjItemDigitos !== cnpjAlvoDigitos) return false;
+
+                const nfChave = normNf(obterNfItem(i));
+                return nfChave && !nfsNoLoteSet.has(nfChave);
             });
+
+            notasParaBaixar.forEach(nota => {
+                const idAntigo = nota.id || nota["ID_Registro"];
+                nota.status = "ENTREGUE";
+                nota["Entregue? (checkbox)"] = "TRUE";
+                nota.dataBaixa = dataHojeIso;
+                if (idAntigo) salvarDataBaixaLocal(idAntigo, dataHojeIso);
+            });
+
+            salvarCacheLocal("cargas", baseCargas);
+            atualizarEstatisticas();
+            renderizarCargas();
+            renderizarHistorico();
 
             try {
                 const response = await fetch(WEB_APP_URL, {
@@ -913,28 +962,20 @@
                         action: "importLote",
                         modulo: "followup",
                         cnpj: cnpjSelecionado,
-                        itens: itensLote
+                        itens: itensLote,
+                        baixarAusentes: true,
+                        nfsAtivas: Array.from(nfsNoLoteSet),
+                        dataBaixa: dataHojeIso
                     })
                 });
 
                 const resultado = await response.json();
-                const dataHojeIso = new Date().toISOString().split("T")[0];
-                const notasBaixadasLote = [];
+                const servidorJaBaixou = typeof resultado.baixadas === "number";
 
-                for (const notaAntiga of notasParaMarcarEntregue) {
-                    const idAntigo = notaAntiga.id || notaAntiga["ID_Registro"];
-                    if (idAntigo) {
-                        notaAntiga.status = "ENTREGUE";
-                        notaAntiga["Entregue? (checkbox)"] = "TRUE";
-                        notaAntiga.dataBaixa = dataHojeIso;
-                        salvarDataBaixaLocal(idAntigo, dataHojeIso);
-                        notasBaixadasLote.push(notaAntiga);
-                    }
-                }
-
-                await Promise.all(
-                    notasBaixadasLote.map((notaAntiga) => {
-                        const idAntigo = notaAntiga.id || notaAntiga["ID_Registro"];
+                if (!servidorJaBaixou && notasParaBaixar.length > 0) {
+                    const tarefasBaixa = notasParaBaixar.map(nota => () => {
+                        const idAntigo = nota.id || nota["ID_Registro"];
+                        if (!idAntigo) return Promise.resolve();
                         return fetch(WEB_APP_URL, {
                             method: "POST",
                             headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -943,19 +984,27 @@
                                 modulo: "followup",
                                 id: idAntigo,
                                 ID_Registro: idAntigo,
-                                status: "ENTREGUE"
+                                status: "ENTREGUE",
+                                dataBaixa: dataHojeIso
                             })
                         });
-                    })
-                );
+                    });
+                    await executarChamadasEmLoteComLimite(tarefasBaixa, 4);
+                }
 
                 if (resultado.status === "sucesso") {
                     await carregarCargas(true);
-                    alert(`Sincronização Concluída com Sucesso!\n\n• Novas adicionadas: ${resultado.inseridas}\n• Notas anteriores baixadas automaticamente: ${notasBaixadasLote.length}`);
+                    const totalBaixadas = servidorJaBaixou ? resultado.baixadas : notasParaBaixar.length;
+                    alert(`Sincronização Concluída com Sucesso!
+
+• Novas adicionadas: ${resultado.inseridas ?? itensLote.length}
+• Notas baixadas automaticamente: ${totalBaixadas}`);
                 } else {
+                    await carregarCargas(true);
                     alert("Erro ao processar no servidor: " + (resultado.message || resultado.mensagem || "Falha desconhecida"));
                 }
             } catch (e) {
+                await carregarCargas(true);
                 alert("Erro de comunicação ao importar lote.");
             }
         }
@@ -977,7 +1026,7 @@
                 const transpItem = i.transportadora || i["TRANSPORTADORA"] || i["Transp."] || i["Transportadora"] || "";
                 if (norm(transpItem) !== norm(transpSelecionada)) return false;
 
-                const nf = String(i.nota || i["Número da NF"] || i.nf || "");
+                const nf = String(obterNfItem(i));
                 const emitente = norm(i.origem || i["Emitente (Razão Social)"] || "");
                 if (!norm(nf).includes(search) && !emitente.includes(search)) return false;
 
@@ -997,16 +1046,20 @@
                 gruposPorCnpj[cnpj].push(i);
             });
 
-            let textoMensagem = "Olá, por favor informar o status de rastreio e previsão das notas abaixo:\n";
+            let textoMensagem = "Olá, por favor informar o status de rastreio e previsão das notas abaixo:
+";
             for (const cnpj in gruposPorCnpj) {
                 const nomeFilial = cnpj.includes("0002-16") ? "Filial Campo Grande" : "Matriz Dourados";
-                textoMensagem += `\n*CNPJ Destinatário: ${cnpj} (${nomeFilial})*\n`;
+                textoMensagem += `
+*CNPJ Destinatário: ${cnpj} (${nomeFilial})*
+`;
                 gruposPorCnpj[cnpj].forEach(i => {
-                    const nf = i.nota || i["Número da NF"] || i.nf || "S/N";
+                    const nf = obterNfItem(i) || "S/N";
                     const emitente = (i.origem || i["Emitente (Razão Social)"] || "FORNECEDOR").toUpperCase();
                     const rawPrevisao = i.previsao || i["Previsão Entrega"] || "";
                     const dataFormatada = formatarDataExibicao(rawPrevisao);
-                    textoMensagem += `- NF *${nf}* (${emitente}) | Previsão: ${dataFormatada === "-" ? "N/A" : dataFormatada}\n`;
+                    textoMensagem += `- NF *${nf}* (${emitente}) | Previsão: ${dataFormatada === "-" ? "N/A" : dataFormatada}
+`;
                 });
             }
 
@@ -1162,27 +1215,19 @@
         function processarDatasBaixaCarregamento() {
             const mapaDatas = obterDatasBaixaSalvas();
             const dataHojeIso = new Date().toISOString().split("T")[0];
-            let recemBaixadasCount = 0;
 
             baseCargas.forEach(i => {
                 const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
                 const isEntregue = (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE");
-                const cId = String(i.id || i["ID_Registro"]);
+                const cId = String(i.id || i["ID_Registro"] || "");
 
                 if (isEntregue) {
-                    if (mapaDatas[cId]) {
+                    if (cId && mapaDatas[cId]) {
                         i.dataBaixa = mapaDatas[cId];
-                    } else if (i.dataConclusao || i["Data Conclusão"]) {
-                        i.dataBaixa = i.dataConclusao || i["Data Conclusão"];
+                    } else if (i.dataBaixa || i["DataBaixa"] || i.dataConclusao || i["Data Conclusão"]) {
+                        i.dataBaixa = i.dataBaixa || i["DataBaixa"] || i.dataConclusao || i["Data Conclusão"];
                     } else {
-                        const cnpj = String(i.cnpj || i["CNPJ Destinatário"] || "");
-                        if (cnpj.includes("0002-16") && recemBaixadasCount < 11) {
-                            i.dataBaixa = dataHojeIso;
-                            salvarDataBaixaLocal(cId, dataHojeIso);
-                            recemBaixadasCount++;
-                        } else {
-                            i.dataBaixa = "";
-                        }
+                        i.dataBaixa = i.dataBaixa || dataHojeIso;
                     }
                 }
             });
@@ -1302,7 +1347,7 @@
                 const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
                 if (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE") return false;
 
-                const nf = String(i.nota || i["Número da NF"] || i.nf || "");
+                const nf = String(obterNfItem(i));
                 const emitente = norm(i.origem || i["Emitente (Razão Social)"] || "");
                 const transp = norm(i.transportadora || i["TRANSPORTADORA"] || i["Transp."] || i["Transportadora"] || "");
 
@@ -1397,7 +1442,7 @@
             renderizarCargas();
             mostrarToast(`Atualizando ${alvos.length} carga(s)... ⏳`, 2500);
 
-            await Promise.all(alvos.map(c => {
+            const tarefas = alvos.map(c => () => {
                 const cId = c.id || c["ID_Registro"];
                 return fetch(WEB_APP_URL, {
                     method: "POST",
@@ -1412,8 +1457,9 @@
                         telefone: c.telefone,
                         whatsapp: c.whatsapp
                     })
-                }).catch(() => {});
-            }));
+                });
+            });
+            await executarChamadasEmLoteComLimite(tarefas, 4);
             mostrarToast("Transportadora aplicada em lote! ✓");
         }
 
@@ -1438,7 +1484,7 @@
             renderizarCargas();
             mostrarToast(`Atualizando previsão de ${alvos.length} carga(s)... ⏳`, 2500);
 
-            await Promise.all(alvos.map(c => {
+            const tarefas = alvos.map(c => () => {
                 const cId = c.id || c["ID_Registro"];
                 return fetch(WEB_APP_URL, {
                     method: "POST",
@@ -1450,8 +1496,9 @@
                         ID_Registro: cId,
                         previsao: novaData
                     })
-                }).catch(() => {});
-            }));
+                });
+            });
+            await executarChamadasEmLoteComLimite(tarefas, 4);
             mostrarToast("Previsão atualizada em lote! ✓");
         }
 
@@ -1477,7 +1524,7 @@
             renderizarHistorico();
             mostrarToast(`Baixando ${alvos.length} carga(s)... ⏳`, 2500);
 
-            await Promise.all(alvos.map(c => {
+            const tarefas = alvos.map(c => () => {
                 const cId = c.id || c["ID_Registro"];
                 return fetch(WEB_APP_URL, {
                     method: "POST",
@@ -1487,10 +1534,12 @@
                         modulo: "followup",
                         id: cId,
                         ID_Registro: cId,
-                        status: "ENTREGUE"
+                        status: "ENTREGUE",
+                        dataBaixa: dataHojeIso
                     })
-                }).catch(() => {});
-            }));
+                });
+            });
+            await executarChamadasEmLoteComLimite(tarefas, 4);
             mostrarToast("Cargas marcadas como entregues! ✓");
         }
 
@@ -1595,7 +1644,7 @@
                 const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
                 if (statusEntregue !== "TRUE" && statusEntregue !== "SIM" && statusEntregue !== "ENTREGUE") return false;
 
-                const nf = String(i.nota || i["Número da NF"] || i.nf || "");
+                const nf = String(obterNfItem(i));
                 const emitente = norm(i.origem || i["Emitente (Razão Social)"] || "");
                 const transp = norm(i.transportadora || i["TRANSPORTADORA"] || i["Transp."] || i["Transportadora"] || "");
                 return norm(nf).includes(search) || emitente.includes(search) || transp.includes(search);
@@ -1614,7 +1663,7 @@
         function montarCardCarga(i, container, isHistorico) {
             const id = i.id || i["ID_Registro"];
             const idStr = String(id);
-            const nf = i.nota || i["Número da NF"] || i.nf || "S/N";
+            const nf = obterNfItem(i) || "S/N";
             const emitente = i.origem || i["Emitente (Razão Social)"] || "Fornecedor";
             const transpNome = i.transportadora || i["TRANSPORTADORA"] || i["Transp."] || i["Transportadora"] || "";
 
@@ -1813,7 +1862,9 @@
 
                 if (outrasAbertas.length > 0) {
                     const aplicarEmOutras = confirm(
-                        `Existem mais ${outrasAbertas.length} carga(s) em aberto de "${item.origem || fornecedorTarget}" para esta filial.\n\nDeseja aplicar a transportadora "${valor || "Sem transportadora"}" em todas elas?`
+                        `Existem mais ${outrasAbertas.length} carga(s) em aberto de "${item.origem || fornecedorTarget}" para esta filial.
+
+Deseja aplicar a transportadora "${valor || "Sem transportadora"}" em todas elas?`
                     );
                     if (aplicarEmOutras) {
                         cargasParaAtualizar = [item, ...outrasAbertas];
@@ -1849,27 +1900,26 @@
             mostrarToast(`Atualizando ${cargasParaAtualizar.length} registro(s)... ⏳`, 2500);
 
             try {
-                await Promise.all(
-                    cargasParaAtualizar.map(c => {
-                        const cId = c.id || c["ID_Registro"];
-                        return fetch(WEB_APP_URL, {
-                            method: "POST",
-                            headers: { "Content-Type": "text/plain;charset=utf-8" },
-                            body: JSON.stringify({
-                                action: "updateFollowUp",
-                                modulo: "followup",
-                                id: cId,
-                                ID_Registro: cId,
-                                transportadora: c.transportadora,
-                                previsao: c.previsao,
-                                obs: c.obs,
-                                site: c.site,
-                                telefone: c.telefone,
-                                whatsapp: c.whatsapp
-                            })
-                        });
-                    })
-                );
+                const tarefas = cargasParaAtualizar.map(c => () => {
+                    const cId = c.id || c["ID_Registro"];
+                    return fetch(WEB_APP_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            action: "updateFollowUp",
+                            modulo: "followup",
+                            id: cId,
+                            ID_Registro: cId,
+                            transportadora: c.transportadora,
+                            previsao: c.previsao,
+                            obs: c.obs,
+                            site: c.site,
+                            telefone: c.telefone,
+                            whatsapp: c.whatsapp
+                        })
+                    });
+                });
+                await executarChamadasEmLoteComLimite(tarefas, 4);
                 mostrarToast("Atualizado com sucesso! ✓");
             } catch (e) {
                 mostrarToast("Erro ao sincronizar alteração no servidor.", 2800);
@@ -1952,14 +2002,14 @@
                 const fornecA = String(a.origem || a["Emitente (Razão Social)"] || "").toUpperCase().trim();
                 const fornecB = String(b.origem || b["Emitente (Razão Social)"] || "").toUpperCase().trim();
                 if (fornecA !== fornecB) return fornecA.localeCompare(fornecB);
-                const nfA = parseFloat(a.nota || a["Número da NF"] || a.nf || 0) || 0;
-                const nfB = parseFloat(b.nota || b["Número da NF"] || b.nf || 0) || 0;
+                const nfA = parseFloat(obterNfItem(a) || 0) || 0;
+                const nfB = parseFloat(obterNfItem(b) || 0) || 0;
                 return nfA - nfB;
             });
 
             let linhasTabelaHtml = "";
             itensFiltrados.forEach((i, index) => {
-                const nf = i.nota || i["Número da NF"] || i.nf || "S/N";
+                const nf = obterNfItem(i) || "S/N";
                 const emitente = i.origem || i["Emitente (Razão Social)"] || "Fornecedor";
                 const cnpj = i.cnpj || i["CNPJ Destinatário"] || "09.253.819/0001-35";
 
@@ -2038,7 +2088,7 @@
             mudarAba("cargas");
             alternarFormulario(true);
             document.getElementById("reg-id-edicao").value = item.id || item["ID_Registro"] || "";
-            document.getElementById("reg-nf").value = item.nota || item["Número da NF"] || item.nf || "";
+            document.getElementById("reg-nf").value = obterNfItem(item);
             document.getElementById("reg-origem").value = item.origem || item["Emitente (Razão Social)"] || "";
             document.getElementById("reg-cnpj").value = item.cnpj || item["CNPJ Destinatário"] || "09.253.819/0001-35";
 
@@ -2243,11 +2293,11 @@
         async function toggleEntrega(id, status) {
             selecionadosSet.delete(String(id));
             const item = baseCargas.find(i => String(i.id || i["ID_Registro"]) === String(id));
+            const dataHojeIso = new Date().toISOString().split("T")[0];
             if (item) {
                 item.status = status ? "ENTREGUE" : "EM TRÂNSITO";
                 item["Entregue? (checkbox)"] = status ? "TRUE" : "FALSE";
                 if (status) {
-                    const dataHojeIso = new Date().toISOString().split("T")[0];
                     item.dataBaixa = dataHojeIso;
                     salvarDataBaixaLocal(id, dataHojeIso);
                 } else {
@@ -2267,7 +2317,8 @@
                         modulo: "followup",
                         id,
                         ID_Registro: id,
-                        status: status ? "ENTREGUE" : "EM TRÂNSITO"
+                        status: status ? "ENTREGUE" : "EM TRÂNSITO",
+                        dataBaixa: status ? dataHojeIso : ""
                     })
                 });
                 carregarCargas(false);
@@ -2314,15 +2365,14 @@
             renderizarCargas();
             renderizarHistorico();
 
-            await Promise.all(
-                idsParaExcluir.map(id =>
-                    fetch(WEB_APP_URL, {
-                        method: "POST",
-                        headers: { "Content-Type": "text/plain;charset=utf-8" },
-                        body: JSON.stringify({ action: "deleteFollowUp", modulo: "followup", id, ID_Registro: id })
-                    }).catch(() => {})
-                )
+            const tarefas = idsParaExcluir.map(id => () =>
+                fetch(WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "deleteFollowUp", modulo: "followup", id, ID_Registro: id })
+                })
             );
+            await executarChamadasEmLoteComLimite(tarefas, 4);
             carregarCargas(false);
         }
 
