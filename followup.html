@@ -513,7 +513,7 @@
 
                 <div class="flex flex-col gap-1">
                     <label class="text-[10px] font-bold text-gray-400 uppercase">Cole os dados (NF e Fornecedor separados por TAB, ponto e vírgula ou espaço):</label>
-                    <textarea id="textarea-lote-nfs" rows="6" placeholder="Ex:&#10;105432	SCHADEK&#10;105433	NGK&#10;105434	BOSCH" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white font-mono placeholder-gray-600 resize-none"></textarea>
+                    <textarea id="textarea-lote-nfs" rows="6" placeholder="Ex:&#10;105432&#9;SCHADEK&#10;105433&#9;NGK&#10;105434&#9;BOSCH" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white font-mono placeholder-gray-600 resize-none"></textarea>
                 </div>
             </div>
 
@@ -565,19 +565,24 @@
             return null;
         }
 
-        window.onload = function () {
+        function iniciarFollowUp() {
+            if (window._followupIniciado) return;
+            window._followupIniciado = true;
+
             const cargasCache = obterCacheLocal("cargas");
             const transpCache = obterCacheLocal("transp");
 
             if (transpCache) {
-                baseTransp = transpCache;
+                const listaT = Array.isArray(transpCache) ? transpCache : (Array.isArray(transpCache?.data) ? transpCache.data : []);
+                baseTransp = listaT;
                 preencherSelectTransportadoras();
                 atualizarSelectFiltroTransportadoras();
                 renderizarTransportadoras();
             }
 
             if (cargasCache) {
-                baseCargas = cargasCache;
+                const listaC = Array.isArray(cargasCache) ? cargasCache : (Array.isArray(cargasCache?.data) ? cargasCache.data : []);
+                baseCargas = listaC;
                 processarDatasBaixaCarregamento();
                 atualizarEstatisticas();
                 atualizarSelectFiltroTransportadoras();
@@ -586,8 +591,8 @@
             }
 
             carregarTransportadoras();
-            carregarCargas(false);
-        };
+            carregarCargas(true);
+        }
 
         function norm(str) {
             return String(str || "")
@@ -647,8 +652,9 @@
                 return;
             }
 
-            const linhas = texto.split(/[
-]+/).map(l => l.trim()).filter(l => l.length > 0);
+            const linhas = texto.split(/
+?
+/).map(l => l.trim()).filter(l => l.length > 0);
             const itensLote = [];
 
             for (const linha of linhas) {
@@ -933,9 +939,10 @@
             try {
                 const res = await fetch(`${WEB_APP_URL}?tipo=followup`);
                 const data = await res.json();
-                if (Array.isArray(data)) {
-                    baseCargas = data;
-                    salvarCacheLocal("cargas", data);
+                const listaCargas = Array.isArray(data) ? data : (Array.isArray(data?.data) ? data.data : (Array.isArray(data?.items) ? data.items : null));
+                if (listaCargas) {
+                    baseCargas = listaCargas;
+                    salvarCacheLocal("cargas", listaCargas);
                     processarDatasBaixaCarregamento();
                     atualizarEstatisticas();
                     atualizarSelectFiltroTransportadoras();
@@ -983,9 +990,10 @@
             try {
                 const res = await fetch(`${WEB_APP_URL}?tipo=transportadoras`);
                 const data = await res.json();
-                if (Array.isArray(data)) {
-                    baseTransp = data;
-                    salvarCacheLocal("transp", data);
+                const listaTransp = Array.isArray(data) ? data : (Array.isArray(data?.data) ? data.data : (Array.isArray(data?.items) ? data.items : null));
+                if (listaTransp) {
+                    baseTransp = listaTransp;
+                    salvarCacheLocal("transp", listaTransp);
                     preencherSelectTransportadoras();
                     atualizarSelectFiltroTransportadoras();
                     renderizarTransportadoras();
@@ -1270,7 +1278,7 @@
                         <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStatusClass}">
                             ${statusAtualTexto}
                         </span>
-                        <button type="button" onclick='prepararEdicao(${JSON.stringify(i)})' class="bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="Editar carga completa">
+                        <button type="button" data-item="${encodeURIComponent(JSON.stringify(i))}" onclick="prepararEdicao(JSON.parse(decodeURIComponent(this.dataset.item)))" class="bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="Editar carga completa">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </button>
                         <button type="button" onclick="excluirCarga('${id}')" class="bg-slate-800 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-slate-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="Excluir carga">
@@ -1934,6 +1942,14 @@ Deseja aplicar a transportadora "${valor || "Sem transportadora"}" em todas elas
                 container.appendChild(card);
             });
         }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", iniciarFollowUp);
+        } else {
+            iniciarFollowUp();
+        }
+        window.addEventListener("load", iniciarFollowUp);
+        setTimeout(iniciarFollowUp, 150);
     </script>
 </body>
 </html>
