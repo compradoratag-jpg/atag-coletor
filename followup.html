@@ -4,19 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ATAG - Gestão de Cargas & Transportes</title>
-    
+
     <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#0F172A">
+    <meta name="theme-color" content="#0B0F19">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ATAG Cargas">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <script>
@@ -28,8 +25,8 @@
                         atag: {
                             red: '#E53E3E',
                             redDark: '#9B2C2C',
-                            bg: '#0F172A',
-                            card: 'rgba(30, 41, 59, 0.92)',
+                            bg: '#0B0F19',
+                            card: 'rgba(30, 41, 59, 0.90)',
                             border: '#334155',
                             accent: '#38BDF8',
                             success: '#22C55E',
@@ -38,7 +35,7 @@
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
@@ -49,35 +46,53 @@
             -webkit-tap-highlight-color: transparent;
             position: relative;
             min-height: 100vh;
+            overflow-x: hidden;
         }
+
         body::before {
             content: "";
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background-image: url('atag_logo.png');
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('./atag_logo.png');
             background-repeat: no-repeat;
-            background-position: 65% center;
-            background-size: 55% auto; 
-            opacity: 0.06;
+            background-position: 68% center;
+            background-size: 52% auto;
+            opacity: 0.05;
             pointer-events: none;
             z-index: 0;
         }
+
         .glass-card {
-            background-color: rgba(30, 41, 59, 0.88);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background-color: rgba(30, 41, 59, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             position: relative;
             z-index: 10;
+            box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
         }
-        .atag-logo-glow { filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.25)); }
+
+        .atag-logo-glow {
+            filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.25));
+        }
+
         input:focus, textarea:focus, select:focus {
             border-color: #38BDF8 !important;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22) !important;
             outline: none;
-            transition: all 0.1s ease-in-out;
         }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-        .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: #0F172A; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
@@ -86,23 +101,18 @@
             @page {
                 size: A4 portrait;
                 margin: 8mm 12mm 12mm 12mm;
-                @bottom-right {
-                    content: counter(page) " / " counter(pages);
-                    font-size: 9px;
-                    font-family: 'Inter', sans-serif;
-                }
             }
 
-            body { 
-                background: white !important; 
-                color: black !important; 
+            body {
+                background: white !important;
+                color: black !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
 
             body::before { display: none !important; }
             header, footer, .no-print, .glass-card:not(#relatorio-a4-container) { display: none !important; }
-            
+
             #modal-relatorio-a4 {
                 position: static !important;
                 background: white !important;
@@ -123,16 +133,9 @@
                 margin: 0 !important;
             }
 
-            thead tr {
+            thead tr, thead th {
                 background-color: #1e293b !important;
                 color: #ffffff !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-
-            thead th {
-                color: #ffffff !important;
-                background-color: #1e293b !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -148,14 +151,18 @@
     <header class="glass-card border-b border-atag-border p-3 px-4 sticky top-0 z-40 shadow-xl flex flex-col lg:flex-row justify-between items-center gap-3 no-print">
         <div class="flex items-center justify-between w-full lg:w-auto">
             <div class="flex items-center gap-3">
-                <a href="./index.html" class="bg-slate-800 hover:bg-slate-700 text-atag-accent border border-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition-all active:scale-95 shadow">
+                <a href="./index.html" class="bg-slate-800 hover:bg-slate-700 text-atag-accent border border-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow">
                     <i class="fa-solid fa-arrow-left text-xs"></i>
                     <span class="hidden sm:inline">Módulos</span>
                 </a>
-                <img src="atag_logo.png" alt="Logo ATAG" class="h-8 w-auto atag-logo-glow rounded object-contain">
+                <img src="./atag_logo.png" alt="Logo ATAG" class="h-8 w-auto atag-logo-glow rounded object-contain">
                 <div>
-                    <h1 class="text-xs font-black text-gray-100 uppercase tracking-wide leading-none">Gestão de Cargas & Transportes</h1>
-                    <p class="text-[10px] text-gray-400 font-medium">ATAG Auto Peças <span class="text-atag-accent">| Admin Completo</span></p>
+                    <h1 class="text-xs sm:text-sm font-black text-gray-100 uppercase tracking-wide leading-none">
+                        Gestão de Cargas & Transportes
+                    </h1>
+                    <p class="text-[10px] text-gray-400 font-medium mt-0.5">
+                        ATAG Auto Peças • Dourados / MS
+                    </p>
                 </div>
             </div>
 
@@ -165,23 +172,31 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800">
-            <button onclick="mudarAba('cargas')" id="nav-desk-cargas" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40"><i class="fa-solid fa-truck-fast mr-1"></i> Cargas</button>
-            <button onclick="mudarAba('historico')" id="nav-desk-historico" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white"><i class="fa-solid fa-clipboard-check mr-1"></i> Histórico</button>
-            <button onclick="mudarAba('transp')" id="nav-desk-transp" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white"><i class="fa-solid fa-address-book mr-1"></i> Transportadoras</button>
-        </div>
+        <!-- NAVEGAÇÃO PRINCIPAL -->
+        <nav class="flex items-center gap-1.5 bg-slate-900/95 p-1.5 rounded-xl border border-slate-800 w-full lg:w-auto justify-center">
+            <button onclick="mudarAba('cargas')" id="nav-desk-cargas" class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40">
+                <i class="fa-solid fa-truck-fast mr-1"></i> Cargas
+            </button>
+            <button onclick="mudarAba('historico')" id="nav-desk-historico" class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white">
+                <i class="fa-solid fa-clipboard-check mr-1"></i> Histórico
+            </button>
+            <button onclick="mudarAba('transp')" id="nav-desk-transp" class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white">
+                <i class="fa-solid fa-address-book mr-1"></i> Transportadoras
+            </button>
+        </nav>
 
-        <div class="hidden lg:flex items-center gap-2.5">
-            <button onclick="filtrarPorEstatistica('transito')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/50 px-3 py-1 rounded-lg text-center flex items-center gap-2 transition-all cursor-pointer" title="Filtrar Em Trânsito">
-                <span class="text-[10px] font-bold text-gray-400 uppercase">Trânsito:</span>
+        <!-- INDICADORES & STATUS DESKTOP -->
+        <div class="hidden lg:flex items-center gap-2">
+            <button onclick="filtrarPorEstatistica('transito')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Filtrar cargas em trânsito">
+                <span class="text-[10px] font-bold text-gray-400 uppercase">Trânsito</span>
                 <span id="stat-transito" class="text-xs font-black text-amber-400">0</span>
             </button>
-            <button onclick="filtrarPorEstatistica('pendentes')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-red-500/50 px-3 py-1 rounded-lg text-center flex items-center gap-2 transition-all cursor-pointer" title="Filtrar Pendentes/Atrasadas">
-                <span class="text-[10px] font-bold text-gray-400 uppercase">Pendentes:</span>
+            <button onclick="filtrarPorEstatistica('pendentes')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-red-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Filtrar cargas pendentes ou atrasadas">
+                <span class="text-[10px] font-bold text-gray-400 uppercase">Pendentes</span>
                 <span id="stat-pendentes" class="text-xs font-black text-atag-red">0</span>
             </button>
-            <button onclick="filtrarPorEstatistica('entregues')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 px-3 py-1 rounded-lg text-center flex items-center gap-2 transition-all cursor-pointer" title="Ir para Histórico (Entregues)">
-                <span class="text-[10px] font-bold text-gray-400 uppercase">Entregues:</span>
+            <button onclick="filtrarPorEstatistica('entregues')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Abrir histórico de cargas entregues">
+                <span class="text-[10px] font-bold text-gray-400 uppercase">Entregues</span>
                 <span id="stat-entregues" class="text-xs font-black text-emerald-400">0</span>
             </button>
             <div id="status-badge-desk" class="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs px-3 py-1.5 rounded-full font-semibold ml-1">
@@ -191,78 +206,68 @@
         </div>
     </header>
 
-    <!-- MAIN CONTAINER -->
-    <main class="flex-1 max-w-md lg:max-w-7xl w-full mx-auto p-3 pb-20 lg:pb-4 flex flex-col gap-3 relative z-10">
+    <!-- MAIN -->
+    <main class="flex-1 max-w-md lg:max-w-7xl w-full mx-auto p-3 sm:p-4 pb-24 lg:pb-6 flex flex-col gap-4 relative z-10">
 
-        <section id="view-cargas" class="flex flex-col gap-3">
-            <div class="lg:grid lg:grid-cols-12 lg:gap-4 lg:items-start">
+        <!-- ABA 1: CARGAS -->
+        <section id="view-cargas" class="flex flex-col gap-4">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
 
-                <!-- COLUNA ESQUERDA: FORMULÁRIO -->
-                <div id="coluna-formulario" class="lg:col-span-4 flex flex-col gap-3 mb-3 lg:mb-0 lg:sticky lg:top-24 z-20 no-print">
-                    <div class="glass-card border border-atag-border rounded-xl p-3.5 shadow-xl flex flex-col gap-2.5 max-h-[calc(100vh-120px)] overflow-y-auto">
-                        <div class="flex justify-between items-center border-b border-slate-700/60 pb-1.5">
-                            <h3 id="form-titulo" class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
+                <!-- COLUNA ESQUERDA: FORMULÁRIO DE REGISTRO / EDIÇÃO -->
+                <div id="coluna-formulario" class="lg:col-span-4 flex flex-col gap-3 mb-3 lg:mb-0 lg:sticky lg:top-20 z-20 no-print">
+                    <div class="glass-card border border-atag-border rounded-2xl p-4 shadow-xl flex flex-col gap-3">
+                        <div class="flex justify-between items-center border-b border-slate-700/70 pb-2">
+                            <h3 id="form-titulo" class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
                                 <i class="fa-solid fa-square-plus text-atag-accent"></i>
-                                Registrar Carga
+                                Registrar ou Editar Carga
                             </h3>
-                            <span id="form-badge" class="text-[9px] bg-atag-accent/20 text-atag-accent px-1.5 py-0.5 rounded font-bold">NOVO</span>
+                            <span id="form-badge" class="text-[10px] bg-atag-accent/20 text-atag-accent px-2 py-0.5 rounded-full font-bold">NOVO</span>
                         </div>
 
                         <input type="hidden" id="reg-id-edicao" value="">
 
                         <div class="flex flex-col gap-2.5">
-                            <div>
-                                <label class="text-[10px] font-bold text-gray-400 uppercase">NF / Nº Pedido *</label>
-                                <input type="text" id="reg-nf" placeholder="EX: 45892" class="form-input w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white uppercase mt-0.5 font-mono font-bold">
-                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                                <div>
+                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">NF / Nº Pedido *</label>
+                                    <input type="text" id="reg-nf" placeholder="Ex: 45892" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white uppercase font-mono font-bold">
+                                </div>
 
-                            <div>
-                                <label class="text-[10px] font-bold text-gray-400 uppercase">Origem / Fornecedor *</label>
-                                <input type="text" id="reg-origem" onblur="preencherDadosPorFornecedor()" placeholder="EX: SCHADEK, NGK..." class="form-input w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white uppercase mt-0.5 font-bold">
+                                <div>
+                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Origem / Fornecedor *</label>
+                                    <input type="text" id="reg-origem" onblur="preencherDadosPorFornecedor()" placeholder="Ex: SCHADEK, NGK..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold">
+                                </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <div>
-                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-0.5">Destinatário *</label>
-                                    <select id="reg-cnpj" onchange="preencherDadosPorFornecedor()" class="form-input w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-[11px] font-bold text-atag-accent">
+                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Filial Destino *</label>
+                                    <select id="reg-cnpj" onchange="preencherDadosPorFornecedor()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] font-bold text-atag-accent">
                                         <option value="09.253.819/0001-35">Matriz (Dourados)</option>
                                         <option value="09.253.819/0002-16">Filial (Campo Grande)</option>
                                     </select>
                                 </div>
+
                                 <div>
-                                    <div class="flex justify-between items-center mb-0.5">
+                                    <div class="flex justify-between items-center mb-1">
                                         <label class="text-[10px] font-bold text-gray-400 uppercase">Transportadora *</label>
-                                        <button onclick="mudarAba('transp')" class="text-[9px] text-atag-accent hover:underline">+ Nova</button>
+                                        <button type="button" onclick="mudarAba('transp')" class="text-[10px] text-atag-accent hover:underline font-bold">+ Nova</button>
                                     </div>
-                                    <select id="reg-transp" onchange="preencherDadosTransportadora()" class="form-input w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-[11px] font-bold text-white">
+                                    <select id="reg-transp" onchange="preencherDadosTransportadora()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] font-bold text-white">
                                         <option value="">Selecione...</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-3 gap-1.5 bg-slate-900/60 p-2 rounded-lg border border-slate-800 text-[10px]">
-                                <div>
-                                    <span class="text-gray-400 font-semibold block uppercase">Site Rastreio</span>
-                                    <input type="text" id="reg-site" placeholder="URL..." class="w-full bg-slate-950 border border-slate-800 rounded p-1 text-[10px] text-white mt-0.5">
-                                </div>
-                                <div>
-                                    <span class="text-gray-400 font-semibold block uppercase">Telefone</span>
-                                    <input type="text" id="reg-fone" placeholder="Tel..." class="w-full bg-slate-950 border border-slate-800 rounded p-1 text-[10px] text-white mt-0.5">
-                                </div>
-                                <div>
-                                    <span class="text-gray-400 font-semibold block uppercase">WhatsApp</span>
-                                    <input type="text" id="reg-whats" placeholder="Whats..." class="w-full bg-slate-950 border border-slate-800 rounded p-1 text-[10px] text-white mt-0.5">
-                                </div>
-                            </div>
-
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
-                                    <label class="text-[10px] font-bold text-gray-400 uppercase">Previsão Entrega</label>
-                                    <input type="date" id="reg-previsao" onchange="calcularStatusAutomaticoFormulario()" class="form-input w-full bg-slate-900 border border-slate-700 rounded-lg p-1.5 text-xs text-white mt-0.5">
+                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Previsão Entrega</label>
+                                    <input type="date" id="reg-previsao" onchange="calcularStatusAutomaticoFormulario()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-white">
                                 </div>
+
                                 <div>
-                                    <label class="text-[10px] font-bold text-gray-400 uppercase">Status</label>
-                                    <select id="reg-status" class="form-input w-full bg-slate-900 border border-slate-700 rounded-lg p-1.5 text-xs font-bold text-amber-400 mt-0.5">
+                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Status</label>
+                                    <select id="reg-status" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] font-bold text-amber-400">
                                         <option value="EM TRÂNSITO">Em Trânsito</option>
                                         <option value="PENDENTE / ATRASADA">Pendente / Atrasada</option>
                                         <option value="ENTREGUE">Entregue</option>
@@ -271,15 +276,37 @@
                             </div>
 
                             <div>
-                                <label class="text-[10px] font-bold text-gray-400 uppercase">Observações</label>
-                                <textarea id="reg-obs" rows="1" placeholder="Obs..." class="form-input w-full bg-slate-900 border border-slate-700 rounded-lg p-1.5 text-xs text-white mt-0.5 resize-none"></textarea>
+                                <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Observações</label>
+                                <input type="text" id="reg-obs" placeholder="Ex: Aguardando romaneio ou coleta..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                             </div>
 
-                            <div class="flex gap-2 mt-0.5">
+                            <!-- CONTATOS / RASTREIO (AUTO-PREENCHIDOS) -->
+                            <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800 flex flex-col gap-2">
+                                <span class="text-[10px] font-bold text-gray-400 uppercase flex items-center justify-between">
+                                    <span>Contato & Rastreio</span>
+                                    <span class="text-[9px] text-slate-500 font-normal">Preenchido ao escolher transp.</span>
+                                </span>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <div>
+                                        <span class="text-[9px] text-gray-400 font-semibold block uppercase">Site</span>
+                                        <input type="text" id="reg-site" placeholder="URL..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
+                                    </div>
+                                    <div>
+                                        <span class="text-[9px] text-gray-400 font-semibold block uppercase">Telefone</span>
+                                        <input type="text" id="reg-fone" placeholder="Tel..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
+                                    </div>
+                                    <div>
+                                        <span class="text-[9px] text-gray-400 font-semibold block uppercase">WhatsApp</span>
+                                        <input type="text" id="reg-whats" placeholder="Whats..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2 pt-1">
                                 <button id="btn-salvar-carga" onclick="salvarNovaCarga()" class="flex-1 bg-atag-red hover:bg-atag-redDark text-white py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all">
-                                    <i class="fa-solid fa-floppy-disk mr-1"></i> Salvar Carga
+                                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Carga
                                 </button>
-                                <button id="btn-cancelar-edicao" onclick="limparFormularioCarga()" class="hidden bg-slate-700 hover:bg-slate-600 text-white px-3 py-2.5 rounded-xl font-bold text-xs uppercase transition-all">
+                                <button id="btn-cancelar-edicao" onclick="limparFormularioCarga()" class="hidden bg-slate-700 hover:bg-slate-600 text-white px-3.5 py-2.5 rounded-xl font-bold text-xs uppercase transition-all" title="Cancelar edição">
                                     <i class="fa-solid fa-xmark"></i>
                                 </button>
                             </div>
@@ -287,102 +314,114 @@
                     </div>
                 </div>
 
-                <!-- COLUNA LISTAGEM -->
-                <div id="coluna-lista" class="lg:col-span-8 flex flex-col gap-2">
-                    <div class="glass-card border border-atag-border rounded-xl p-2.5 shadow-2xl flex flex-col gap-2 sticky top-[72px] lg:top-[76px] z-30 no-print backdrop-blur-md bg-slate-900/95">
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <div class="flex items-center gap-2 flex-1 min-w-[180px]">
-                                <i class="fa-solid fa-magnifying-glass text-atag-accent text-xs"></i>
-                                <input type="text" id="search-cargas" oninput="renderizarCargas()" placeholder="Buscar por NF, Transportadora, Origem..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                <!-- COLUNA DIREITA: FILTROS EM DUAS LINHAS + LISTA DE ATUALIZAÇÃO -->
+                <div id="coluna-lista" class="lg:col-span-8 flex flex-col gap-3">
+                    <div class="glass-card border border-atag-border rounded-2xl p-3 shadow-xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print bg-slate-900/95">
+                        <!-- LINHA 1: BUSCA E FILTROS -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <div class="sm:col-span-5 relative flex items-center">
+                                <i class="fa-solid fa-magnifying-glass text-atag-accent text-xs left-3 absolute pointer-events-none"></i>
+                                <input type="text" id="search-cargas" oninput="renderizarCargas()" placeholder="Buscar NF, fornecedor ou transp..." class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white">
                             </div>
-                            
-                            <div class="flex items-center gap-1.5">
-                                <select id="filtro-transportadora" onchange="renderizarCargas()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-bold text-atag-accent max-w-[150px] truncate" title="Filtrar por Transportadora">
+
+                            <div class="sm:col-span-4">
+                                <select id="filtro-transportadora" onchange="renderizarCargas()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-atag-accent truncate" title="Filtrar por Transportadora">
                                     <option value="TODAS">Todas Transportadoras</option>
                                 </select>
-                                <button onclick="copiarMensagemWhatsAppTransportadora()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 shadow" title="Gerar e copiar mensagem de cobrança WhatsApp">
-                                    <i class="fa-brands fa-whatsapp text-sm"></i> <span class="hidden sm:inline">Cobrar</span>
-                                </button>
                             </div>
 
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <button onclick="abrirModalImportacaoLote()" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 shadow transition-all active:scale-95" title="Importar Lote de Notas Fiscais e Fornecedores">
-                                    <i class="fa-solid fa-file-import text-sm"></i> <span class="hidden sm:inline">Importar Lote</span>
-                                </button>
-
-                                <select id="select-filtro-status" onchange="renderizarCargas()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-atag-accent">
-                                    <option value="TODAS">STATUS</option>
-                                    <option value="EM TRÂNSITO">TRÂNSITO</option>
-                                    <option value="PENDENTE / ATRASADA">PENDENTES</option>
-                                    <option value="SEM_DADOS">SEM DADOS (AGRUPADO)</option>
+                            <div class="sm:col-span-3">
+                                <select id="select-filtro-status" onchange="renderizarCargas()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-300">
+                                    <option value="TODAS">Todos Status</option>
+                                    <option value="EM TRÂNSITO">Em Trânsito</option>
+                                    <option value="PENDENTE / ATRASADA">Pendentes / Atrasadas</option>
+                                    <option value="SEM_DADOS">Sem Dados (Agrupado)</option>
                                 </select>
-                                <button onclick="apagarSelecionadas()" class="bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-500/30 px-2 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 shadow" title="Excluir marcadas">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                                <button onclick="abrirRelatorioImpressao(false)" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 shadow" title="Gerar Relatório para Impressão">
-                                    <i class="fa-solid fa-print"></i>
-                                </button>
-                                
-                                <button onclick="window.open('https://meudanfe.com.br/', 'MeuDanfeWindow', 'width=1200,height=800,scrollbars=yes,resizable=yes')" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow transition-all active:scale-95" title="Consultar Nota Fiscal no Meu Danfe">
-                                    <img src="https://meudanfe.com.br/favicon.ico" alt="Logo Meu Danfe" class="w-3.5 h-3.5 rounded-sm object-contain bg-white p-0.5">
-                                    <span class="hidden sm:inline">MeuDanfe</span>
-                                </button>
                             </div>
                         </div>
-                        <div class="flex justify-between items-center text-[10px] text-gray-400 border-t border-slate-700/50 pt-1 font-medium">
-                            <span>REGISTROS ATIVOS</span>
-                            <span id="total-cargas-contador" class="text-atag-accent font-bold">0 CARGAS</span>
+
+                        <!-- LINHA 2: AÇÕES RÁPIDAS -->
+                        <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-800">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <button onclick="abrirModalImportacaoLote()" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shadow transition-all active:scale-95">
+                                    <i class="fa-solid fa-file-import"></i>
+                                    <span>Importar Lote</span>
+                                </button>
+
+                                <button onclick="copiarMensagemWhatsAppTransportadora()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shadow transition-all active:scale-95">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                    <span>Cobrar WhatsApp</span>
+                                </button>
+
+                                <button onclick="abrirRelatorioImpressao(false)" class="bg-slate-800 hover:bg-slate-700 text-gray-200 border border-slate-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-all">
+                                    <i class="fa-solid fa-print text-atag-accent"></i>
+                                    <span>Relatório A4</span>
+                                </button>
+
+                                <button onclick="window.open('https://meudanfe.com.br/', 'MeuDanfeWindow', 'width=1200,height=800,scrollbars=yes,resizable=yes')" class="bg-slate-800 hover:bg-slate-700 text-gray-200 border border-slate-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-all" title="Consultar Nota Fiscal no Meu Danfe">
+                                    <img src="https://meudanfe.com.br/favicon.ico" alt="Meu Danfe" class="w-3.5 h-3.5 rounded-sm object-contain bg-white p-0.5">
+                                    <span>MeuDanfe</span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button onclick="apagarSelecionadas()" class="bg-red-600/15 hover:bg-red-600/25 text-red-400 border border-red-500/30 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all" title="Excluir cargas marcadas">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                    <span>Excluir</span>
+                                </button>
+                                <span id="total-cargas-contador" class="text-[11px] text-atag-accent font-extrabold bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-full">0 CARGAS</span>
+                            </div>
                         </div>
                     </div>
 
-                    <div id="lista-cargas" class="flex flex-col gap-2 mt-2">
-                        <!-- Injetado Dinamicamente -->
-                    </div>
+                    <div id="lista-cargas" class="flex flex-col gap-2.5"></div>
                 </div>
             </div>
         </section>
 
-        <!-- MÓDULO: HISTÓRICO -->
+        <!-- ABA 2: HISTÓRICO -->
         <section id="view-historico" class="hidden flex-col gap-3">
-            <div class="glass-card border border-atag-border rounded-xl p-3 shadow-2xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print backdrop-blur-md bg-slate-900/95">
+            <div class="glass-card border border-atag-border rounded-2xl p-3.5 shadow-xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print bg-slate-900/95">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-2 flex-1">
-                        <i class="fa-solid fa-magnifying-glass text-emerald-400 text-xs"></i>
-                        <input type="text" id="search-historico" oninput="renderizarHistorico()" placeholder="Buscar no histórico..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                    <div class="relative flex items-center flex-1 min-w-[200px]">
+                        <i class="fa-solid fa-magnifying-glass text-emerald-400 text-xs left-3 absolute pointer-events-none"></i>
+                        <input type="text" id="search-historico" oninput="renderizarHistorico()" placeholder="Buscar NF, fornecedor ou transportadora no histórico..." class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white">
                     </div>
-                    <button onclick="abrirRelatorioImpressao(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 shadow">
-                        <i class="fa-solid fa-print mr-1"></i> Relatório A4 (Histórico)
+                    <button onclick="abrirRelatorioImpressao(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Relatório A4 (Histórico)</span>
                     </button>
                 </div>
-                <div class="flex justify-between items-center text-[10px] text-gray-400 border-t border-slate-700/50 pt-1.5 font-medium">
-                    <span>CARGAS JÁ ENTREGUES</span>
-                    <span id="total-historico-contador" class="text-emerald-400 font-bold">0 ENTREGUES</span>
+                <div class="flex justify-between items-center text-[10px] text-gray-400 border-t border-slate-800 pt-2 font-semibold uppercase">
+                    <span>Cargas já entregues (com data de baixa)</span>
+                    <span id="total-historico-contador" class="text-emerald-400 font-black">0 ENTREGUES</span>
                 </div>
             </div>
 
-            <div id="lista-historico" class="flex flex-col gap-2 mt-2">
-                <!-- Injetado Dinamicamente -->
-            </div>
+            <div id="lista-historico" class="flex flex-col gap-2.5"></div>
         </section>
 
-        <!-- MÓDULO: TRANSPORTADORAS -->
+        <!-- ABA 3: TRANSPORTADORAS -->
         <section id="view-transp" class="hidden flex-col gap-3">
-            <div class="glass-card border border-atag-border rounded-xl p-3.5 shadow-xl flex flex-col gap-2.5">
-                <div class="flex justify-between items-center border-b border-slate-700 pb-1.5">
-                    <h3 class="text-xs font-bold text-white uppercase"><i class="fa-solid fa-truck text-atag-accent mr-1"></i> Cadastrar Nova Transportadora</h3>
+            <div class="glass-card border border-atag-border rounded-2xl p-4 shadow-xl flex flex-col gap-3">
+                <div class="flex justify-between items-center border-b border-slate-700/70 pb-2">
+                    <h3 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-truck text-atag-accent"></i>
+                        Cadastrar ou Atualizar Transportadora
+                    </h3>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                    <input type="text" id="transp-nome" placeholder="Nome..." class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white uppercase font-bold">
-                    <input type="text" id="transp-site" placeholder="Site de Rastreio..." class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white">
-                    <input type="text" id="transp-fone" placeholder="Telefone..." class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white">
-                    <input type="text" id="transp-whats" placeholder="WhatsApp..." class="bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white">
+                    <input type="text" id="transp-nome" placeholder="Nome da transportadora *" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold">
+                    <input type="text" id="transp-site" placeholder="Site de rastreio..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                    <input type="text" id="transp-fone" placeholder="Telefone..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                    <input type="text" id="transp-whats" placeholder="WhatsApp..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                 </div>
-                <button onclick="salvarTransportadora()" class="bg-atag-accent hover:bg-sky-400 text-slate-950 py-2 rounded-lg font-black text-xs uppercase shadow transition-all">Salvar Transportadora</button>
+                <button onclick="salvarTransportadora()" class="bg-atag-accent hover:bg-sky-400 text-slate-950 py-2.5 rounded-xl font-black text-xs uppercase shadow transition-all">
+                    Salvar Transportadora
+                </button>
             </div>
 
-            <div id="lista-transp" class="flex flex-col gap-2">
-                <!-- Injetado Dinamicamente -->
-            </div>
+            <div id="lista-transp" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </section>
 
     </main>
@@ -406,10 +445,12 @@
     </footer>
 
     <!-- MODAL RELATÓRIO A4 -->
-    <div id="modal-relatorio-a4" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[999] hidden flex flex-col items-center justify-start p-2 sm:p-6 overflow-y-auto">
+    <div id="modal-relatorio-a4" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[999] hidden flex flex-col items-center justify-start p-2 sm:p-6 overflow-y-auto">
         <div class="w-full max-w-4xl bg-slate-900 border border-slate-700 rounded-xl p-4 shadow-2xl mb-4 flex justify-between items-center no-print flex-wrap gap-2">
-            <h3 class="text-sm font-black text-white uppercase"><i class="fa-solid fa-file-pdf text-atag-accent mr-2"></i> Relatório A4</h3>
-            
+            <h3 class="text-sm font-black text-white uppercase">
+                <i class="fa-solid fa-file-pdf text-atag-accent mr-2"></i> Relatório A4
+            </h3>
+
             <div class="flex items-center gap-2 flex-wrap">
                 <select id="filtro-relatorio-filial" onchange="atualizarVisualizacaoRelatorioA4()" class="bg-slate-800 text-white text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 font-bold">
                     <option value="TODAS">Todas as Filiais</option>
@@ -422,7 +463,9 @@
                     <input type="date" id="filtro-relatorio-data-inicio" onchange="atualizarVisualizacaoRelatorioA4()" class="bg-slate-900 text-white text-[11px] p-1 rounded border border-slate-700">
                     <span class="text-[10px] font-bold text-gray-400 uppercase px-1">Até:</span>
                     <input type="date" id="filtro-relatorio-data-fim" onchange="atualizarVisualizacaoRelatorioA4()" class="bg-slate-900 text-white text-[11px] p-1 rounded border border-slate-700">
-                    <button onclick="limparFiltroDataRelatorio()" class="text-gray-400 hover:text-white px-1" title="Limpar datas"><i class="fa-solid fa-eraser text-xs"></i></button>
+                    <button onclick="limparFiltroDataRelatorio()" class="text-gray-400 hover:text-white px-1" title="Limpar datas">
+                        <i class="fa-solid fa-eraser text-xs"></i>
+                    </button>
                 </div>
 
                 <button onclick="window.print()" class="bg-atag-red hover:bg-atag-redDark text-white px-4 py-1.5 rounded-lg text-xs font-extrabold uppercase shadow flex items-center gap-1.5">
@@ -441,8 +484,8 @@
 
     <!-- MODAL IMPORTAÇÃO EM LOTE -->
     <div id="modal-import-lote" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="glass-card border border-slate-700 rounded-xl w-full max-w-lg p-5 shadow-2xl flex flex-col gap-4 bg-slate-900 text-white">
-            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+        <div class="glass-card border border-slate-700 rounded-2xl w-full max-w-lg p-5 shadow-2xl flex flex-col gap-4 bg-slate-900 text-white">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2.5">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-atag-accent flex items-center gap-2">
                     <i class="fa-solid fa-list-check"></i> Importar Lote (NF + Fornecedor)
                 </h3>
@@ -452,40 +495,40 @@
             </div>
 
             <div class="flex flex-col gap-3">
-                <div class="bg-amber-500/10 border border-amber-500/30 p-2.5 rounded-lg text-[11px] text-amber-300 flex items-start gap-2">
+                <div class="bg-amber-500/10 border border-amber-500/30 p-2.5 rounded-xl text-[11px] text-amber-300 flex items-start gap-2">
                     <i class="fa-solid fa-triangle-exclamation text-amber-400 text-sm mt-0.5 shrink-0"></i>
                     <div>
-                        <strong class="block uppercase font-black text-amber-400 mb-0.5">Aviso Importante: Importação Completa</strong>
-                        Importe sempre o <b>lote completo</b> de notas em aberto por filial. O sistema fará a sincronização automática: as notas ausentes no lote colado serão marcadas como <b>Entregues</b> com a data de hoje.
+                        <strong class="block uppercase font-black text-amber-400 mb-0.5">Aviso: Importação Completa por Filial</strong>
+                        Cole o lote completo de notas em aberto da filial selecionada. Notas que não aparecerem no lote serão marcadas como <b>Entregues</b> com a data de hoje.
                     </div>
                 </div>
 
                 <div>
-                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Filial Destinatária do Lote *</label>
-                    <select id="select-lote-cnpj" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs font-bold text-atag-accent focus:border-sky-400 focus:outline-none">
+                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Filial Destinatária *</label>
+                    <select id="select-lote-cnpj" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs font-bold text-atag-accent">
                         <option value="09.253.819/0001-35">Matriz (Dourados) - 09.253.819/0001-35</option>
                         <option value="09.253.819/0002-16">Filial (Campo Grande) - 09.253.819/0002-16</option>
                     </select>
                 </div>
 
                 <div class="flex flex-col gap-1">
-                    <label class="text-[10px] font-bold text-gray-400 uppercase">Cole os dados (NF &rarr; Fornecedor separadas por TAB ou Vírgula):</label>
-                    <textarea id="textarea-lote-nfs" rows="6" placeholder="Ex:&#10;105432	SCHADEK&#10;105433	NGK&#10;105434	BOSCH" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white font-mono placeholder-gray-600 resize-none focus:border-sky-400 focus:outline-none"></textarea>
+                    <label class="text-[10px] font-bold text-gray-400 uppercase">Cole os dados (NF e Fornecedor separados por TAB, ponto e vírgula ou espaço):</label>
+                    <textarea id="textarea-lote-nfs" rows="6" placeholder="Ex:&#10;105432	SCHADEK&#10;105433	NGK&#10;105434	BOSCH" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white font-mono placeholder-gray-600 resize-none"></textarea>
                 </div>
             </div>
 
             <div class="flex gap-2 pt-2 border-t border-slate-800">
-                <button onclick="fecharModalImportacaoLote()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-gray-300 py-2.5 rounded-lg text-xs font-bold uppercase">Cancelar</button>
-                <button onclick="processarImportacaoLote()" class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 py-2.5 rounded-lg text-xs font-black uppercase shadow">Processar Lote</button>
+                <button onclick="fecharModalImportacaoLote()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-gray-300 py-2.5 rounded-xl text-xs font-bold uppercase">Cancelar</button>
+                <button onclick="processarImportacaoLote()" class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 py-2.5 rounded-xl text-xs font-black uppercase shadow">Processar Lote</button>
             </div>
         </div>
     </div>
 
-    <div id="toast-copia" class="fixed bottom-14 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-2xl z-[80] hidden transition-all">
+    <!-- TOAST -->
+    <div id="toast-copia" class="fixed bottom-16 lg:bottom-6 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-2xl z-[80] hidden transition-all">
         Copiado com sucesso! ✓
     </div>
 
-    <!-- JAVASCRIPT OTIMIZADO -->
     <script>
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzQDDnTJjPoOSnEOT97bOazZURRjXWGk_VXAwwaNlzA3bP5lEKJ8FqJjiAe45ZM0zhQ/exec";
 
@@ -494,15 +537,15 @@
         let relatorioHistoricoAtual = false;
 
         function obterDatasBaixaSalvas() {
-            try { return JSON.parse(localStorage.getItem('atag_datas_baixa') || '{}'); } catch(e) { return {}; }
+            try { return JSON.parse(localStorage.getItem("atag_datas_baixa") || "{}"); } catch (e) { return {}; }
         }
 
         function salvarDataBaixaLocal(id, dataIso) {
             try {
                 const mapa = obterDatasBaixaSalvas();
                 mapa[String(id)] = dataIso;
-                localStorage.setItem('atag_datas_baixa', JSON.stringify(mapa));
-            } catch(e) {}
+                localStorage.setItem("atag_datas_baixa", JSON.stringify(mapa));
+            } catch (e) {}
         }
 
         function salvarCacheLocal(chave, dados) {
@@ -511,20 +554,20 @@
                     timestamp: Date.now(),
                     content: dados
                 }));
-            } catch(e) {}
+            } catch (e) {}
         }
 
         function obterCacheLocal(chave) {
             try {
                 const item = localStorage.getItem(`atag_cache_${chave}`);
                 if (item) return JSON.parse(item).content;
-            } catch(e) {}
+            } catch (e) {}
             return null;
         }
 
-        window.onload = function() {
-            const cargasCache = obterCacheLocal('cargas');
-            const transpCache = obterCacheLocal('transp');
+        window.onload = function () {
+            const cargasCache = obterCacheLocal("cargas");
+            const transpCache = obterCacheLocal("transp");
 
             if (transpCache) {
                 baseTransp = transpCache;
@@ -547,7 +590,12 @@
         };
 
         function norm(str) {
-            return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/\s+/g, ' ');
+            return String(str || "")
+                .normalize("NFD")
+                .replace(/[̀-ͯ]/g, "")
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, " ");
         }
 
         function formatarDataExibicao(valor) {
@@ -562,31 +610,36 @@
             return s;
         }
 
+        function mostrarToast(mensagem, duracao = 2200) {
+            const toast = document.getElementById("toast-copia");
+            toast.innerText = mensagem;
+            toast.classList.remove("hidden");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add("hidden"), duracao);
+        }
+
         function copiarTexto(texto, origemMsg = "Texto") {
             if (!texto || texto === "N/A" || texto === "Não informado") {
                 alert("Nenhum dado válido para copiar.");
                 return;
             }
             navigator.clipboard.writeText(texto).then(() => {
-                const toast = document.getElementById('toast-copia');
-                toast.innerText = `${origemMsg} copiado: ${texto} ✓`;
-                toast.classList.remove('hidden');
-                setTimeout(() => toast.classList.add('hidden'), 2000);
-            }).catch(err => alert("Erro ao copiar para a área de transferência."));
+                mostrarToast(`${origemMsg} copiado: ${texto} ✓`);
+            }).catch(() => alert("Erro ao copiar para a área de transferência."));
         }
 
         function abrirModalImportacaoLote() {
-            document.getElementById('textarea-lote-nfs').value = "";
-            document.getElementById('modal-import-lote').classList.remove('hidden');
+            document.getElementById("textarea-lote-nfs").value = "";
+            document.getElementById("modal-import-lote").classList.remove("hidden");
         }
 
         function fecharModalImportacaoLote() {
-            document.getElementById('modal-import-lote').classList.add('hidden');
+            document.getElementById("modal-import-lote").classList.add("hidden");
         }
 
         async function processarImportacaoLote() {
-            const texto = document.getElementById('textarea-lote-nfs').value.trim();
-            const cnpjSelecionado = document.getElementById('select-lote-cnpj').value;
+            const texto = document.getElementById("textarea-lote-nfs").value.trim();
+            const cnpjSelecionado = document.getElementById("select-lote-cnpj").value;
             const nomeFilial = cnpjSelecionado.includes("0002-16") ? "Filial (Campo Grande)" : "Matriz (Dourados)";
 
             if (!texto) {
@@ -594,21 +647,22 @@
                 return;
             }
 
-            const linhas = texto.split(/[\r\n]+/).map(l => l.trim()).filter(l => l.length > 0);
-            let itensLote = [];
+            const linhas = texto.split(/[
+]+/).map(l => l.trim()).filter(l => l.length > 0);
+            const itensLote = [];
 
-            for (let linha of linhas) {
-                let partes = linha.split(/[\t;]+|,{1}/);
-                if (partes.length >= 2) {
-                    let nf = partes[0].trim();
-                    let origem = partes.slice(1).join(' ').trim();
-                    if (nf) itensLote.push({ nf: nf, origem: origem });
+            for (const linha of linhas) {
+                if (linha.includes("	") || linha.includes(";")) {
+                    const partes = linha.split(/[	;]+/);
+                    const nf = (partes[0] || "").trim();
+                    const origem = partes.slice(1).join(" ").trim();
+                    if (nf) itensLote.push({ nf, origem });
                 } else {
-                    let sub = linha.split(' ');
+                    const sub = linha.split(/\s+/);
                     if (sub.length >= 2) {
-                        let nf = sub[0].trim();
-                        let origem = sub.slice(1).join(' ').trim();
-                        if (nf) itensLote.push({ nf: nf, origem: origem });
+                        const nf = sub[0].trim();
+                        const origem = sub.slice(1).join(" ").trim();
+                        if (nf) itensLote.push({ nf, origem });
                     } else if (linha) {
                         itensLote.push({ nf: linha, origem: "" });
                     }
@@ -620,7 +674,9 @@
                 return;
             }
 
-            if (!confirm(`Deseja importar/sincronizar o lote completo para a ${nomeFilial}?\n\n* Notas ausentes no lote colado serão marcadas automaticamente como ENTREGUES com a data de hoje.`)) {
+            if (!confirm(`Deseja importar/sincronizar o lote completo para a ${nomeFilial}?
+
+* Notas ausentes no lote colado serão marcadas automaticamente como ENTREGUES com a data de hoje.`)) {
                 return;
             }
 
@@ -630,7 +686,7 @@
             const notasParaMarcarEntregue = baseCargas.filter(i => {
                 const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
                 if (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE") return false;
-                
+
                 const cnpjItem = String(i.cnpj || i["CNPJ Destinatário"] || "");
                 if (!cnpjItem.includes(cnpjSelecionado)) return false;
 
@@ -640,8 +696,8 @@
 
             try {
                 const response = await fetch(WEB_APP_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
                     body: JSON.stringify({
                         action: "importLote",
                         modulo: "followup",
@@ -651,10 +707,10 @@
                 });
 
                 const resultado = await response.json();
-                const dataHojeIso = new Date().toISOString().split('T')[0];
-                let notasBaixadasLote = [];
+                const dataHojeIso = new Date().toISOString().split("T")[0];
+                const notasBaixadasLote = [];
 
-                for (let notaAntiga of notasParaMarcarEntregue) {
+                for (const notaAntiga of notasParaMarcarEntregue) {
                     const idAntigo = notaAntiga.id || notaAntiga["ID_Registro"];
                     if (idAntigo) {
                         notaAntiga.status = "ENTREGUE";
@@ -669,8 +725,8 @@
                     notasBaixadasLote.map((notaAntiga) => {
                         const idAntigo = notaAntiga.id || notaAntiga["ID_Registro"];
                         return fetch(WEB_APP_URL, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            method: "POST",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
                             body: JSON.stringify({
                                 action: "updateFollowUp",
                                 modulo: "followup",
@@ -684,9 +740,12 @@
 
                 if (resultado.status === "sucesso") {
                     await carregarCargas(true);
-                    alert(`Sincronização Concluída com Sucesso!\n\n• Novas adicionadas: ${resultado.inseridas}\n• Notas anteriores baixadas automaticamente: ${notasBaixadasLote.length}`);
+                    alert(`Sincronização Concluída com Sucesso!
+
+• Novas adicionadas: ${resultado.inseridas}
+• Notas anteriores baixadas automaticamente: ${notasBaixadasLote.length}`);
                 } else {
-                    alert("Erro ao processar no servidor: " + (resultado.message || resultado.mensagem));
+                    alert("Erro ao processar no servidor: " + (resultado.message || resultado.mensagem || "Falha desconhecida"));
                 }
             } catch (e) {
                 alert("Erro de comunicação ao importar lote.");
@@ -694,16 +753,16 @@
         }
 
         function copiarMensagemWhatsAppTransportadora() {
-            const transpSelecionada = document.getElementById('filtro-transportadora').value;
+            const transpSelecionada = document.getElementById("filtro-transportadora").value;
             if (transpSelecionada === "TODAS") {
-                alert("Por favor, selecione uma transportadora específica no filtro ao lado para gerar a mensagem de cobrança.");
+                alert("Selecione uma transportadora específica no filtro para gerar a mensagem de cobrança.");
                 return;
             }
 
-            const search = norm(document.getElementById('search-cargas').value);
-            const filtroStatus = document.getElementById('select-filtro-status').value;
+            const search = norm(document.getElementById("search-cargas").value);
+            const filtroStatus = document.getElementById("select-filtro-status").value;
 
-            let itensFiltrados = baseCargas.filter(i => {
+            const itensFiltrados = baseCargas.filter(i => {
                 const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
                 if (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE") return false;
 
@@ -721,8 +780,8 @@
 
                 if (rawPrevisao) {
                     const parts = String(rawPrevisao).split("/");
-                    if (parts.length === 3) {
-                        if (new Date(parts[2], parts[1] - 1, parts[0]) < hoje) statusAtual = "PENDENTE / ATRASADA";
+                    if (parts.length === 3 && new Date(parts[2], parts[1] - 1, parts[0]) < hoje) {
+                        statusAtual = "PENDENTE / ATRASADA";
                     }
                 }
                 const obs = String(i.obs || i["OBSERVAÇÕES"] || "").toUpperCase();
@@ -731,79 +790,75 @@
                     statusAtual = "PENDENTE / ATRASADA";
                 }
 
-                if (filtroStatus !== "TODAS" && statusAtual !== filtroStatus) return false;
-                return true;
+                return filtroStatus === "TODAS" || statusAtual === filtroStatus;
             });
 
             if (itensFiltrados.length === 0) {
-                alert(`Nenhuma carga ativa encontrada para a transportadora "${transpSelecionada}" com os filtros atuais.`);
+                alert(`Nenhuma carga ativa encontrada para "${transpSelecionada}" com os filtros atuais.`);
                 return;
             }
 
-            let gruposPorCnpj = {};
+            const gruposPorCnpj = {};
             itensFiltrados.forEach(i => {
                 const cnpj = i.cnpj || i["CNPJ Destinatário"] || "09.253.819/0001-35";
                 if (!gruposPorCnpj[cnpj]) gruposPorCnpj[cnpj] = [];
                 gruposPorCnpj[cnpj].push(i);
             });
 
-            let textoMensagem = `Olá, por favor informar o status de rastreio e previsão das notas abaixo:\n`;
-
-            for (let cnpj in gruposPorCnpj) {
-                let nomeFilial = cnpj.includes("0002-16") ? "Filial Campo Grande" : "Matriz Dourados";
-                textoMensagem += `\n*CNPJ Destinatário: ${cnpj} (${nomeFilial})*\n`;
-
+            let textoMensagem = "Olá, por favor informar o status de rastreio e previsão das notas abaixo:
+";
+            for (const cnpj in gruposPorCnpj) {
+                const nomeFilial = cnpj.includes("0002-16") ? "Filial Campo Grande" : "Matriz Dourados";
+                textoMensagem += `
+*CNPJ Destinatário: ${cnpj} (${nomeFilial})*
+`;
                 gruposPorCnpj[cnpj].forEach(i => {
                     const nf = i.nota || i["Número da NF"] || i.nf || "S/N";
                     const emitente = (i.origem || i["Emitente (Razão Social)"] || "FORNECEDOR").toUpperCase();
                     const rawPrevisao = i.previsao || i["Previsão Entrega"] || "";
-                    
-                    let dataFormatada = rawPrevisao;
-                    if (rawPrevisao.includes("-")) {
-                        const p = rawPrevisao.split("-");
-                        if (p.length === 3) dataFormatada = `${p[2]}/${p[1]}/${p[0]}`;
-                    }
-                    textoMensagem += `- NF *${nf}* (${emitente}) | Previsão: ${dataFormatada || 'N/A'}\n`;
+                    const dataFormatada = formatarDataExibicao(rawPrevisao);
+                    textoMensagem += `- NF *${nf}* (${emitente}) | Previsão: ${dataFormatada === "-" ? "N/A" : dataFormatada}
+`;
                 });
             }
 
             navigator.clipboard.writeText(textoMensagem).then(() => {
-                const toast = document.getElementById('toast-copia');
-                toast.innerText = `Mensagem para ${transpSelecionada} copiada com sucesso! ✓`;
-                toast.classList.remove('hidden');
-                setTimeout(() => toast.classList.add('hidden'), 3000);
-            }).catch(err => alert("Erro ao copiar mensagem para a área de transferência."));
+                mostrarToast(`Mensagem para ${transpSelecionada} copiada! ✓`, 2800);
+            }).catch(() => alert("Erro ao copiar mensagem para a área de transferência."));
         }
 
         function calcularStatusAutomaticoFormulario() {
-            const statusSelect = document.getElementById('reg-status');
+            const statusSelect = document.getElementById("reg-status");
             if (!statusSelect || statusSelect.value === "ENTREGUE") return;
-            const previsaoVal = document.getElementById('reg-previsao').value;
-            if (!previsaoVal) { statusSelect.value = "EM TRÂNSITO"; return; }
+            const previsaoVal = document.getElementById("reg-previsao").value;
+            if (!previsaoVal) {
+                statusSelect.value = "EM TRÂNSITO";
+                return;
+            }
             const partes = previsaoVal.split("-");
             if (partes.length === 3) {
                 const dataPrevisao = new Date(partes[0], partes[1] - 1, partes[2]);
                 const hoje = new Date();
                 hoje.setHours(0, 0, 0, 0);
-                statusSelect.value = (dataPrevisao < hoje) ? "PENDENTE / ATRASADA" : "EM TRÂNSITO";
+                statusSelect.value = dataPrevisao < hoje ? "PENDENTE / ATRASADA" : "EM TRÂNSITO";
             }
         }
 
         function preencherDadosTransportadora() {
-            const nomeTransp = document.getElementById('reg-transp').value;
+            const nomeTransp = document.getElementById("reg-transp").value;
             const transpObj = baseTransp.find(t => norm(t.nome || t["TRANSPORTADORA"] || t["Transportadora"]) === norm(nomeTransp));
             if (transpObj) {
-                document.getElementById('reg-site').value = transpObj.link || transpObj["SITE"] || transpObj["Site"] || "";
-                document.getElementById('reg-fone').value = transpObj.telefone || transpObj["TELEFONE"] || transpObj["Telefone"] || "";
-                document.getElementById('reg-whats').value = transpObj.whatsapp || transpObj["WHATSAPP"] || transpObj["WHATS"] || transpObj["WhatsApp"] || "";
+                document.getElementById("reg-site").value = transpObj.link || transpObj["SITE"] || transpObj["Site"] || "";
+                document.getElementById("reg-fone").value = transpObj.telefone || transpObj["TELEFONE"] || transpObj["Telefone"] || "";
+                document.getElementById("reg-whats").value = transpObj.whatsapp || transpObj["WHATSAPP"] || transpObj["WHATS"] || transpObj["WhatsApp"] || "";
             }
         }
 
         function preencherDadosPorFornecedor() {
-            const inputOrigem = document.getElementById('reg-origem');
-            const selectCnpj = document.getElementById('reg-cnpj');
-            const selectTransp = document.getElementById('reg-transp');
-            
+            const inputOrigem = document.getElementById("reg-origem");
+            const selectCnpj = document.getElementById("reg-cnpj");
+            const selectTransp = document.getElementById("reg-transp");
+
             const fornecedorDigitado = norm(inputOrigem.value);
             const cnpjSelecionado = selectCnpj.value;
             if (!fornecedorDigitado) return;
@@ -821,50 +876,56 @@
                     selectTransp.value = transpAnterior;
                     preencherDadosTransportadora();
                 }
-                if (cargaAnterior.site || cargaAnterior["SITE"] || cargaAnterior["Site"]) document.getElementById('reg-site').value = cargaAnterior.site || cargaAnterior["SITE"] || cargaAnterior["Site"];
-                if (cargaAnterior.telefone || cargaAnterior["TELEFONE"] || cargaAnterior["Telefone"]) document.getElementById('reg-fone').value = cargaAnterior.telefone || cargaAnterior["TELEFONE"] || cargaAnterior["Telefone"];
-                if (cargaAnterior.whatsapp || cargaAnterior["WHATS"] || cargaAnterior["WHATSAPP"] || cargaAnterior["WhatsApp"]) document.getElementById('reg-whats').value = cargaAnterior.whatsapp || cargaAnterior["WHATS"] || cargaAnterior["WHATSAPP"] || cargaAnterior["WhatsApp"];
+                if (cargaAnterior.site || cargaAnterior["SITE"] || cargaAnterior["Site"]) {
+                    document.getElementById("reg-site").value = cargaAnterior.site || cargaAnterior["SITE"] || cargaAnterior["Site"];
+                }
+                if (cargaAnterior.telefone || cargaAnterior["TELEFONE"] || cargaAnterior["Telefone"]) {
+                    document.getElementById("reg-fone").value = cargaAnterior.telefone || cargaAnterior["TELEFONE"] || cargaAnterior["Telefone"];
+                }
+                if (cargaAnterior.whatsapp || cargaAnterior["WHATS"] || cargaAnterior["WHATSAPP"] || cargaAnterior["WhatsApp"]) {
+                    document.getElementById("reg-whats").value = cargaAnterior.whatsapp || cargaAnterior["WHATS"] || cargaAnterior["WHATSAPP"] || cargaAnterior["WhatsApp"];
+                }
             }
         }
 
         function mudarAba(aba) {
-            ['cargas', 'historico', 'transp'].forEach(v => {
+            ["cargas", "historico", "transp"].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
-                if (el) el.classList.add('hidden');
+                if (el) el.classList.add("hidden");
             });
-            document.getElementById(`view-${aba}`).classList.remove('hidden');
+            document.getElementById(`view-${aba}`).classList.remove("hidden");
 
-            ['cargas', 'historico', 'transp'].forEach(v => {
+            ["cargas", "historico", "transp"].forEach(v => {
                 const deskBtn = document.getElementById(`nav-desk-${v}`);
                 const mobBtn = document.getElementById(`nav-mob-${v}`);
-                if (deskBtn) deskBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white";
+                if (deskBtn) deskBtn.className = "flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white";
                 if (mobBtn) mobBtn.className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-800/50";
             });
 
-            if (aba === 'cargas') {
-                document.getElementById('nav-desk-cargas').className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40";
-                document.getElementById('nav-mob-cargas').className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-800 text-atag-accent border border-atag-accent/40";
+            if (aba === "cargas") {
+                document.getElementById("nav-desk-cargas").className = "flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40";
+                document.getElementById("nav-mob-cargas").className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-800 text-atag-accent border border-atag-accent/40";
                 renderizarCargas();
-            } else if (aba === 'historico') {
-                document.getElementById('nav-desk-historico').className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
-                document.getElementById('nav-mob-historico').className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-800 text-emerald-400 border border-emerald-500/40";
+            } else if (aba === "historico") {
+                document.getElementById("nav-desk-historico").className = "flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
+                document.getElementById("nav-mob-historico").className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-800 text-emerald-400 border border-emerald-500/40";
                 renderizarHistorico();
             } else {
-                document.getElementById('nav-desk-transp').className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40";
-                document.getElementById('nav-mob-transp').className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-800 text-atag-accent border border-atag-accent/40";
+                document.getElementById("nav-desk-transp").className = "flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40";
+                document.getElementById("nav-mob-transp").className = "py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-800 text-atag-accent border border-atag-accent/40";
                 renderizarTransportadoras();
             }
         }
 
         function filtrarPorEstatistica(tipo) {
-            if (tipo === 'entregues') {
-                mudarAba('historico');
+            if (tipo === "entregues") {
+                mudarAba("historico");
                 return;
             }
-            mudarAba('cargas');
-            const selectFiltro = document.getElementById('select-filtro-status');
-            if (tipo === 'transito') selectFiltro.value = "EM TRÂNSITO";
-            else if (tipo === 'pendentes') selectFiltro.value = "PENDENTE / ATRASADA";
+            mudarAba("cargas");
+            const selectFiltro = document.getElementById("select-filtro-status");
+            if (tipo === "transito") selectFiltro.value = "EM TRÂNSITO";
+            else if (tipo === "pendentes") selectFiltro.value = "PENDENTE / ATRASADA";
             renderizarCargas();
         }
 
@@ -874,7 +935,7 @@
                 const data = await res.json();
                 if (Array.isArray(data)) {
                     baseCargas = data;
-                    salvarCacheLocal('cargas', data);
+                    salvarCacheLocal("cargas", data);
                     processarDatasBaixaCarregamento();
                     atualizarEstatisticas();
                     atualizarSelectFiltroTransportadoras();
@@ -884,14 +945,14 @@
                     }
                     setOnlineStatus(true, "ONLINE");
                 }
-            } catch(e) {
+            } catch (e) {
                 setOnlineStatus(false, "OFFLINE");
             }
         }
 
         function processarDatasBaixaCarregamento() {
             const mapaDatas = obterDatasBaixaSalvas();
-            const dataHojeIso = new Date().toISOString().split('T')[0];
+            const dataHojeIso = new Date().toISOString().split("T")[0];
             let recemBaixadasCount = 0;
 
             baseCargas.forEach(i => {
@@ -924,23 +985,23 @@
                 const data = await res.json();
                 if (Array.isArray(data)) {
                     baseTransp = data;
-                    salvarCacheLocal('transp', data);
+                    salvarCacheLocal("transp", data);
                     preencherSelectTransportadoras();
                     atualizarSelectFiltroTransportadoras();
                     renderizarTransportadoras();
                 }
-            } catch(e) {}
+            } catch (e) {}
         }
 
         function preencherSelectTransportadoras() {
-            const select = document.getElementById('reg-transp');
+            const select = document.getElementById("reg-transp");
             if (!select) return;
             const atual = select.value;
             select.innerHTML = '<option value="">Selecione...</option>';
             baseTransp.forEach(t => {
                 const nome = t.nome || t["TRANSPORTADORA"] || t["Transportadora"] || t["Nome"] || "";
                 if (nome && String(nome).trim() !== "") {
-                    const opt = document.createElement('option');
+                    const opt = document.createElement("option");
                     opt.value = nome.trim();
                     opt.text = nome.trim();
                     select.appendChild(opt);
@@ -950,13 +1011,13 @@
         }
 
         function atualizarSelectFiltroTransportadoras() {
-            const select = document.getElementById('filtro-transportadora');
+            const select = document.getElementById("filtro-transportadora");
             if (!select) return;
             const atual = select.value;
             select.innerHTML = '<option value="TODAS">Todas Transportadoras</option>';
             const transportadorasUnicas = [...new Set(baseCargas.map(i => i.transportadora || i["TRANSPORTADORA"] || i["Transp."] || i["Transportadora"] || "").filter(Boolean))];
             transportadorasUnicas.sort().forEach(nome => {
-                const opt = document.createElement('option');
+                const opt = document.createElement("option");
                 opt.value = nome.trim();
                 opt.text = nome.trim();
                 select.appendChild(opt);
@@ -965,10 +1026,12 @@
         }
 
         function setOnlineStatus(online, text) {
-            document.getElementById('status-text').innerText = text;
-            document.getElementById('status-text-mob').innerText = text;
-            const cls = online ? "flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs px-3 py-1.5 rounded-full font-semibold" : "flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs px-3 py-1.5 rounded-full font-semibold";
-            document.getElementById('status-badge-desk').className = cls;
+            document.getElementById("status-text").innerText = text;
+            document.getElementById("status-text-mob").innerText = text;
+            const cls = online
+                ? "flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs px-3 py-1.5 rounded-full font-semibold"
+                : "flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs px-3 py-1.5 rounded-full font-semibold";
+            document.getElementById("status-badge-desk").className = cls;
         }
 
         function atualizarEstatisticas() {
@@ -986,9 +1049,8 @@
                 const rawPrevisao = i.previsao || i["Previsão Entrega"] || i["Previsao Entrega"] || "";
                 if (rawPrevisao) {
                     const parts = String(rawPrevisao).split("/");
-                    if (parts.length === 3) {
-                        const dataPrevObj = new Date(parts[2], parts[1] - 1, parts[0]);
-                        if (dataPrevObj < hoje) isAtrasado = true;
+                    if (parts.length === 3 && new Date(parts[2], parts[1] - 1, parts[0]) < hoje) {
+                        isAtrasado = true;
                     }
                 }
                 const obs = String(i.obs || i["OBSERVAÇÕES"] || "").toUpperCase();
@@ -1000,19 +1062,19 @@
                 }
             });
 
-            document.getElementById('stat-transito').innerText = transito;
-            document.getElementById('stat-pendentes').innerText = pendentes;
-            document.getElementById('stat-entregues').innerText = entregues;
+            document.getElementById("stat-transito").innerText = transito;
+            document.getElementById("stat-pendentes").innerText = pendentes;
+            document.getElementById("stat-entregues").innerText = entregues;
         }
 
         function renderizarCargas() {
-            const container = document.getElementById('lista-cargas');
-            const search = norm(document.getElementById('search-cargas').value);
-            const filtroStatus = document.getElementById('select-filtro-status').value;
-            const filtroTransp = document.getElementById('filtro-transportadora').value;
+            const container = document.getElementById("lista-cargas");
+            const search = norm(document.getElementById("search-cargas").value);
+            const filtroStatus = document.getElementById("select-filtro-status").value;
+            const filtroTransp = document.getElementById("filtro-transportadora").value;
             container.innerHTML = "";
 
-            let itens = baseCargas.filter(i => {
+            const itens = baseCargas.filter(i => {
                 const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
                 if (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE") return false;
 
@@ -1035,8 +1097,8 @@
 
                     if (rawPrevisao) {
                         const parts = String(rawPrevisao).split("/");
-                        if (parts.length === 3) {
-                            if (new Date(parts[2], parts[1] - 1, parts[0]) < hoje) statusAtual = "PENDENTE / ATRASADA";
+                        if (parts.length === 3 && new Date(parts[2], parts[1] - 1, parts[0]) < hoje) {
+                            statusAtual = "PENDENTE / ATRASADA";
                         }
                     }
                     const obs = String(i.obs || i["OBSERVAÇÕES"] || "").toUpperCase();
@@ -1049,15 +1111,15 @@
                 return true;
             });
 
-            document.getElementById('total-cargas-contador').innerText = `${itens.length} CARGAS`;
+            document.getElementById("total-cargas-contador").innerText = `${itens.length} CARGAS`;
 
             if (itens.length === 0) {
-                container.innerHTML = `<div class="p-6 text-center text-gray-500 font-bold text-xs uppercase">Nenhuma carga encontrada.</div>`;
+                container.innerHTML = `<div class="glass-card border border-slate-800 rounded-2xl p-8 text-center text-gray-500 font-bold text-xs uppercase">Nenhuma carga encontrada com os filtros atuais.</div>`;
                 return;
             }
 
             if (filtroStatus === "SEM_DADOS") {
-                let grupos = {};
+                const grupos = {};
                 itens.forEach(i => {
                     const fornecedor = (i.origem || i["Emitente (Razão Social)"] || "FORNECEDOR NÃO INFORMADO").toUpperCase().trim();
                     const cnpj = i.cnpj || i["CNPJ Destinatário"] || "09.253.819/0001-35";
@@ -1067,20 +1129,19 @@
                 });
 
                 Object.keys(grupos).sort().forEach(forn => {
-                    const blocForn = document.createElement('div');
-                    blocForn.className = "flex flex-col gap-2 mt-1 mb-3";
-                    let htmlForn = `
-                        <div class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-black text-atag-accent uppercase tracking-wider flex items-center justify-between shadow">
+                    const blocForn = document.createElement("div");
+                    blocForn.className = "flex flex-col gap-2 mb-3";
+                    blocForn.innerHTML = `
+                        <div class="bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl text-xs font-black text-atag-accent uppercase tracking-wider flex items-center justify-between shadow">
                             <span><i class="fa-solid fa-boxes-packing mr-1.5 text-amber-400"></i> ${forn}</span>
                             <span class="text-[10px] text-gray-400 font-bold">${Object.values(grupos[forn]).flat().length} NOTAS</span>
                         </div>
                     `;
-                    blocForn.innerHTML = htmlForn;
 
                     Object.keys(grupos[forn]).sort().forEach(cnpj => {
                         const filialNome = cnpj.includes("0002-16") ? "Filial (Campo Grande)" : "Matriz (Dourados)";
                         const badgeColor = cnpj.includes("0002-16") ? "text-purple-400 border-purple-500/40" : "text-sky-400 border-sky-500/40";
-                        const subSec = document.createElement('div');
+                        const subSec = document.createElement("div");
                         subSec.className = "flex flex-col gap-2 pl-3 border-l-2 border-slate-800 ml-1";
                         subSec.innerHTML = `<div class="text-[10px] font-bold ${badgeColor} uppercase tracking-wide flex items-center gap-1.5 pt-1"><i class="fa-solid fa-building"></i> ${filialNome} (${cnpj})</div>`;
                         grupos[forn][cnpj].forEach(item => montarCardCarga(item, subSec, false));
@@ -1095,11 +1156,11 @@
         }
 
         function renderizarHistorico() {
-            const container = document.getElementById('lista-historico');
-            const search = norm(document.getElementById('search-historico').value);
+            const container = document.getElementById("lista-historico");
+            const search = norm(document.getElementById("search-historico").value);
             container.innerHTML = "";
 
-            let itens = baseCargas.filter(i => {
+            const itens = baseCargas.filter(i => {
                 const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
                 if (statusEntregue !== "TRUE" && statusEntregue !== "SIM" && statusEntregue !== "ENTREGUE") return false;
 
@@ -1109,10 +1170,10 @@
                 return norm(nf).includes(search) || emitente.includes(search) || transp.includes(search);
             });
 
-            document.getElementById('total-historico-contador').innerText = `${itens.length} ENTREGUES`;
+            document.getElementById("total-historico-contador").innerText = `${itens.length} ENTREGUES`;
 
             if (itens.length === 0) {
-                container.innerHTML = `<div class="p-6 text-center text-gray-500 font-bold text-xs uppercase">Nenhum histórico encontrado.</div>`;
+                container.innerHTML = `<div class="glass-card border border-slate-800 rounded-2xl p-8 text-center text-gray-500 font-bold text-xs uppercase">Nenhum registro encontrado no histórico.</div>`;
                 return;
             }
 
@@ -1124,7 +1185,7 @@
             const nf = i.nota || i["Número da NF"] || i.nf || "S/N";
             const emitente = i.origem || i["Emitente (Razão Social)"] || "Fornecedor";
             const transpNome = i.transportadora || i["TRANSPORTADORA"] || i["Transp."] || i["Transportadora"] || "";
-            
+
             const transpInfo = baseTransp.find(t => norm(t.nome || t["TRANSPORTADORA"] || t["Transportadora"]) === norm(transpNome)) || {};
             const site = i.link || i.site || i["SITE"] || i["Site"] || transpInfo.link || transpInfo["SITE"] || transpInfo["Site"] || "";
             const fone = i.telefone || transpInfo.telefone || transpInfo["TELEFONE"] || transpInfo["Telefone"] || "Não informado";
@@ -1135,128 +1196,145 @@
             const dataBaixaRaw = i.dataBaixa || i["DataBaixa"] || i.dataConclusao || i["Data Conclusão"] || "";
             const dataBaixaFmt = formatarDataExibicao(dataBaixaRaw);
 
-            let dataFormatada = "";
             let dataInputFormat = "";
             const rawPrevisao = i.previsao || i["Previsão Entrega"] || i["Previsao Entrega"] || i["Previsão"] || i["Previsao"] || "";
             if (rawPrevisao) {
-                let dStr = String(rawPrevisao).trim();
+                const dStr = String(rawPrevisao).trim();
                 if (dStr.includes("/")) {
                     const parts = dStr.split("/");
-                    if (parts.length === 3) {
-                        dataFormatada = `${parts[0]}/${parts[1]}/${parts[2]}`;
-                        dataInputFormat = `${parts[2]}-${parts[1]}-${parts[0]}`;
-                    } else dataFormatada = dStr;
+                    if (parts.length === 3) dataInputFormat = `${parts[2]}-${parts[1]}-${parts[0]}`;
                 } else if (dStr.includes("-")) {
-                    const p = dStr.split("-");
-                    if (p.length === 3) {
-                        dataFormatada = `${p[2]}/${p[1]}/${p[0]}`;
-                        dataInputFormat = `${p[0]}-${p[1]}-${p[2]}`;
-                    } else dataFormatada = dStr;
+                    dataInputFormat = dStr.substring(0, 10);
                 }
             }
 
             let statusAtualTexto = "EM TRÂNSITO";
             let borderColor = "border-l-amber-500";
-            let badgeStatusClass = "bg-amber-500/20 text-amber-400 border-amber-500/40";
+            let badgeStatusClass = "bg-amber-500/15 text-amber-300 border-amber-500/40";
             let glowRiscoClass = "";
-            
+
             if (isHistorico) {
                 borderColor = "border-l-emerald-500";
+                statusAtualTexto = "ENTREGUE";
+                badgeStatusClass = "bg-emerald-500/15 text-emerald-300 border-emerald-500/40";
             } else {
                 let isAtrasado = false;
-                if (dataFormatada) {
-                    const parts = dataFormatada.split("/");
-                    if (parts.length === 3) {
-                        if (new Date(parts[2], parts[1] - 1, parts[0]) < new Date().setHours(0,0,0,0)) isAtrasado = true;
+                if (dataInputFormat) {
+                    const parts = dataInputFormat.split("-");
+                    if (parts.length === 3 && new Date(parts[0], parts[1] - 1, parts[2]) < new Date().setHours(0, 0, 0, 0)) {
+                        isAtrasado = true;
                     }
                 }
                 const statusCampo = String(i.status || "").toUpperCase();
                 if (isAtrasado || statusCampo.includes("PENDENTE") || statusCampo.includes("ATRASADA")) {
                     statusAtualTexto = "PENDENTE / ATRASADA";
                     borderColor = "border-l-atag-red";
-                    badgeStatusClass = "bg-atag-red/20 text-atag-red border-atag-red/40 animate-pulse";
-                    glowRiscoClass = "shadow-[0_0_15px_rgba(229,62,62,0.22)] border-red-500/40";
+                    badgeStatusClass = "bg-atag-red/15 text-red-300 border-atag-red/40";
+                    glowRiscoClass = "border-red-500/40";
                 }
             }
 
-            let filialLabel = "Matriz (Dourados)";
-            let cnpjBadgeClass = "bg-sky-500/20 text-sky-300 border-sky-500/40";
-            if (String(cnpj).includes("0002-16")) {
-                filialLabel = "Filial (Campo Grande)";
-                cnpjBadgeClass = "bg-purple-500/20 text-purple-300 border-purple-500/40";
-            }
+            const filialLabel = String(cnpj).includes("0002-16") ? "Filial • Campo Grande" : "Matriz • Dourados";
+            const filialBadgeClass = String(cnpj).includes("0002-16")
+                ? "bg-purple-500/15 text-purple-300 border-purple-500/35"
+                : "bg-sky-500/15 text-sky-300 border-sky-500/35";
 
-            let optionsTransp = '<option value="">Selecione Transportadora...</option>';
+            let optionsTransp = '<option value="">Selecione transportadora...</option>';
             baseTransp.forEach(t => {
                 const nomeT = (t.nome || t["TRANSPORTADORA"] || t["Transportadora"] || "").trim();
                 if (nomeT) {
-                    const selected = norm(nomeT) === norm(transpNome) ? 'selected' : '';
+                    const selected = norm(nomeT) === norm(transpNome) ? "selected" : "";
                     optionsTransp += `<option value="${nomeT}" ${selected}>${nomeT}</option>`;
                 }
             });
 
-            const card = document.createElement('div');
-            card.className = `glass-card border border-atag-border border-l-4 ${borderColor} ${glowRiscoClass} rounded-xl p-2.5 flex flex-col gap-2 shadow-lg animate-fade-in`;
+            const card = document.createElement("div");
+            card.className = `glass-card border border-atag-border border-l-4 ${borderColor} ${glowRiscoClass} rounded-2xl p-3.5 flex flex-col gap-3 shadow-lg animate-fade-in`;
 
             card.innerHTML = `
-                <div class="flex justify-between items-start gap-2">
+                <!-- ZONA 1: IDENTIFICAÇÃO, FILIAL E STATUS -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <input type="checkbox" value="${id}" class="chk-carga w-3.5 h-3.5 accent-atag-red rounded">
-                        <span onclick="copiarTexto('${nf}', 'NF')" class="cursor-pointer bg-atag-accent/20 hover:bg-atag-accent/30 border border-atag-accent/40 text-atag-accent font-mono font-black text-xs px-2 py-0.5 rounded" title="Clique para copiar a NF">NF: ${nf} <i class="fa-regular fa-copy ml-0.5 text-[10px]"></i></span>
-                        <span class="bg-slate-800 text-slate-100 font-bold text-xs px-2.5 py-0.5 rounded border border-slate-700 uppercase tracking-wide truncate max-w-[200px]" title="${emitente}">${emitente}</span>
+                        ${!isHistorico ? `<input type="checkbox" value="${id}" class="chk-carga w-4 h-4 accent-atag-red rounded cursor-pointer">` : ""}
+                        <button type="button" onclick="copiarTexto('${nf}', 'NF')" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-atag-accent font-mono font-black text-xs px-2.5 py-1 rounded-lg flex items-center gap-1.5 cursor-pointer" title="Copiar NF">
+                            <span>NF ${nf}</span>
+                            <i class="fa-regular fa-copy text-[10px]"></i>
+                        </button>
+                        <span class="font-extrabold text-xs sm:text-sm text-white uppercase tracking-wide">${emitente}</span>
+                        <button type="button" onclick="copiarTexto('${cnpj}', 'CNPJ')" class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${filialBadgeClass} cursor-pointer" title="Copiar CNPJ ${cnpj}">
+                            ${filialLabel}
+                        </button>
                     </div>
+
                     <div class="flex items-center gap-1.5">
-                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border ${isHistorico ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' : badgeStatusClass}">
-                            ${isHistorico ? 'ENTREGUE' : statusAtualTexto}
+                        <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStatusClass}">
+                            ${statusAtualTexto}
                         </span>
-                        <button onclick='prepararEdicao(${JSON.stringify(i)})' class="text-sky-400 hover:text-sky-300 text-xs p-1" title="Editar Completo"><i class="fa-solid fa-pen-to-square"></i></button>
-                        <button onclick="excluirCarga('${id}')" class="text-gray-500 hover:text-red-400 text-xs p-1" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                        <button type="button" onclick='prepararEdicao(${JSON.stringify(i)})' class="bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="Editar carga completa">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button type="button" onclick="excluirCarga('${id}')" class="bg-slate-800 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-slate-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="Excluir carga">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] text-gray-300 bg-slate-900/60 p-2 rounded border border-slate-800 items-center">
-                    ${isHistorico
-                        ? `<div class="flex items-center gap-1.5"><i class="fa-solid fa-calendar-check text-emerald-400"></i> <b class="text-gray-400">Baixa/Entrega:</b> <span class="font-mono font-bold text-emerald-400">${dataBaixaFmt}</span></div>`
-                        : `<div class="flex items-center gap-1.5"><i class="fa-solid fa-calendar-days text-atag-accent"></i> <b class="text-gray-400 whitespace-nowrap">Entrega:</b> <input type="date" value="${dataInputFormat}" onchange="salvarEdicaoRapida('${id}', 'previsao', this.value)" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white font-bold w-full focus:border-sky-400"></div>`
-                    }
-                    <div>
-                        <i class="fa-solid fa-building text-atag-accent mr-1"></i> 
-                        <b class="text-gray-400">CNPJ:</b> 
-                        <span onclick="copiarTexto('${cnpj}', 'CNPJ')" class="cursor-pointer border px-1.5 py-0.2 rounded font-bold ${cnpjBadgeClass} hover:opacity-80 inline-flex items-center gap-1" title="Clique para copiar o CNPJ">
-                            ${cnpj} (${filialLabel}) <i class="fa-regular fa-copy"></i>
-                        </span>
+                <!-- ZONA 2: CAMPOS DE ATUALIZAÇÃO RÁPIDA -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/90 items-center">
+                    <div class="sm:col-span-5">
+                        <label class="text-[9px] font-bold text-gray-400 uppercase block mb-1">Transportadora</label>
+                        ${isHistorico
+                            ? `<div class="text-xs font-bold text-white px-2 py-1.5 bg-slate-900 rounded-lg border border-slate-800 truncate">${transpNome || "Não informada"}</div>`
+                            : `<select onchange="salvarEdicaoRapida('${id}', 'transportadora', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white uppercase">
+                                ${optionsTransp}
+                               </select>`
+                        }
+                    </div>
+
+                    <div class="sm:col-span-3">
+                        <label class="text-[9px] font-bold text-gray-400 uppercase block mb-1">
+                            ${isHistorico ? "Data da Baixa" : "Previsão Entrega"}
+                        </label>
+                        ${isHistorico
+                            ? `<div class="text-xs font-mono font-bold text-emerald-400 px-2.5 py-1.5 bg-emerald-500/10 rounded-lg border border-emerald-500/30">${dataBaixaFmt}</div>`
+                            : `<input type="date" value="${dataInputFormat}" onchange="salvarEdicaoRapida('${id}', 'previsao', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white font-bold">`
+                        }
+                    </div>
+
+                    <div class="sm:col-span-4">
+                        <label class="text-[9px] font-bold text-gray-400 uppercase block mb-1">Observação</label>
+                        ${isHistorico
+                            ? `<div class="text-xs text-gray-300 px-2.5 py-1.5 bg-slate-900 rounded-lg border border-slate-800 truncate">${obsText || "-"}</div>`
+                            : `<input type="text" value="${obsText.replace(/"/g, "&quot;")}" placeholder="Anotar atualização..." onblur="salvarEdicaoRapida('${id}', 'obs', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">`
+                        }
                     </div>
                 </div>
 
-                ${obsText ? `<div class="text-[10px] text-gray-300 bg-slate-900/40 px-2 py-1 rounded border border-slate-800/80"><i class="fa-solid fa-comment text-amber-400 mr-1"></i> <b class="text-gray-400">Obs:</b> ${obsText}</div>` : ''}
-
-                <div class="text-[10px] text-gray-300 bg-slate-950/50 p-2 rounded border border-slate-800 flex flex-wrap justify-between items-center gap-2">
-                    <div class="flex items-center gap-1.5 flex-1 min-w-[200px]">
-                        <i class="fa-solid fa-truck text-atag-accent"></i> 
-                        <b class="text-gray-400">Transp:</b>
-                        <select onchange="salvarEdicaoRapida('${id}', 'transportadora', this.value)" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs font-bold text-white uppercase w-full focus:border-sky-400">
-                            ${optionsTransp}
-                        </select>
-                    </div>
-                    <div class="flex items-center gap-2">
+                <!-- ZONA 3: CONTATOS, RASTREIO E ENTREGA -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div class="flex items-center gap-2 flex-wrap text-[11px]">
                         ${fone && fone !== "Não informado" ? `
-                        <span onclick="copiarTexto('${fone}', 'Telefone')" class="cursor-pointer bg-slate-900 hover:bg-slate-800 border border-slate-700 text-gray-200 px-2 py-0.5 rounded font-mono font-bold flex items-center gap-1" title="Clique para copiar o Telefone">
-                            <i class="fa-solid fa-phone text-atag-accent"></i> ${fone} <i class="fa-regular fa-copy text-[9px] text-gray-400"></i>
-                        </span>` : ''}
+                            <button type="button" onclick="copiarTexto('${fone}', 'Telefone')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-gray-200 px-2.5 py-1 rounded-lg font-mono font-bold flex items-center gap-1.5 cursor-pointer" title="Copiar telefone">
+                                <i class="fa-solid fa-phone text-atag-accent text-[10px]"></i>
+                                <span>${fone}</span>
+                            </button>` : ""}
                         ${whats && whats !== "Não informado" ? `
-                        <span onclick="copiarTexto('${whats}', 'WhatsApp')" class="cursor-pointer bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded font-mono font-bold flex items-center gap-1" title="Clique para copiar o WhatsApp">
-                            <i class="fa-brands fa-whatsapp text-emerald-400"></i> ${whats} <i class="fa-regular fa-copy text-[9px] text-emerald-400"></i>
-                        </span>` : ''}
+                            <button type="button" onclick="copiarTexto('${whats}', 'WhatsApp')" class="bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-500/30 text-emerald-300 px-2.5 py-1 rounded-lg font-mono font-bold flex items-center gap-1.5 cursor-pointer" title="Copiar WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-xs"></i>
+                                <span>${whats}</span>
+                            </button>` : ""}
+                        ${site ? `
+                            <a href="${site}" target="_blank" rel="noopener noreferrer" class="bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-atag-accent px-2.5 py-1 rounded-lg font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-globe text-[10px]"></i>
+                                <span>Rastreio</span>
+                            </a>` : ""}
                     </div>
-                </div>
 
-                <div class="flex items-center justify-between pt-1 border-t border-slate-800 text-xs">
-                    <div>
-                        ${site ? `<a href="${site}" target="_blank" class="text-atag-accent hover:underline font-bold text-[10px] flex items-center gap-1"><i class="fa-solid fa-globe"></i> Rastreio Site</a>` : ''}
-                    </div>
-                    <label class="flex items-center gap-1.5 cursor-pointer bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
-                        <input type="checkbox" ${isHistorico ? 'checked' : ''} onchange="toggleEntrega('${id}', this.checked)" class="w-3 h-3 accent-emerald-500">
-                        <span class="text-[10px] font-bold ${isHistorico ? 'text-emerald-400' : 'text-gray-300'}">Marcar Entregue</span>
+                    <label class="flex items-center gap-2 cursor-pointer bg-slate-900 hover:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 select-none">
+                        <input type="checkbox" ${isHistorico ? "checked" : ""} onchange="toggleEntrega('${id}', this.checked)" class="w-3.5 h-3.5 accent-emerald-500 cursor-pointer">
+                        <span class="text-[11px] font-bold ${isHistorico ? "text-emerald-400" : "text-gray-200"}">
+                            ${isHistorico ? "Entregue" : "Marcar Entregue"}
+                        </span>
                     </label>
                 </div>
             `;
@@ -1268,18 +1346,41 @@
             const item = baseCargas.find(i => String(i.id || i["ID_Registro"]) === String(id));
             if (!item) return;
 
+            if (campo === "obs") {
+                const obsAtual = String(item.obs || item["OBSERVAÇÕES"] || "").trim();
+                if (String(valor || "").trim() === obsAtual) return;
+            }
+
+            if (campo === "previsao") {
+                const atualIso = formatarDataExibicao(item.previsao || item["Previsão Entrega"] || "").split("/").reverse().join("-");
+                if (String(valor || "").trim() === atualIso) return;
+            }
+
             const fornecedorTarget = norm(item.origem || item["Emitente (Razão Social)"] || "");
             const cnpjTarget = String(item.cnpj || item["CNPJ Destinatário"] || "");
             let cargasParaAtualizar = [item];
 
-            if (campo === 'transportadora' && fornecedorTarget) {
-                cargasParaAtualizar = baseCargas.filter(i => {
+            if (campo === "transportadora" && fornecedorTarget) {
+                const outrasAbertas = baseCargas.filter(i => {
                     const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
                     if (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE") return false;
+                    const cId = String(i.id || i["ID_Registro"]);
+                    if (cId === String(id)) return false;
                     const origemItem = norm(i.origem || i["Emitente (Razão Social)"] || "");
                     const cnpjItem = String(i.cnpj || i["CNPJ Destinatário"] || "");
                     return origemItem === fornecedorTarget && cnpjItem.includes(cnpjTarget);
                 });
+
+                if (outrasAbertas.length > 0) {
+                    const aplicarEmOutras = confirm(
+                        `Existem mais ${outrasAbertas.length} carga(s) em aberto de "${item.origem || fornecedorTarget}" para esta filial.
+
+Deseja aplicar a transportadora "${valor || "Sem transportadora"}" em todas elas?`
+                    );
+                    if (aplicarEmOutras) {
+                        cargasParaAtualizar = [item, ...outrasAbertas];
+                    }
+                }
             }
 
             const transpObj = baseTransp.find(t => norm(t.nome || t["TRANSPORTADORA"] || t["Transportadora"]) === norm(valor)) || {};
@@ -1288,75 +1389,76 @@
             const novoWhats = transpObj.whatsapp || transpObj["WHATSAPP"] || transpObj["WHATS"] || novoFone;
 
             cargasParaAtualizar.forEach(c => {
-                if (campo === 'transportadora') {
+                if (campo === "transportadora") {
                     c.transportadora = valor;
                     c["TRANSPORTADORA"] = valor;
                     if (novoSite) c.site = novoSite;
                     if (novoFone) c.telefone = novoFone;
                     if (novoWhats) c.whatsapp = novoWhats;
-                } else if (campo === 'previsao') {
+                } else if (campo === "previsao") {
                     c.previsao = valor;
                     c["Previsão Entrega"] = valor;
+                } else if (campo === "obs") {
+                    c.obs = valor;
+                    c["OBSERVAÇÕES"] = valor;
                 }
             });
 
-            salvarCacheLocal('cargas', baseCargas);
+            salvarCacheLocal("cargas", baseCargas);
+            atualizarEstatisticas();
+            atualizarSelectFiltroTransportadoras();
             renderizarCargas();
-
-            const toast = document.getElementById('toast-copia');
-            toast.innerText = `Atualizando ${cargasParaAtualizar.length} registro(s)... ⏳`;
-            toast.classList.remove('hidden');
+            mostrarToast(`Atualizando ${cargasParaAtualizar.length} registro(s)... ⏳`, 2500);
 
             try {
-                for (let c of cargasParaAtualizar) {
-                    const cId = c.id || c["ID_Registro"];
-                    const payload = {
-                        action: "updateFollowUp",
-                        modulo: "followup",
-                        id: cId,
-                        ID_Registro: cId,
-                        transportadora: c.transportadora,
-                        previsao: c.previsao,
-                        site: c.site,
-                        telefone: c.telefone,
-                        whatsapp: c.whatsapp
-                    };
-                    await fetch(WEB_APP_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify(payload)
-                    });
-                }
-                toast.innerText = `Atualizado com sucesso! ✓`;
-                setTimeout(() => toast.classList.add('hidden'), 2500);
-                atualizarEstatisticas();
-            } catch(e) {
-                toast.innerText = `Erro ao salvar alterações no servidor.`;
-                setTimeout(() => toast.classList.add('hidden'), 2500);
+                await Promise.all(
+                    cargasParaAtualizar.map(c => {
+                        const cId = c.id || c["ID_Registro"];
+                        return fetch(WEB_APP_URL, {
+                            method: "POST",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify({
+                                action: "updateFollowUp",
+                                modulo: "followup",
+                                id: cId,
+                                ID_Registro: cId,
+                                transportadora: c.transportadora,
+                                previsao: c.previsao,
+                                obs: c.obs,
+                                site: c.site,
+                                telefone: c.telefone,
+                                whatsapp: c.whatsapp
+                            })
+                        });
+                    })
+                );
+                mostrarToast("Atualizado com sucesso! ✓");
+            } catch (e) {
+                mostrarToast("Erro ao sincronizar alteração no servidor.", 2800);
             }
         }
 
         async function abrirRelatorioImpressao(isHistorico) {
             relatorioHistoricoAtual = isHistorico;
-            document.getElementById('filtro-relatorio-filial').value = "TODAS";
-            document.getElementById('filtro-relatorio-data-inicio').value = "";
-            document.getElementById('filtro-relatorio-data-fim').value = "";
-            document.getElementById('modal-relatorio-a4').classList.remove('hidden');
+            document.getElementById("filtro-relatorio-filial").value = "TODAS";
+            document.getElementById("filtro-relatorio-data-inicio").value = "";
+            document.getElementById("filtro-relatorio-data-fim").value = "";
+            document.getElementById("modal-relatorio-a4").classList.remove("hidden");
             await atualizarVisualizacaoRelatorioA4();
         }
 
         function limparFiltroDataRelatorio() {
-            document.getElementById('filtro-relatorio-data-inicio').value = "";
-            document.getElementById('filtro-relatorio-data-fim').value = "";
+            document.getElementById("filtro-relatorio-data-inicio").value = "";
+            document.getElementById("filtro-relatorio-data-fim").value = "";
             atualizarVisualizacaoRelatorioA4();
         }
 
         async function atualizarVisualizacaoRelatorioA4() {
-            const containerConteudo = document.getElementById('relatorio-a4-conteudo');
-            const filialSelecionada = document.getElementById('filtro-relatorio-filial').value;
-            const dataInicioVal = document.getElementById('filtro-relatorio-data-inicio').value;
-            const dataFimVal = document.getElementById('filtro-relatorio-data-fim').value;
-            const dataAtual = new Date().toLocaleDateString('pt-BR');
+            const containerConteudo = document.getElementById("relatorio-a4-conteudo");
+            const filialSelecionada = document.getElementById("filtro-relatorio-filial").value;
+            const dataInicioVal = document.getElementById("filtro-relatorio-data-inicio").value;
+            const dataFimVal = document.getElementById("filtro-relatorio-data-fim").value;
+            const dataAtual = new Date().toLocaleDateString("pt-BR");
             const tituloRelatorio = relatorioHistoricoAtual ? "RELATÓRIO DE HISTÓRICO DE ENTREGAS POR PERÍODO" : "RELATÓRIO DE CARGAS EM TRÂNSITO";
 
             containerConteudo.innerHTML = `<div class="p-12 text-center text-slate-500 font-bold text-xs uppercase animate-pulse">Carregando relatório no servidor... ⏳</div>`;
@@ -1364,7 +1466,7 @@
             let itensFiltrados = [];
             try {
                 const queryParams = new URLSearchParams({
-                    action: 'relatorioFiltrado',
+                    action: "relatorioFiltrado",
                     historico: relatorioHistoricoAtual,
                     cnpj: filialSelecionada,
                     dtInicio: dataInicioVal,
@@ -1372,7 +1474,7 @@
                 });
                 const res = await fetch(`${WEB_APP_URL}?${queryParams.toString()}`);
                 itensFiltrados = await res.json();
-            } catch(e) {
+            } catch (e) {
                 itensFiltrados = [];
             }
 
@@ -1380,7 +1482,7 @@
                 containerConteudo.innerHTML = `
                     <div class="flex justify-between items-center border-b-2 border-slate-800 pb-4 mb-4">
                         <div class="flex items-center gap-3">
-                            <img src="atag_logo.png" alt="Logo ATAG" class="h-10 w-auto object-contain">
+                            <img src="./atag_logo.png" alt="Logo ATAG" class="h-10 w-auto object-contain">
                             <div>
                                 <h2 class="text-sm font-black text-slate-900 uppercase tracking-wide">ATAG Distribuidora de Auto Peças</h2>
                                 <p class="text-[10px] text-slate-600 font-medium">Gestão de Cargas & Transportes - Dourados / MS</p>
@@ -1410,15 +1512,10 @@
                 const nf = i.nota || i["Número da NF"] || i.nf || "S/N";
                 const emitente = i.origem || i["Emitente (Razão Social)"] || "Fornecedor";
                 const cnpj = i.cnpj || i["CNPJ Destinatário"] || "09.253.819/0001-35";
-                
-                let dataExibicao = "-";
-                if (relatorioHistoricoAtual) {
-                    const rawBaixa = i.dataBaixa || i["DataBaixa"] || i.dataConclusao || i["Data Conclusão"] || "";
-                    dataExibicao = formatarDataExibicao(rawBaixa);
-                } else {
-                    const rawPrevisao = i.previsao || i["Previsão Entrega"] || "";
-                    dataExibicao = formatarDataExibicao(rawPrevisao);
-                }
+
+                const dataExibicao = relatorioHistoricoAtual
+                    ? formatarDataExibicao(i.dataBaixa || i["DataBaixa"] || i.dataConclusao || i["Data Conclusão"] || "")
+                    : formatarDataExibicao(i.previsao || i["Previsão Entrega"] || "");
 
                 const obs = i.obs || i["OBSERVAÇÕES"] || i["Observações"] || "-";
 
@@ -1448,7 +1545,7 @@
             containerConteudo.innerHTML = `
                 <div class="flex justify-between items-center border-b-2 border-slate-800 pb-3 mb-3">
                     <div class="flex items-center gap-3">
-                        <img src="atag_logo.png" alt="Logo ATAG" class="h-10 w-auto object-contain">
+                        <img src="./atag_logo.png" alt="Logo ATAG" class="h-10 w-auto object-contain">
                         <div>
                             <h2 class="text-sm font-black text-slate-900 uppercase tracking-wide">ATAG Distribuidora de Auto Peças</h2>
                             <p class="text-[10px] text-slate-600 font-medium">Gestão de Cargas & Transportes - Dourados / MS</p>
@@ -1471,7 +1568,7 @@
                             <th class="p-1.5 text-center w-7">#</th>
                             <th class="p-1.5 w-20">Nota Fiscal</th>
                             <th class="p-1.5">Fornecedor</th>
-                            <th class="p-1.5 text-center w-28">${relatorioHistoricoAtual ? 'Data da Baixa' : 'Previsão Entrega'}</th>
+                            <th class="p-1.5 text-center w-28">${relatorioHistoricoAtual ? "Data da Baixa" : "Previsão Entrega"}</th>
                             <th class="p-1.5 text-center w-32">CNPJ Destinatário</th>
                             <th class="p-1.5">Observação</th>
                         </tr>
@@ -1484,75 +1581,75 @@
         }
 
         function fecharRelatorioA4() {
-            document.getElementById('modal-relatorio-a4').classList.add('hidden');
+            document.getElementById("modal-relatorio-a4").classList.add("hidden");
         }
 
         function prepararEdicao(item) {
-            mudarAba('cargas');
-            document.getElementById('reg-id-edicao').value = item.id || item["ID_Registro"] || "";
-            document.getElementById('reg-nf').value = item.nota || item["Número da NF"] || item.nf || "";
-            document.getElementById('reg-origem').value = item.origem || item["Emitente (Razão Social)"] || "";
-            document.getElementById('reg-cnpj').value = item.cnpj || item["CNPJ Destinatário"] || "09.253.819/0001-35";
-            
+            mudarAba("cargas");
+            document.getElementById("reg-id-edicao").value = item.id || item["ID_Registro"] || "";
+            document.getElementById("reg-nf").value = item.nota || item["Número da NF"] || item.nf || "";
+            document.getElementById("reg-origem").value = item.origem || item["Emitente (Razão Social)"] || "";
+            document.getElementById("reg-cnpj").value = item.cnpj || item["CNPJ Destinatário"] || "09.253.819/0001-35";
+
             const transpNome = item.transportadora || item["TRANSPORTADORA"] || "";
-            document.getElementById('reg-transp').value = transpNome;
+            document.getElementById("reg-transp").value = transpNome;
 
             const transpInfo = baseTransp.find(t => norm(t.nome || t["TRANSPORTADORA"] || t["Transportadora"]) === norm(transpNome)) || {};
-            
-            document.getElementById('reg-site').value = item.link || item.site || item["SITE"] || transpInfo.link || transpInfo["SITE"] || transpInfo["Site"] || "";
-            document.getElementById('reg-fone').value = item.telefone || item["TELEFONE"] || transpInfo.telefone || transpInfo["TELEFONE"] || transpInfo["Telefone"] || "";
-            document.getElementById('reg-whats').value = item.whatsapp || item.whats || item["WHATS"] || transpInfo.whatsapp || transpInfo["WHATSAPP"] || transpInfo["WHATS"] || "";
-            
+
+            document.getElementById("reg-site").value = item.link || item.site || item["SITE"] || transpInfo.link || transpInfo["SITE"] || transpInfo["Site"] || "";
+            document.getElementById("reg-fone").value = item.telefone || item["TELEFONE"] || transpInfo.telefone || transpInfo["TELEFONE"] || transpInfo["Telefone"] || "";
+            document.getElementById("reg-whats").value = item.whatsapp || item.whats || item["WHATS"] || transpInfo.whatsapp || transpInfo["WHATSAPP"] || transpInfo["WHATS"] || "";
+
             const prevOriginal = item.previsao || item["Previsão Entrega"] || "";
             if (prevOriginal.includes("/")) {
                 const parts = prevOriginal.split("/");
-                if (parts.length === 3) document.getElementById('reg-previsao').value = `${parts[2]}-${parts[1]}-${parts[0]}`;
+                if (parts.length === 3) document.getElementById("reg-previsao").value = `${parts[2]}-${parts[1]}-${parts[0]}`;
             } else {
-                document.getElementById('reg-previsao').value = prevOriginal;
+                document.getElementById("reg-previsao").value = prevOriginal;
             }
 
-            document.getElementById('reg-obs').value = item.obs || item["OBSERVAÇÕES"] || "";
+            document.getElementById("reg-obs").value = item.obs || item["OBSERVAÇÕES"] || "";
             calcularStatusAutomaticoFormulario();
 
-            document.getElementById('form-titulo').innerHTML = `<i class="fa-solid fa-pen-to-square text-sky-400"></i> Editar Carga`;
-            document.getElementById('form-badge').innerText = "EDIT";
-            document.getElementById('btn-salvar-carga').innerHTML = `<i class="fa-solid fa-floppy-disk mr-1"></i> Atualizar`;
-            document.getElementById('btn-cancelar-edicao').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById("form-titulo").innerHTML = `<i class="fa-solid fa-pen-to-square text-sky-400"></i> Editar Carga`;
+            document.getElementById("form-badge").innerText = "EDIT";
+            document.getElementById("btn-salvar-carga").innerHTML = `<i class="fa-solid fa-floppy-disk mr-1.5"></i> Atualizar Carga`;
+            document.getElementById("btn-cancelar-edicao").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function limparFormularioCarga() {
-            document.getElementById('reg-id-edicao').value = "";
-            document.getElementById('reg-nf').value = "";
-            document.getElementById('reg-origem').value = "";
-            document.getElementById('reg-site').value = "";
-            document.getElementById('reg-fone').value = "";
-            document.getElementById('reg-whats').value = "";
-            document.getElementById('reg-previsao').value = "";
-            document.getElementById('reg-obs').value = "";
-            document.getElementById('reg-transp').value = "";
-            document.getElementById('reg-status').value = "EM TRÂNSITO";
+            document.getElementById("reg-id-edicao").value = "";
+            document.getElementById("reg-nf").value = "";
+            document.getElementById("reg-origem").value = "";
+            document.getElementById("reg-site").value = "";
+            document.getElementById("reg-fone").value = "";
+            document.getElementById("reg-whats").value = "";
+            document.getElementById("reg-previsao").value = "";
+            document.getElementById("reg-obs").value = "";
+            document.getElementById("reg-transp").value = "";
+            document.getElementById("reg-status").value = "EM TRÂNSITO";
 
-            document.getElementById('form-titulo').innerHTML = `<i class="fa-solid fa-square-plus text-atag-accent"></i> Registrar Carga`;
-            document.getElementById('form-badge').innerText = "NOVO";
-            document.getElementById('btn-salvar-carga').innerHTML = `<i class="fa-solid fa-floppy-disk mr-1"></i> Salvar Carga`;
-            document.getElementById('btn-cancelar-edicao').classList.add('hidden');
+            document.getElementById("form-titulo").innerHTML = `<i class="fa-solid fa-square-plus text-atag-accent"></i> Registrar ou Editar Carga`;
+            document.getElementById("form-badge").innerText = "NOVO";
+            document.getElementById("btn-salvar-carga").innerHTML = `<i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Carga`;
+            document.getElementById("btn-cancelar-edicao").classList.add("hidden");
         }
 
         async function salvarNovaCarga() {
-            const idEdicao = document.getElementById('reg-id-edicao').value.trim();
-            const nf = document.getElementById('reg-nf').value.trim();
-            const origem = document.getElementById('reg-origem').value.trim();
-            const cnpj = document.getElementById('reg-cnpj').value;
-            const transp = document.getElementById('reg-transp').value;
-            const site = document.getElementById('reg-site').value.trim();
-            const fone = document.getElementById('reg-fone').value.trim();
-            const whats = document.getElementById('reg-whats').value.trim();
-            const previsao = document.getElementById('reg-previsao').value;
-            
+            const idEdicao = document.getElementById("reg-id-edicao").value.trim();
+            const nf = document.getElementById("reg-nf").value.trim();
+            const origem = document.getElementById("reg-origem").value.trim();
+            const cnpj = document.getElementById("reg-cnpj").value;
+            const transp = document.getElementById("reg-transp").value;
+            const site = document.getElementById("reg-site").value.trim();
+            const fone = document.getElementById("reg-fone").value.trim();
+            const whats = document.getElementById("reg-whats").value.trim();
+            const previsao = document.getElementById("reg-previsao").value;
+
             calcularStatusAutomaticoFormulario();
-            const status = document.getElementById('reg-status').value;
-            const obs = document.getElementById('reg-obs').value.trim();
+            const status = document.getElementById("reg-status").value;
+            const obs = document.getElementById("reg-obs").value.trim();
 
             if (!nf || !origem || !transp) {
                 alert("Preencha a NF, a Origem e selecione a Transportadora.");
@@ -1561,31 +1658,62 @@
 
             const fornecedorTarget = norm(origem);
             const cnpjTarget = String(cnpj);
-            
-            let cargasParaAtualizar = baseCargas.filter(i => {
-                const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
-                if (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE") return false;
-                const origemItem = norm(i.origem || i["Emitente (Razão Social)"] || "");
-                const cnpjItem = String(i.cnpj || i["CNPJ Destinatário"] || "");
-                return origemItem === fornecedorTarget && cnpjItem.includes(cnpjTarget);
-            });
 
-            if (cargasParaAtualizar.length === 0 || !idEdicao) {
-                cargasParaAtualizar = [{ id: idEdicao, ID_Registro: idEdicao, nota: nf, origem: origem, cnpj: cnpj, transportadora: transp, site: site, telefone: fone, whatsapp: whats, previsao: previsao, status: status, obs: obs }];
-            } else {
-                cargasParaAtualizar.forEach(c => {
-                    c.transportadora = transp;
-                    c["TRANSPORTADORA"] = transp;
-                    if (site !== undefined) { c.site = site; c["SITE"] = site; }
-                    if (fone !== undefined) { c.telefone = fone; c["TELEFONE"] = fone; }
-                    if (whats !== undefined) { c.whatsapp = whats; c["WHATS"] = whats; }
-                    if (String(c.id || c["ID_Registro"]) === idEdicao) {
-                        c.nota = nf; c.cnpj = cnpj; c.previsao = previsao; c.status = status; c.obs = obs;
-                    }
+            let cargasParaAtualizar = [];
+            if (idEdicao) {
+                const itemEditado = baseCargas.find(i => String(i.id || i["ID_Registro"]) === String(idEdicao));
+                if (itemEditado) {
+                    itemEditado.nota = nf;
+                    itemEditado.origem = origem;
+                    itemEditado.cnpj = cnpj;
+                    itemEditado.transportadora = transp;
+                    itemEditado.site = site;
+                    itemEditado.telefone = fone;
+                    itemEditado.whatsapp = whats;
+                    itemEditado.previsao = previsao;
+                    itemEditado.status = status;
+                    itemEditado.obs = obs;
+                    cargasParaAtualizar.push(itemEditado);
+                }
+
+                const outrasAbertas = baseCargas.filter(i => {
+                    const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
+                    if (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE") return false;
+                    const cId = String(i.id || i["ID_Registro"]);
+                    if (cId === idEdicao) return false;
+                    const origemItem = norm(i.origem || i["Emitente (Razão Social)"] || "");
+                    const cnpjItem = String(i.cnpj || i["CNPJ Destinatário"] || "");
+                    return origemItem === fornecedorTarget && cnpjItem.includes(cnpjTarget);
                 });
+
+                if (outrasAbertas.length > 0 && confirm(`Aplicar também a transportadora "${transp}" nas outras ${outrasAbertas.length} carga(s) em aberto deste fornecedor/filial?`)) {
+                    outrasAbertas.forEach(c => {
+                        c.transportadora = transp;
+                        c["TRANSPORTADORA"] = transp;
+                        if (site) c.site = site;
+                        if (fone) c.telefone = fone;
+                        if (whats) c.whatsapp = whats;
+                    });
+                    cargasParaAtualizar = cargasParaAtualizar.concat(outrasAbertas);
+                }
+            } else {
+                cargasParaAtualizar = [{
+                    id: "",
+                    ID_Registro: "",
+                    nota: nf,
+                    origem,
+                    cnpj,
+                    transportadora: transp,
+                    site,
+                    telefone: fone,
+                    whatsapp: whats,
+                    previsao,
+                    status,
+                    obs
+                }];
             }
 
-            let transpObj = baseTransp.find(t => norm(t.nome || t["TRANSPORTADORA"] || t["Transportadora"]) === norm(transp));
+            const transpObj = baseTransp.find(t => norm(t.nome || t["TRANSPORTADORA"] || t["Transportadora"]) === norm(transp));
             if (transpObj) {
                 transpObj.link = site; transpObj["SITE"] = site;
                 transpObj.telefone = fone; transpObj["TELEFONE"] = fone;
@@ -1595,25 +1723,29 @@
                 preencherSelectTransportadoras();
             }
 
-            salvarCacheLocal('cargas', baseCargas);
-            salvarCacheLocal('transp', baseTransp);
+            salvarCacheLocal("cargas", baseCargas);
+            salvarCacheLocal("transp", baseTransp);
             renderizarCargas();
             renderizarTransportadoras();
-
-            const toast = document.getElementById('toast-copia');
-            toast.innerText = `Salvando e atualizando dados... ⏳`;
-            toast.classList.remove('hidden');
+            mostrarToast("Salvando carga... ⏳", 2200);
 
             try {
                 if (transp) {
                     await fetch(WEB_APP_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: "insertTransportadora", modulo: "transportadoras", nome: transp, link: site, telefone: fone, whatsapp: whats })
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            action: "insertTransportadora",
+                            modulo: "transportadoras",
+                            nome: transp,
+                            link: site,
+                            telefone: fone,
+                            whatsapp: whats
+                        })
                     });
                 }
 
-                for (let c of cargasParaAtualizar) {
+                for (const c of cargasParaAtualizar) {
                     const cId = c.id || c["ID_Registro"];
                     const isNew = !cId;
                     const payload = {
@@ -1643,20 +1775,24 @@
                         obs: c.obs || obs,
                         "OBSERVAÇÕES": c.obs || obs
                     };
-                    await fetch(WEB_APP_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+
+                    const resp = await fetch(WEB_APP_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
                         body: JSON.stringify(payload)
                     });
+                    const resJson = await resp.json();
+                    if (resJson && resJson.status === "error") {
+                        alert(resJson.message || "Não foi possível salvar a nota.");
+                        return;
+                    }
                 }
 
-                toast.innerText = `Salvo com sucesso! ✓`;
-                setTimeout(() => toast.classList.add('hidden'), 2000);
+                mostrarToast("Salvo com sucesso! ✓");
                 limparFormularioCarga();
-                await carregarCargas(false);
-            } catch(e) {
-                toast.innerText = `Erro ao salvar no servidor.`;
-                setTimeout(() => toast.classList.add('hidden'), 2000);
+                await carregarCargas(true);
+            } catch (e) {
+                mostrarToast("Erro ao salvar no servidor.", 2600);
             }
         }
 
@@ -1666,89 +1802,115 @@
                 item.status = status ? "ENTREGUE" : "EM TRÂNSITO";
                 item["Entregue? (checkbox)"] = status ? "TRUE" : "FALSE";
                 if (status) {
-                    const dataHojeIso = new Date().toISOString().split('T')[0];
+                    const dataHojeIso = new Date().toISOString().split("T")[0];
                     item.dataBaixa = dataHojeIso;
                     salvarDataBaixaLocal(id, dataHojeIso);
                 } else {
                     item.dataBaixa = "";
                 }
-                salvarCacheLocal('cargas', baseCargas);
+                salvarCacheLocal("cargas", baseCargas);
                 atualizarEstatisticas();
                 renderizarCargas();
                 renderizarHistorico();
             }
             try {
                 await fetch(WEB_APP_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: "updateFollowUp", modulo: "followup", id: id, ID_Registro: id, status: status ? "ENTREGUE" : "EM TRÂNSITO" })
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "updateFollowUp",
+                        modulo: "followup",
+                        id,
+                        ID_Registro: id,
+                        status: status ? "ENTREGUE" : "EM TRÂNSITO"
+                    })
                 });
                 carregarCargas(false);
-            } catch(e) { carregarCargas(false); }
+            } catch (e) {
+                carregarCargas(false);
+            }
         }
 
         async function excluirCarga(id) {
             if (!confirm("Deseja realmente excluir este registro?")) return;
             baseCargas = baseCargas.filter(i => String(i.id || i["ID_Registro"]) !== String(id));
-            salvarCacheLocal('cargas', baseCargas);
+            salvarCacheLocal("cargas", baseCargas);
             atualizarEstatisticas();
             renderizarCargas();
             renderizarHistorico();
             try {
                 await fetch(WEB_APP_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: "deleteFollowUp", modulo: "followup", id: id, ID_Registro: id })
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "deleteFollowUp", modulo: "followup", id, ID_Registro: id })
                 });
                 carregarCargas(false);
-            } catch(e) { carregarCargas(false); }
+            } catch (e) {
+                carregarCargas(false);
+            }
         }
 
         async function apagarSelecionadas() {
-            const checks = document.querySelectorAll('.chk-carga:checked');
-            if (checks.length === 0) { alert("Selecione pelo menos uma carga."); return; }
-            if (!confirm(`Excluir as ${checks.length} cargas selecionadas?`)) return;
+            const checks = document.querySelectorAll(".chk-carga:checked");
+            if (checks.length === 0) {
+                alert("Marque ao menos uma carga na caixa de seleção para excluir.");
+                return;
+            }
+            if (!confirm(`Excluir as ${checks.length} carga(s) selecionada(s)?`)) return;
             const idsParaExcluir = Array.from(checks).map(chk => String(chk.value));
             baseCargas = baseCargas.filter(i => !idsParaExcluir.includes(String(i.id || i["ID_Registro"])));
-            salvarCacheLocal('cargas', baseCargas);
+            salvarCacheLocal("cargas", baseCargas);
             atualizarEstatisticas();
             renderizarCargas();
             renderizarHistorico();
-            for (let id of idsParaExcluir) {
-                try {
-                    await fetch(WEB_APP_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: "deleteFollowUp", modulo: "followup", id: id, ID_Registro: id })
-                    });
-                } catch(e) {}
-            }
+
+            await Promise.all(
+                idsParaExcluir.map(id =>
+                    fetch(WEB_APP_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({ action: "deleteFollowUp", modulo: "followup", id, ID_Registro: id })
+                    }).catch(() => {})
+                )
+            );
             carregarCargas(false);
         }
 
         async function salvarTransportadora() {
-            const nome = document.getElementById('transp-nome').value.trim();
-            const site = document.getElementById('transp-site').value.trim();
-            const fone = document.getElementById('transp-fone').value.trim();
-            const whats = document.getElementById('transp-whats').value.trim();
-            if (!nome) { alert("Informe o nome da transportadora."); return; }
+            const nome = document.getElementById("transp-nome").value.trim();
+            const site = document.getElementById("transp-site").value.trim();
+            const fone = document.getElementById("transp-fone").value.trim();
+            const whats = document.getElementById("transp-whats").value.trim();
+            if (!nome) {
+                alert("Informe o nome da transportadora.");
+                return;
+            }
             try {
                 await fetch(WEB_APP_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: "insertTransportadora", modulo: "transportadoras", nome: nome, link: site, telefone: fone, whatsapp: whats })
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "insertTransportadora",
+                        modulo: "transportadoras",
+                        nome,
+                        link: site,
+                        telefone: fone,
+                        whatsapp: whats
+                    })
                 });
-                document.getElementById('transp-nome').value = "";
-                document.getElementById('transp-site').value = "";
-                document.getElementById('transp-fone').value = "";
-                document.getElementById('transp-whats').value = "";
+                document.getElementById("transp-nome").value = "";
+                document.getElementById("transp-site").value = "";
+                document.getElementById("transp-fone").value = "";
+                document.getElementById("transp-whats").value = "";
                 await carregarTransportadoras();
-                alert("Transportadora cadastrada com sucesso!");
-            } catch(e) { alert("Erro ao cadastrar."); }
+                mostrarToast("Transportadora salva com sucesso! ✓");
+            } catch (e) {
+                alert("Erro ao cadastrar transportadora.");
+            }
         }
 
         function renderizarTransportadoras() {
-            const container = document.getElementById('lista-transp');
+            const container = document.getElementById("lista-transp");
             if (!container) return;
             container.innerHTML = "";
             baseTransp.forEach(t => {
@@ -1757,15 +1919,17 @@
                 const fone = t.telefone || t["TELEFONE"] || t["Telefone"] || "";
                 const whats = t.whatsapp || t["WHATSAPP"] || t["WHATS"] || t["WhatsApp"] || fone;
 
-                const card = document.createElement('div');
-                card.className = "glass-card border border-atag-border rounded-xl p-2.5 flex flex-col gap-1.5 shadow";
+                const card = document.createElement("div");
+                card.className = "glass-card border border-atag-border rounded-2xl p-3.5 flex flex-col justify-between gap-2 shadow";
                 card.innerHTML = `
-                    <h4 class="font-bold text-xs text-white uppercase">${nome}</h4>
-                    <div class="flex flex-col gap-0.5 text-[10px] text-gray-400">
-                        ${fone ? `<p onclick="copiarTexto('${fone}', 'Telefone')" class="cursor-pointer hover:text-white inline-flex items-center gap-1"><i class="fa-solid fa-phone text-atag-accent"></i> ${fone} <i class="fa-regular fa-copy text-[9px]"></i></p>` : ''}
-                        ` + (whats ? `<p onclick="copiarTexto('${whats}', 'WhatsApp')" class="cursor-pointer hover:text-emerald-300 inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp text-emerald-400"></i> ${whats} <i class="fa-regular fa-copy text-[9px]"></i></p>` : '') + `
+                    <div>
+                        <h4 class="font-extrabold text-xs text-white uppercase tracking-wide">${nome}</h4>
+                        <div class="flex flex-col gap-1 text-[11px] text-gray-300 mt-2">
+                            ${fone ? `<button type="button" onclick="copiarTexto('${fone}', 'Telefone')" class="cursor-pointer hover:text-white inline-flex items-center gap-1.5 text-left"><i class="fa-solid fa-phone text-atag-accent text-[10px]"></i> ${fone}</button>` : ""}
+                            ${whats ? `<button type="button" onclick="copiarTexto('${whats}', 'WhatsApp')" class="cursor-pointer hover:text-emerald-300 inline-flex items-center gap-1.5 text-left"><i class="fa-brands fa-whatsapp text-emerald-400 text-xs"></i> ${whats}</button>` : ""}
+                        </div>
                     </div>
-                    ${site ? `<a href="${site}" target="_blank" class="mt-1 bg-slate-900 hover:bg-slate-800 text-atag-accent border border-slate-700 py-1 rounded text-[10px] font-bold text-center block"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Portal de Rastreio</a>` : ''}
+                    ${site ? `<a href="${site}" target="_blank" rel="noopener noreferrer" class="mt-2 bg-slate-900 hover:bg-slate-800 text-atag-accent border border-slate-700 py-1.5 rounded-xl text-[11px] font-bold text-center block"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Portal de Rastreio</a>` : ""}
                 `;
                 container.appendChild(card);
             });
