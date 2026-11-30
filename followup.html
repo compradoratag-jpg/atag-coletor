@@ -219,7 +219,7 @@
                 <i class="fa-solid fa-circle-info text-amber-400 mt-0.5"></i>
                 <div>
                     <strong id="aviso-conexao-titulo" class="block font-extrabold uppercase text-[11px] text-amber-300">Sem registros retornados pela planilha</strong>
-                    <span id="aviso-conexao-detalhe" class="text-[11px] text-amber-100/90">Verifique se as abas <b>followup</b> e <b>transportadoras</b> existem e contêm dados na implantação ativa do Apps Script.</span>
+                    <span id="aviso-conexao-detalhe" class="text-[11px] text-amber-100/90">Verifique se as abas <b>FOLLOW_UP</b> e <b>TRANSPORTADORAS</b> existem e contêm dados na implantação ativa do Apps Script.</span>
                 </div>
             </div>
             <button onclick="sincronizarTudo()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-[11px] uppercase shrink-0 cursor-pointer">
@@ -623,6 +623,15 @@
         let selecionadosSet = new Set();
         let _debounceBusca = null;
 
+        function escapeAttr(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
         function obterDatasBaixaSalvas() {
             try { return JSON.parse(localStorage.getItem("atag_datas_baixa") || "{}"); } catch (e) { return {}; }
         }
@@ -803,7 +812,10 @@
             if (s.includes(" ")) s = s.split(" ")[0];
             if (s.includes("/")) {
                 const parts = s.split("/");
-                if (parts.length === 3) return `${parts[2]}-${parts[1]}-${parts[0]}`;
+                if (parts.length === 3) {
+                    const ano = parts[2].length === 2 ? `20${parts[2]}` : parts[2];
+                    return `${ano}-${parts[1].padStart(2, "0")}-${parts[0].padStart(2, "0")}`;
+                }
             }
             if (s.includes("-")) return s.substring(0, 10);
             return "";
@@ -1144,7 +1156,7 @@
                         atualizarAvisoConexao(
                             true,
                             "Planilha respondeu sem cargas (0 registros)",
-                            "A conexão com o Apps Script funcionou, mas a aba <b>followup</b> retornou vazia."
+                            "A conexão com o Apps Script funcionou, mas a aba <b>FOLLOW_UP</b> retornou vazia."
                         );
                     } else {
                         atualizarAvisoConexao(false);
@@ -1161,8 +1173,6 @@
 
         function processarDatasBaixaCarregamento() {
             const mapaDatas = obterDatasBaixaSalvas();
-            const dataHojeIso = new Date().toISOString().split("T")[0];
-            let recemBaixadasCount = 0;
 
             baseCargas.forEach(i => {
                 const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
@@ -1172,17 +1182,10 @@
                 if (isEntregue) {
                     if (mapaDatas[cId]) {
                         i.dataBaixa = mapaDatas[cId];
-                    } else if (i.dataConclusao || i["Data Conclusão"]) {
-                        i.dataBaixa = i.dataConclusao || i["Data Conclusão"];
+                    } else if (i.dataConclusao || i["Data Conclusão"] || i["DataBaixa"]) {
+                        i.dataBaixa = i.dataConclusao || i["Data Conclusão"] || i["DataBaixa"];
                     } else {
-                        const cnpj = String(i.cnpj || i["CNPJ Destinatário"] || "");
-                        if (cnpj.includes("0002-16") && recemBaixadasCount < 11) {
-                            i.dataBaixa = dataHojeIso;
-                            salvarDataBaixaLocal(cId, dataHojeIso);
-                            recemBaixadasCount++;
-                        } else {
-                            i.dataBaixa = "";
-                        }
+                        i.dataBaixa = "";
                     }
                 }
             });
@@ -1527,7 +1530,7 @@
                     blocForn.className = "flex flex-col gap-2 mb-3";
                     blocForn.innerHTML = `
                         <div class="bg-slate-950 border border-slate-800 px-3 py-2 rounded-xl text-xs font-black text-atag-accent uppercase tracking-wider flex items-center justify-between shadow">
-                            <span><i class="fa-solid fa-boxes-packing mr-1.5 text-amber-400"></i> ${forn}</span>
+                            <span><i class="fa-solid fa-boxes-packing mr-1.5 text-amber-400"></i> ${escapeAttr(forn)}</span>
                             <span class="text-[10px] text-gray-400 font-bold">${Object.values(grupos[forn]).flat().length} NOTAS</span>
                         </div>
                     `;
@@ -1537,7 +1540,7 @@
                         const badgeColor = cnpj.includes("0002-16") ? "text-purple-400 border-purple-500/40" : "text-sky-400 border-sky-500/40";
                         const subSec = document.createElement("div");
                         subSec.className = "flex flex-col gap-2 pl-3 border-l-2 border-slate-800 ml-1";
-                        subSec.innerHTML = `<div class="text-[10px] font-bold ${badgeColor} uppercase tracking-wide flex items-center gap-1.5 pt-1"><i class="fa-solid fa-building"></i> ${filialNome} (${cnpj})</div>`;
+                        subSec.innerHTML = `<div class="text-[10px] font-bold ${badgeColor} uppercase tracking-wide flex items-center gap-1.5 pt-1"><i class="fa-solid fa-building"></i> ${escapeAttr(filialNome)} (${escapeAttr(cnpj)})</div>`;
                         grupos[forn][cnpj].forEach(item => montarCardCarga(item, subSec, false));
                         blocForn.appendChild(subSec);
                     });
@@ -1564,7 +1567,7 @@
                     bloco.className = "flex flex-col gap-1.5 mb-2.5";
                     bloco.innerHTML = `
                         <div class="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl text-[11px] font-black text-atag-accent uppercase tracking-wider flex items-center justify-between">
-                            <span><i class="fa-solid fa-layer-group mr-1.5 text-sky-400"></i> ${chave}</span>
+                            <span><i class="fa-solid fa-layer-group mr-1.5 text-sky-400"></i> ${escapeAttr(chave)}</span>
                             <span class="text-[10px] text-gray-400 font-bold">${gruposSimples[chave].length}</span>
                         </div>
                     `;
@@ -1654,7 +1657,7 @@
                 const nomeT = (t.nome || t["TRANSPORTADORA"] || t["Transportadora"] || "").trim();
                 if (nomeT) {
                     const selected = norm(nomeT) === norm(transpNome) ? "selected" : "";
-                    optionsTransp += `<option value="${nomeT}" ${selected}>${nomeT}</option>`;
+                    optionsTransp += `<option value="${escapeAttr(nomeT)}" ${selected}>${escapeAttr(nomeT)}</option>`;
                 }
             });
 
@@ -1665,25 +1668,25 @@
                 card.className = `glass-card border border-atag-border border-l-4 ${borderColor} rounded-xl px-2.5 py-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2 shadow animate-fade-in`;
                 card.innerHTML = `
                     <div class="flex items-center gap-2 min-w-0 lg:w-[34%]">
-                        <input type="checkbox" value="${id}" ${checkedAttr} onchange="alternarSelecaoItem('${id}', this.checked)" class="chk-carga w-3.5 h-3.5 accent-atag-red rounded cursor-pointer shrink-0">
-                        <button type="button" onclick="copiarTexto('${nf}', 'NF')" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-atag-accent font-mono font-black text-[11px] px-2 py-0.5 rounded cursor-pointer shrink-0" title="Copiar NF">${nf}</button>
-                        <button type="button" onclick="copiarTexto('${cnpj}', 'CNPJ')" class="text-[9px] font-black px-1.5 py-0.5 rounded border ${filialBadgeClass} shrink-0 cursor-pointer" title="${filialLabel}">${filialCurta}</button>
-                        <span class="font-bold text-[11px] text-white uppercase truncate" title="${emitente}">${emitente}</span>
+                        <input type="checkbox" value="${escapeAttr(id)}" ${checkedAttr} onchange="alternarSelecaoItem('${escapeAttr(id)}', this.checked)" class="chk-carga w-3.5 h-3.5 accent-atag-red rounded cursor-pointer shrink-0">
+                        <button type="button" onclick="copiarTexto('${escapeAttr(nf)}', 'NF')" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-atag-accent font-mono font-black text-[11px] px-2 py-0.5 rounded cursor-pointer shrink-0" title="Copiar NF">${escapeAttr(nf)}</button>
+                        <button type="button" onclick="copiarTexto('${escapeAttr(cnpj)}', 'CNPJ')" class="text-[9px] font-black px-1.5 py-0.5 rounded border ${filialBadgeClass} shrink-0 cursor-pointer" title="${escapeAttr(filialLabel)}">${filialCurta}</button>
+                        <span class="font-bold text-[11px] text-white uppercase truncate" title="${escapeAttr(emitente)}">${escapeAttr(emitente)}</span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 flex-1 items-center">
-                        <select onchange="salvarEdicaoRapida('${id}', 'transportadora', this.value)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[11px] font-bold text-white uppercase truncate">
+                        <select onchange="salvarEdicaoRapida('${escapeAttr(id)}', 'transportadora', this.value)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[11px] font-bold text-white uppercase truncate">
                             ${optionsTransp}
                         </select>
-                        <input type="date" value="${dataInputFormat}" onchange="salvarEdicaoRapida('${id}', 'previsao', this.value)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-0.5 text-[11px] text-white font-bold">
-                        <input type="text" value="${obsText.replace(/"/g, "&quot;")}" placeholder="Observação..." onblur="salvarEdicaoRapida('${id}', 'obs', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[11px] text-white">
+                        <input type="date" value="${escapeAttr(dataInputFormat)}" onchange="salvarEdicaoRapida('${escapeAttr(id)}', 'previsao', this.value)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-0.5 text-[11px] text-white font-bold">
+                        <input type="text" value="${escapeAttr(obsText)}" placeholder="Observação..." onblur="salvarEdicaoRapida('${escapeAttr(id)}', 'obs', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[11px] text-white">
                     </div>
 
                     <div class="flex items-center justify-end gap-1.5 shrink-0">
-                        ${site ? `<a href="${site}" target="_blank" rel="noopener noreferrer" class="bg-slate-950 hover:bg-slate-800 text-atag-accent border border-slate-800 px-2 py-1 rounded-lg text-[10px] font-bold" title="Rastreio"><i class="fa-solid fa-globe"></i></a>` : ""}
+                        ${site ? `<a href="${escapeAttr(site)}" target="_blank" rel="noopener noreferrer" class="bg-slate-950 hover:bg-slate-800 text-atag-accent border border-slate-800 px-2 py-1 rounded-lg text-[10px] font-bold" title="Rastreio"><i class="fa-solid fa-globe"></i></a>` : ""}
                         <button type="button" data-item="${encodeURIComponent(JSON.stringify(i))}" onclick="prepararEdicao(JSON.parse(decodeURIComponent(this.dataset.item)))" class="bg-slate-950 hover:bg-slate-800 text-sky-400 border border-slate-800 px-2 py-1 rounded-lg text-[10px] cursor-pointer" title="Editar"><i class="fa-solid fa-pen"></i></button>
                         <label class="flex items-center gap-1 cursor-pointer bg-slate-950 hover:bg-slate-800 px-2 py-1 rounded-lg border border-slate-800 text-[10px] font-bold text-emerald-400">
-                            <input type="checkbox" onchange="toggleEntrega('${id}', this.checked)" class="w-3 h-3 accent-emerald-500 cursor-pointer">
+                            <input type="checkbox" onchange="toggleEntrega('${escapeAttr(id)}', this.checked)" class="w-3 h-3 accent-emerald-500 cursor-pointer">
                             <span>Baixa</span>
                         </label>
                     </div>
@@ -1697,14 +1700,14 @@
             card.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
-                        ${!isHistorico ? `<input type="checkbox" value="${id}" ${checkedAttr} onchange="alternarSelecaoItem('${id}', this.checked)" class="chk-carga w-4 h-4 accent-atag-red rounded cursor-pointer">` : ""}
-                        <button type="button" onclick="copiarTexto('${nf}', 'NF')" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-atag-accent font-mono font-black text-xs px-2.5 py-1 rounded-lg flex items-center gap-1.5 cursor-pointer" title="Copiar NF">
-                            <span>NF ${nf}</span>
+                        ${!isHistorico ? `<input type="checkbox" value="${escapeAttr(id)}" ${checkedAttr} onchange="alternarSelecaoItem('${escapeAttr(id)}', this.checked)" class="chk-carga w-4 h-4 accent-atag-red rounded cursor-pointer">` : ""}
+                        <button type="button" onclick="copiarTexto('${escapeAttr(nf)}', 'NF')" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-atag-accent font-mono font-black text-xs px-2.5 py-1 rounded-lg flex items-center gap-1.5 cursor-pointer" title="Copiar NF">
+                            <span>NF ${escapeAttr(nf)}</span>
                             <i class="fa-regular fa-copy text-[10px]"></i>
                         </button>
-                        <span class="font-extrabold text-xs sm:text-sm text-white uppercase tracking-wide">${emitente}</span>
-                        <button type="button" onclick="copiarTexto('${cnpj}', 'CNPJ')" class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${filialBadgeClass} cursor-pointer" title="Copiar CNPJ ${cnpj}">
-                            ${filialLabel}
+                        <span class="font-extrabold text-xs sm:text-sm text-white uppercase tracking-wide">${escapeAttr(emitente)}</span>
+                        <button type="button" onclick="copiarTexto('${escapeAttr(cnpj)}', 'CNPJ')" class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${filialBadgeClass} cursor-pointer" title="Copiar CNPJ ${escapeAttr(cnpj)}">
+                            ${escapeAttr(filialLabel)}
                         </button>
                     </div>
 
@@ -1715,7 +1718,7 @@
                         <button type="button" data-item="${encodeURIComponent(JSON.stringify(i))}" onclick="prepararEdicao(JSON.parse(decodeURIComponent(this.dataset.item)))" class="bg-slate-900 hover:bg-slate-800 text-sky-400 border border-slate-800 w-7 h-7 rounded-lg flex items-center justify-center text-xs cursor-pointer" title="Editar carga completa">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </button>
-                        <button type="button" onclick="excluirCarga('${id}')" class="bg-slate-900 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-slate-800 w-7 h-7 rounded-lg flex items-center justify-center text-xs cursor-pointer" title="Excluir carga">
+                        <button type="button" onclick="excluirCarga('${escapeAttr(id)}')" class="bg-slate-900 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-slate-800 w-7 h-7 rounded-lg flex items-center justify-center text-xs cursor-pointer" title="Excluir carga">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
@@ -1725,8 +1728,8 @@
                     <div class="sm:col-span-5">
                         <label class="text-[9px] font-bold text-gray-400 uppercase block mb-1">Transportadora</label>
                         ${isHistorico
-                            ? `<div class="text-xs font-bold text-white px-2 py-1.5 bg-slate-900 rounded-lg border border-slate-800 truncate">${transpNome || "Não informada"}</div>`
-                            : `<select onchange="salvarEdicaoRapida('${id}', 'transportadora', this.value)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white uppercase">
+                            ? `<div class="text-xs font-bold text-white px-2 py-1.5 bg-slate-900 rounded-lg border border-slate-800 truncate">${escapeAttr(transpNome || "Não informada")}</div>`
+                            : `<select onchange="salvarEdicaoRapida('${escapeAttr(id)}', 'transportadora', this.value)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white uppercase">
                                 ${optionsTransp}
                                </select>`
                         }
@@ -1737,16 +1740,16 @@
                             ${isHistorico ? "Data da Baixa" : "Previsão Entrega"}
                         </label>
                         ${isHistorico
-                            ? `<div class="text-xs font-mono font-bold text-emerald-400 px-2.5 py-1.5 bg-emerald-500/10 rounded-lg border border-emerald-500/30">${dataBaixaFmt}</div>`
-                            : `<input type="date" value="${dataInputFormat}" onchange="salvarEdicaoRapida('${id}', 'previsao', this.value)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-xs text-white font-bold">`
+                            ? `<div class="text-xs font-mono font-bold text-emerald-400 px-2.5 py-1.5 bg-emerald-500/10 rounded-lg border border-emerald-500/30">${escapeAttr(dataBaixaFmt)}</div>`
+                            : `<input type="date" value="${escapeAttr(dataInputFormat)}" onchange="salvarEdicaoRapida('${escapeAttr(id)}', 'previsao', this.value)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-xs text-white font-bold">`
                         }
                     </div>
 
                     <div class="sm:col-span-4">
                         <label class="text-[9px] font-bold text-gray-400 uppercase block mb-1">Observação</label>
                         ${isHistorico
-                            ? `<div class="text-xs text-gray-300 px-2.5 py-1.5 bg-slate-900 rounded-lg border border-slate-800 truncate">${obsText || "-"}</div>`
-                            : `<input type="text" value="${obsText.replace(/"/g, "&quot;")}" placeholder="Anotar atualização..." onblur="salvarEdicaoRapida('${id}', 'obs', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">`
+                            ? `<div class="text-xs text-gray-300 px-2.5 py-1.5 bg-slate-900 rounded-lg border border-slate-800 truncate">${escapeAttr(obsText || "-")}</div>`
+                            : `<input type="text" value="${escapeAttr(obsText)}" placeholder="Anotar atualização..." onblur="salvarEdicaoRapida('${escapeAttr(id)}', 'obs', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">`
                         }
                     </div>
                 </div>
@@ -1754,24 +1757,24 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <div class="flex items-center gap-2 flex-wrap text-[11px]">
                         ${fone && fone !== "Não informado" ? `
-                            <button type="button" onclick="copiarTexto('${fone}', 'Telefone')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 text-gray-200 px-2.5 py-1 rounded-lg font-mono font-bold flex items-center gap-1.5 cursor-pointer" title="Copiar telefone">
+                            <button type="button" onclick="copiarTexto('${escapeAttr(fone)}', 'Telefone')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 text-gray-200 px-2.5 py-1 rounded-lg font-mono font-bold flex items-center gap-1.5 cursor-pointer" title="Copiar telefone">
                                 <i class="fa-solid fa-phone text-atag-accent text-[10px]"></i>
-                                <span>${fone}</span>
+                                <span>${escapeAttr(fone)}</span>
                             </button>` : ""}
                         ${whats && whats !== "Não informado" ? `
-                            <button type="button" onclick="copiarTexto('${whats}', 'WhatsApp')" class="bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-500/30 text-emerald-300 px-2.5 py-1 rounded-lg font-mono font-bold flex items-center gap-1.5 cursor-pointer" title="Copiar WhatsApp">
+                            <button type="button" onclick="copiarTexto('${escapeAttr(whats)}', 'WhatsApp')" class="bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-500/30 text-emerald-300 px-2.5 py-1 rounded-lg font-mono font-bold flex items-center gap-1.5 cursor-pointer" title="Copiar WhatsApp">
                                 <i class="fa-brands fa-whatsapp text-emerald-400 text-xs"></i>
-                                <span>${whats}</span>
+                                <span>${escapeAttr(whats)}</span>
                             </button>` : ""}
                         ${site ? `
-                            <a href="${site}" target="_blank" rel="noopener noreferrer" class="bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-atag-accent px-2.5 py-1 rounded-lg font-bold flex items-center gap-1">
+                            <a href="${escapeAttr(site)}" target="_blank" rel="noopener noreferrer" class="bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-atag-accent px-2.5 py-1 rounded-lg font-bold flex items-center gap-1">
                                 <i class="fa-solid fa-globe text-[10px]"></i>
                                 <span>Rastreio</span>
                             </a>` : ""}
                     </div>
 
                     <label class="flex items-center gap-2 cursor-pointer bg-slate-950 hover:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 select-none">
-                        <input type="checkbox" ${isHistorico ? "checked" : ""} onchange="toggleEntrega('${id}', this.checked)" class="w-3.5 h-3.5 accent-emerald-500 cursor-pointer">
+                        <input type="checkbox" ${isHistorico ? "checked" : ""} onchange="toggleEntrega('${escapeAttr(id)}', this.checked)" class="w-3.5 h-3.5 accent-emerald-500 cursor-pointer">
                         <span class="text-[11px] font-bold ${isHistorico ? "text-emerald-400" : "text-gray-200"}">
                             ${isHistorico ? "Entregue" : "Marcar Entregue"}
                         </span>
@@ -1917,7 +1920,7 @@
                 itensFiltrados = [];
             }
 
-            if (itensFiltrados.length === 0 && baseCargas.length > 0) {
+            if (itensFiltrados.length === 0 && baseCargas.length > 0 && !dataInicioVal && !dataFimVal) {
                 itensFiltrados = baseCargas.filter(i => {
                     const statusEntregue = String(i.status || i["Entregue? (checkbox)"] || "").toUpperCase();
                     const isEntregue = (statusEntregue === "TRUE" || statusEntregue === "SIM" || statusEntregue === "ENTREGUE");
@@ -1972,11 +1975,11 @@
                 linhasTabelaHtml += `
                     <tr class="border-b border-slate-300 text-[10px]">
                         <td class="p-1.5 font-mono font-bold text-center">${index + 1}</td>
-                        <td class="p-1.5 font-mono font-bold text-slate-900 whitespace-nowrap">${nf}</td>
-                        <td class="p-1.5 uppercase font-semibold">${emitente}</td>
-                        <td class="p-1.5 text-center font-semibold whitespace-nowrap text-emerald-700">${dataExibicao}</td>
-                        <td class="p-1.5 font-mono text-center whitespace-nowrap">${cnpj}</td>
-                        <td class="p-1.5 text-slate-700 italic">${obs}</td>
+                        <td class="p-1.5 font-mono font-bold text-slate-900 whitespace-nowrap">${escapeAttr(nf)}</td>
+                        <td class="p-1.5 uppercase font-semibold">${escapeAttr(emitente)}</td>
+                        <td class="p-1.5 text-center font-semibold whitespace-nowrap text-emerald-700">${escapeAttr(dataExibicao)}</td>
+                        <td class="p-1.5 font-mono text-center whitespace-nowrap">${escapeAttr(cnpj)}</td>
+                        <td class="p-1.5 text-slate-700 italic">${escapeAttr(obs)}</td>
                     </tr>
                 `;
             });
@@ -2373,13 +2376,13 @@
                 card.className = "glass-card border border-atag-border rounded-2xl p-3.5 flex flex-col justify-between gap-2 shadow";
                 card.innerHTML = `
                     <div>
-                        <h4 class="font-extrabold text-xs text-white uppercase tracking-wide">${nome}</h4>
+                        <h4 class="font-extrabold text-xs text-white uppercase tracking-wide">${escapeAttr(nome)}</h4>
                         <div class="flex flex-col gap-1 text-[11px] text-gray-300 mt-2">
-                            ${fone ? `<button type="button" onclick="copiarTexto('${fone}', 'Telefone')" class="cursor-pointer hover:text-white inline-flex items-center gap-1.5 text-left"><i class="fa-solid fa-phone text-atag-accent text-[10px]"></i> ${fone}</button>` : ""}
-                            ${whats ? `<button type="button" onclick="copiarTexto('${whats}', 'WhatsApp')" class="cursor-pointer hover:text-emerald-300 inline-flex items-center gap-1.5 text-left"><i class="fa-brands fa-whatsapp text-emerald-400 text-xs"></i> ${whats}</button>` : ""}
+                            ${fone ? `<button type="button" onclick="copiarTexto('${escapeAttr(fone)}', 'Telefone')" class="cursor-pointer hover:text-white inline-flex items-center gap-1.5 text-left"><i class="fa-solid fa-phone text-atag-accent text-[10px]"></i> ${escapeAttr(fone)}</button>` : ""}
+                            ${whats ? `<button type="button" onclick="copiarTexto('${escapeAttr(whats)}', 'WhatsApp')" class="cursor-pointer hover:text-emerald-300 inline-flex items-center gap-1.5 text-left"><i class="fa-brands fa-whatsapp text-emerald-400 text-xs"></i> ${escapeAttr(whats)}</button>` : ""}
                         </div>
                     </div>
-                    ${site ? `<a href="${site}" target="_blank" rel="noopener noreferrer" class="mt-2 bg-slate-900 hover:bg-slate-800 text-atag-accent border border-slate-700 py-1.5 rounded-xl text-[11px] font-bold text-center block"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Portal de Rastreio</a>` : ""}
+                    ${site ? `<a href="${escapeAttr(site)}" target="_blank" rel="noopener noreferrer" class="mt-2 bg-slate-900 hover:bg-slate-800 text-atag-accent border border-slate-700 py-1.5 rounded-xl text-[11px] font-bold text-center block"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Portal de Rastreio</a>` : ""}
                 `;
                 container.appendChild(card);
             });
