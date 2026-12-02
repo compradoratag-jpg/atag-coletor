@@ -767,6 +767,126 @@ body.atag-table-mode #lista-cargas .glass-card.border-l-4 input[type=checkbox]{w
 }
 @media(prefers-reduced-motion:reduce){.atag-priority-title .atag-section-chevron{transition:none!important}}
 </style>
+
+<style id="atag-v9-print-isolation">
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 15mm;
+  }
+
+  html, body {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  /* Imprime exclusivamente o modal do relatório. O restante do sistema
+     (dashboard, fila, formulário, navegação e demais modais) sai do documento. */
+  body > *:not(#modal-relatorio-a4) {
+    display: none !important;
+  }
+
+  #modal-relatorio-a4 {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  #modal-relatorio-a4 > .no-print {
+    display: none !important;
+  }
+
+  #relatorio-a4-container {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    transform: none !important;
+  }
+
+  #relatorio-a4-conteudo {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  #relatorio-a4-conteudo table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+  }
+
+  #relatorio-a4-conteudo thead {
+    display: table-header-group !important;
+  }
+
+  #relatorio-a4-conteudo tfoot {
+    display: table-footer-group !important;
+  }
+
+  #relatorio-a4-conteudo tr,
+  #relatorio-a4-conteudo th,
+  #relatorio-a4-conteudo td {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #relatorio-a4-conteudo thead tr,
+  #relatorio-a4-conteudo thead th {
+    background: #1e293b !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #relatorio-a4-conteudo,
+  #relatorio-a4-conteudo * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body::before,
+  body::after {
+    display: none !important;
+    content: none !important;
+  }
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased relative z-10">
 <!-- HEADER -->
