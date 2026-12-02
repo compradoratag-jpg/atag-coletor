@@ -1,22 +1,20 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ATAG - Gestão de Cargas & Transportes</title>
-
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#0B0F19">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="ATAG Cargas">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>ATAG - Gestão de Cargas &amp; Transportes</title>
+<link href="./manifest.json" rel="manifest"/>
+<meta content="#0B0F19" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="ATAG Cargas" name="apple-mobile-web-app-title"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -37,8 +35,7 @@
             }
         };
     </script>
-
-    <style>
+<style>
         body {
             background-color: #090D16;
             color: #F8FAFC;
@@ -144,472 +141,1062 @@
             tr { break-inside: avoid; page-break-inside: avoid; }
         }
     </style>
+
+<style id="atag-operational-dashboard-styles">
+:root{--atag-bg:#0b1220;--atag-panel:#111c2d;--atag-line:rgba(148,163,184,.15);--atag-muted:#91a0b5;--atag-text:#edf3fb}
+/* Hierarquia operacional: mais espaço para a fila, menos peso para os comandos */
+#painel-prioridades{margin:0 0 16px!important;padding:18px 20px!important;border:1px solid var(--atag-line)!important;border-radius:18px!important;background:linear-gradient(115deg,rgba(19,34,54,.98),rgba(13,23,39,.98))!important;box-shadow:0 12px 30px rgba(0,0,0,.14)!important}
+.atag-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px!important}
+.atag-dashboard-heading h2{font-size:clamp(18px,2vw,23px)!important;line-height:1.2!important;margin:3px 0 4px!important;letter-spacing:-.035em!important}
+.atag-dashboard-heading p{font-size:12px!important;color:#aab8ca!important;margin:0!important}
+.atag-eyebrow{font-size:9px!important;letter-spacing:.16em!important;color:#8da5c1!important;font-weight:800!important}
+.atag-live-label{font-size:9px!important;white-space:nowrap!important;padding:6px 9px!important;border-radius:999px!important;background:rgba(34,197,94,.08)!important;color:#86d9a6!important;border:1px solid rgba(34,197,94,.2)!important}
+.atag-kpi-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
+.atag-kpi{min-height:76px!important;padding:11px 13px!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;border:1px solid var(--atag-line)!important;box-shadow:none!important}
+.atag-kpi-label{font-size:10px!important;line-height:1.25!important;color:#b7c4d5!important;font-weight:700!important}
+.atag-kpi strong{display:block!important;font-size:25px!important;line-height:1.05!important;margin:5px 0 2px!important;font-weight:800!important;letter-spacing:-.04em!important}
+.atag-kpi small{font-size:9px!important;color:#8292a8!important}
+.atag-dashboard-foot{margin-top:10px!important;padding-top:9px!important;border-top:1px solid var(--atag-line)!important;font-size:10px!important;color:#91a0b5!important;display:flex!important;gap:8px!important;align-items:flex-start!important}
+#grid-cargas{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+#coluna-formulario{grid-column:1!important;position:static!important;margin:0!important;z-index:2!important}
+#coluna-lista{grid-column:1!important;min-width:0!important}
+#coluna-formulario>.glass-card{padding:11px 14px!important;border-radius:14px!important;box-shadow:none!important;background:rgba(17,28,45,.78)!important}
+#coluna-formulario .border-b{border-color:var(--atag-line)!important}
+#corpo-formulario{padding-top:5px!important}
+#coluna-lista>.glass-card{border-radius:14px!important;box-shadow:none!important}
+#coluna-lista .chip-btn{font-size:9px!important;padding:6px 9px!important}
+#coluna-lista #search-cargas,#coluna-lista select{min-height:34px!important}
+#lista-cargas{gap:10px!important}
+.atag-priority-section{display:flex;flex-direction:column;gap:8px;margin:0 0 15px;padding:0 0 13px;border-bottom:1px solid var(--atag-line)}
+.atag-priority-section:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.atag-priority-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 1px 4px}
+.atag-priority-title strong{font-size:11px;font-weight:850;letter-spacing:.045em;text-transform:uppercase;color:#dbe6f4}
+.atag-priority-title span{font-size:10px;font-weight:800;color:#aab8ca;background:rgba(148,163,184,.11);padding:3px 8px;border-radius:999px}
+.atag-priority-section[data-kind="urgent"] .atag-priority-title strong{color:#ff9292}
+.atag-priority-section[data-kind="missing"] .atag-priority-title strong{color:#f3c978}
+.atag-priority-section[data-kind="normal"] .atag-priority-title strong{color:#9fb4cb}
+.atag-priority-empty{font-size:11px;color:#8292a8;padding:12px 14px;border:1px dashed rgba(148,163,184,.2);border-radius:10px;background:rgba(255,255,255,.018)}
+#lista-cargas>div.border-l-4{border-radius:12px!important;padding:12px 14px!important;min-height:68px!important;gap:10px!important;background:rgba(17,28,45,.88)!important;border-top:1px solid rgba(148,163,184,.11)!important;border-right:1px solid rgba(148,163,184,.11)!important;border-bottom:1px solid rgba(148,163,184,.11)!important;box-shadow:none!important}
+#lista-cargas>div.border-l-4 input:not([type="checkbox"]),#lista-cargas>div.border-l-4 select{min-height:32px!important;font-size:11px!important}
+#lista-cargas>div.border-l-4 button{min-height:30px}
+#paginacao-cargas{padding-top:10px!important}
+#paginacao-cargas button{min-height:38px!important;padding:9px 18px!important}
+/* Menos densidade visual sem ocultar nenhuma ferramenta funcional */
+#coluna-lista .text-\[10px\]{letter-spacing:.01em}
+@media(min-width:1100px){#grid-cargas{grid-template-columns:minmax(0,1fr)!important}#coluna-formulario{max-width:none!important}#coluna-formulario .glass-card{max-width:none!important}#coluna-formulario #corpo-formulario{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px!important}#coluna-formulario #corpo-formulario>input[type="hidden"]{display:none}#coluna-formulario #corpo-formulario>div:nth-of-type(1){grid-column:span 1}#coluna-formulario #corpo-formulario>div:nth-of-type(2),#coluna-formulario #corpo-formulario>div:nth-of-type(3){grid-column:span 1}#coluna-formulario #corpo-formulario>div:nth-of-type(4){grid-column:span 1}#coluna-formulario #corpo-formulario>div:nth-of-type(5){grid-column:span 1}#coluna-formulario #corpo-formulario>div:nth-of-type(6){grid-column:span 2}#coluna-formulario #corpo-formulario>div:nth-of-type(7){grid-column:span 1}}
+@media(max-width:760px){#painel-prioridades{padding:14px!important;margin-bottom:12px!important}.atag-dashboard-heading{align-items:flex-start!important}.atag-live-label{display:none!important}.atag-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.atag-kpi{min-height:68px!important;padding:9px 10px!important}.atag-kpi strong{font-size:22px!important}#coluna-formulario #corpo-formulario{display:flex!important;flex-direction:column!important}#coluna-lista .chip-btn{font-size:9px!important}#lista-cargas>div.border-l-4{padding:10px!important}}
+@media(prefers-reduced-motion:reduce){#painel-prioridades *,#lista-cargas *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<style id="atag-v2-corrections">
+/* Correções de fluxo e hierarquia — não altera regras operacionais */
+:root{--atag-header-offset:78px}
+html{scroll-padding-top:var(--atag-header-offset);scroll-behavior:smooth}
+body{scrollbar-gutter:stable}
+header,nav{scroll-margin-top:0}
+#painel-prioridades,#grid-cargas,#coluna-formulario,#coluna-lista,#lista-cargas,
+.atag-priority-section{scroll-margin-top:calc(var(--atag-header-offset) + 14px)}
+/* Cabeçalho permanece acima do conteúdo sem cobrir títulos ao navegar */
+header{z-index:80!important}
+#painel-prioridades{position:relative;z-index:1}
+#coluna-formulario{position:relative!important;top:auto!important;z-index:5!important}
+#coluna-formulario>.glass-card{overflow:hidden}
+#coluna-formulario .border-b{min-height:34px;align-items:center}
+#corpo-formulario.hidden{display:none!important}
+#coluna-formulario.atag-form-collapsed #corpo-formulario{display:none!important}
+#coluna-formulario.atag-form-collapsed>.glass-card{padding-top:8px!important;padding-bottom:8px!important}
+#coluna-formulario.atag-form-collapsed .border-b{border-bottom:0!important;padding-bottom:0!important}
+/* Botão de cadastro sempre identificável quando o formulário está recolhido */
+#coluna-formulario.atag-form-collapsed #form-titulo{font-size:11px}
+#coluna-formulario.atag-form-collapsed #form-badge{margin-left:4px}
+/* Lista compacta: mantém dados legíveis e ações com área de clique adequada */
+#lista-cargas>div.border-l-4{min-width:0}
+#lista-cargas>div.border-l-4 .min-w-0{min-width:0}
+#lista-cargas>div.border-l-4 input:not([type=checkbox]),
+#lista-cargas>div.border-l-4 select{min-width:0;max-width:100%;height:34px}
+#lista-cargas>div.border-l-4 button{min-width:34px;min-height:34px}
+#lista-cargas .atag-priority-section{min-width:0}
+.atag-priority-title{position:relative;z-index:1}
+.atag-priority-empty{line-height:1.5}
+/* Reduz espaço vertical sem comprimir os campos ou a leitura */
+#painel-prioridades{padding:14px 17px!important;margin-bottom:12px!important}
+.atag-dashboard-heading{margin-bottom:9px!important}
+.atag-kpi{min-height:66px!important;padding:9px 11px!important}
+.atag-kpi strong{font-size:23px!important;margin:4px 0 1px!important}
+.atag-dashboard-foot{margin-top:8px!important;padding-top:7px!important}
+/* Barra de ferramentas mais compacta e responsiva */
+#coluna-lista>.glass-card{position:relative;z-index:4}
+#coluna-lista .chip-btn{min-height:30px}
+@media(max-width:760px){
+ :root{--atag-header-offset:66px}
+ #painel-prioridades{padding:12px!important}
+ .atag-kpi-grid{gap:7px!important}
+ .atag-kpi{min-height:62px!important}
+ #coluna-formulario>.glass-card{padding:9px 11px!important}
+ #lista-cargas>div.border-l-4{padding:10px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<style id="atag-v4-operational-table">
+:root{--atag-ui-font:Inter,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+html{scroll-padding-top:76px}
+body,button,input,select,textarea{font-family:var(--atag-ui-font)!important}
+body{justify-content:flex-start!important;letter-spacing:-.012em}
+#view-cargas{gap:10px!important}
+#grid-cargas{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;align-items:start!important}
+#coluna-formulario,#coluna-lista{grid-column:1!important;position:relative!important;top:auto!important;min-width:0!important;margin:0!important}
+#coluna-formulario{z-index:2!important}
+#coluna-lista{display:flex!important;flex-direction:column!important;gap:9px!important}
+#painel-prioridades{margin:0 0 2px!important;padding:11px 14px!important;position:relative!important}
+.atag-dashboard-heading{margin:0 0 7px!important}
+.atag-dashboard-heading h2{font-size:19px!important;font-weight:650!important;letter-spacing:-.045em!important}
+.atag-dashboard-heading p{font-size:11px!important}
+.atag-kpi-grid{gap:7px!important}
+.atag-kpi{min-height:55px!important;padding:7px 9px!important}
+.atag-kpi strong{font-size:20px!important;font-weight:700!important}
+.atag-kpi-label{font-size:9px!important}
+.atag-kpi small{font-size:8px!important}
+.atag-dashboard-foot{margin-top:6px!important;padding-top:6px!important;font-size:9px!important}
+/* Toolbar sem sticky: elimina sobreposição sobre as linhas */
+#coluna-lista>.glass-card,
+#coluna-lista>.glass-card.sticky{
+ position:relative!important;inset:auto!important;top:auto!important;z-index:2!important;
+ transform:none!important;margin:0!important;
+}
+#coluna-lista>.glass-card{padding:9px 11px!important}
+#coluna-lista .chip-btn{font-family:var(--atag-ui-font)!important;font-size:9px!important;font-weight:650!important;padding:5px 8px!important}
+#coluna-lista #search-cargas,#coluna-lista select{font-family:var(--atag-ui-font)!important;font-size:11px!important;min-height:31px!important}
+#lista-cargas{display:flex!important;flex-direction:column!important;gap:0!important;position:relative!important;margin:0!important;padding:0!important;clear:both!important}
+.atag-priority-section{display:flex!important;flex-direction:column!important;gap:4px!important;margin:0 0 9px!important;padding:0 0 8px!important;position:relative!important}
+.atag-priority-title{padding:2px 2px 3px!important}
+.atag-priority-title strong{font-size:10px!important;font-weight:700!important;letter-spacing:.025em!important}
+.atag-priority-title span{font-size:9px!important}
+/* Modo compacto: tabela de operação */
+body.atag-table-mode #lista-cargas .glass-card.border-l-4{
+ display:grid!important;
+ grid-template-columns:minmax(220px,1.05fr) minmax(360px,1.8fr) minmax(116px,auto)!important;
+ align-items:center!important;gap:10px!important;
+ min-height:43px!important;padding:5px 8px!important;margin:0 0 4px!important;
+ border-radius:7px!important;box-shadow:none!important;
+ background:rgba(16,27,44,.82)!important;
+ border-top:1px solid rgba(148,163,184,.10)!important;
+ border-right:1px solid rgba(148,163,184,.10)!important;
+ border-bottom:1px solid rgba(148,163,184,.10)!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:first-child{
+ display:flex!important;align-items:center!important;gap:6px!important;
+ min-width:0!important;width:auto!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:first-child span{
+ font-size:10.5px!important;font-weight:600!important;letter-spacing:-.025em!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:first-child button{
+ font-family:var(--atag-ui-font)!important;font-size:9px!important;font-weight:650!important;
+ padding:2px 5px!important;border-radius:4px!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2){
+ display:grid!important;grid-template-columns:minmax(135px,1.05fr) minmax(112px,.78fr) minmax(145px,1.15fr)!important;
+ gap:6px!important;min-width:0!important;align-items:center!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2) select,
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2) input:not([type=checkbox]){
+ width:100%!important;min-width:0!important;height:28px!important;min-height:28px!important;
+ padding:3px 6px!important;border-radius:5px!important;
+ font-family:var(--atag-ui-font)!important;font-size:9.5px!important;
+ font-weight:500!important;letter-spacing:-.01em!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ gap:4px!important;min-width:0!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child button,
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child label,
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child a{
+ min-height:27px!important;padding:3px 6px!important;font-size:9px!important;
+ border-radius:5px!important;white-space:nowrap!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4 input[type=checkbox]{width:12px!important;height:12px!important;flex:0 0 auto!important}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4 .chk-carga{margin:0!important}
+body.atag-table-mode #lista-cargas .atag-priority-title{margin-top:2px!important}
+#coluna-formulario>.glass-card{padding:8px 11px!important}
+#corpo-formulario{scroll-margin-top:82px!important}
+@media(max-width:1050px){
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4{grid-template-columns:minmax(190px,.9fr) minmax(300px,1.4fr)!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child{grid-column:1/-1;justify-content:flex-end!important}
+}
+@media(max-width:700px){
+ .atag-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .atag-dashboard-heading h2{font-size:17px!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2){grid-template-columns:1fr!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child{justify-content:flex-start!important}
+ #coluna-lista>.glass-card{padding:8px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
+
+<style id="atag-v5-workflow-fixes">
+:root{--atag-font:"Inter","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+html{scroll-padding-top:78px}
+body,button,input,select,textarea{font-family:var(--atag-font)!important}
+body{justify-content:flex-start!important}
+#grid-cargas{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;align-items:start!important}
+#coluna-formulario,#coluna-lista{grid-column:1!important;position:relative!important;top:auto!important;min-width:0!important;margin:0!important}
+#coluna-lista{display:flex!important;flex-direction:column!important;gap:8px!important}
+#coluna-formulario>.glass-card{padding:8px 11px!important;gap:7px!important}
+#corpo-formulario{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;align-items:end!important;padding-top:5px!important}
+#corpo-formulario>input[type=hidden]{display:none!important}
+#corpo-formulario>div:nth-of-type(1),#corpo-formulario>div:nth-of-type(2),#corpo-formulario>div:nth-of-type(3){display:contents!important}
+#corpo-formulario>div:nth-of-type(1)>div:nth-child(1){grid-column:span 2}
+#corpo-formulario>div:nth-of-type(1)>div:nth-child(2){grid-column:span 4}
+#corpo-formulario>div:nth-of-type(2)>div{grid-column:span 2}
+#corpo-formulario>div:nth-of-type(3)>div{grid-column:span 1}
+#corpo-formulario>div:nth-of-type(4){grid-column:span 3}
+#corpo-formulario>div:nth-of-type(5){grid-column:span 3;min-width:0}
+#corpo-formulario>div:nth-of-type(6){grid-column:1/-1}
+#corpo-formulario label{font-size:9px!important;letter-spacing:.025em}
+#corpo-formulario input,#corpo-formulario select{min-width:0!important;height:34px!important;min-height:34px!important;font-size:11px!important}
+#corpo-formulario>div:nth-of-type(5) .grid{gap:6px!important}
+#corpo-formulario>div:nth-of-type(5) input{height:29px!important;font-size:10px!important}
+#corpo-formulario>div:nth-of-type(6) button{min-height:34px!important;padding-top:7px!important;padding-bottom:7px!important}
+#painel-prioridades{margin:0 0 2px!important;padding:10px 13px!important}
+.atag-dashboard-heading{margin-bottom:6px!important}
+.atag-dashboard-heading h2{font-size:18px!important;letter-spacing:-.04em!important}
+.atag-kpi{min-height:52px!important;padding:6px 9px!important}
+.atag-kpi strong{font-size:19px!important}
+.atag-dashboard-foot{margin-top:5px!important;padding-top:5px!important}
+#coluna-lista>.glass-card,#coluna-lista>.glass-card.sticky{position:relative!important;inset:auto!important;top:auto!important;z-index:2!important;transform:none!important;margin:0!important}
+#coluna-lista>.glass-card{padding:8px 10px!important}
+#lista-cargas{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important;padding:0!important;position:relative!important;clear:both!important}
+.atag-priority-section{gap:4px!important;margin:0 0 7px!important;padding:0 0 6px!important}
+.atag-priority-title{padding:2px 2px!important}
+.atag-priority-title strong{font-size:9px!important;font-weight:700!important}
+.atag-priority-empty{padding:6px 9px!important;font-size:10px!important}
+/* Tabela compacta com linhas de baixa altura e colunas alinhadas */
+body.atag-table-mode #lista-cargas .glass-card.border-l-4{
+ display:grid!important;
+ grid-template-columns:minmax(205px,1.05fr) minmax(370px,1.85fr) minmax(110px,auto)!important;
+ align-items:center!important;gap:8px!important;
+ min-height:38px!important;padding:4px 7px!important;margin:0 0 3px!important;
+ border-radius:6px!important;box-shadow:none!important;
+ background:rgba(16,27,44,.82)!important;
+ border-top:1px solid rgba(148,163,184,.09)!important;
+ border-right:1px solid rgba(148,163,184,.09)!important;
+ border-bottom:1px solid rgba(148,163,184,.09)!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:first-child{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;width:auto!important}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:first-child span{font-size:10px!important;font-weight:600!important;letter-spacing:-.025em!important}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:first-child button{font-family:var(--atag-font)!important;font-size:9px!important;font-weight:650!important;padding:2px 5px!important;border-radius:4px!important}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2){display:grid!important;grid-template-columns:minmax(130px,1.05fr) minmax(112px,.78fr) minmax(140px,1.15fr)!important;gap:5px!important;min-width:0!important;align-items:center!important}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2) select,
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2) input:not([type=checkbox]){width:100%!important;min-width:0!important;height:27px!important;min-height:27px!important;padding:3px 6px!important;border-radius:5px!important;font-size:9px!important;font-weight:500!important;letter-spacing:-.01em!important}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:3px!important;min-width:0!important}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child button,
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child label,
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child a{min-height:25px!important;padding:2px 5px!important;font-size:8px!important;border-radius:5px!important;white-space:nowrap!important}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4 input[type=checkbox]{width:12px!important;height:12px!important;flex:0 0 auto!important}
+body.atag-table-mode #lista-cargas .atag-priority-title{margin-top:2px!important}
+.atag-inline-date{font-variant-numeric:tabular-nums!important;letter-spacing:.025em!important}
+.atag-inline-date:focus{border-color:#38bdf8!important;box-shadow:0 0 0 2px rgba(56,189,248,.12)!important;outline:none!important}
+@media(max-width:1050px){
+ #corpo-formulario{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #corpo-formulario>div:nth-of-type(1)>div:nth-child(1),
+ #corpo-formulario>div:nth-of-type(1)>div:nth-child(2),
+ #corpo-formulario>div:nth-of-type(2)>div,
+ #corpo-formulario>div:nth-of-type(3)>div{grid-column:span 1}
+ #corpo-formulario>div:nth-of-type(4),#corpo-formulario>div:nth-of-type(5){grid-column:span 3}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4{grid-template-columns:minmax(180px,.9fr) minmax(280px,1.4fr)!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child{grid-column:1/-1;justify-content:flex-end!important}
+}
+@media(max-width:650px){
+ #corpo-formulario{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #corpo-formulario>div:nth-of-type(1)>div:nth-child(1),
+ #corpo-formulario>div:nth-of-type(1)>div:nth-child(2),
+ #corpo-formulario>div:nth-of-type(2)>div,
+ #corpo-formulario>div:nth-of-type(3)>div,
+ #corpo-formulario>div:nth-of-type(4){grid-column:span 2}
+ #corpo-formulario>div:nth-of-type(5){grid-column:span 2}
+ #corpo-formulario>div:nth-of-type(6){grid-column:1/-1}
+ .atag-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2){grid-template-columns:1fr!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child{justify-content:flex-start!important}
+}
+</style>
+
+<style id="atag-v6-compact-form-layout">
+/* Formulário compacto: campos alinhados, sem colunas órfãs ou espaços vazios */
+#coluna-formulario>.glass-card{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:7px!important;
+  padding:8px 11px!important;
+}
+#coluna-formulario #corpo-formulario{
+  display:grid!important;
+  grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  gap:7px 9px!important;
+  align-items:end!important;
+  padding-top:2px!important;
+}
+#coluna-formulario #corpo-formulario>input[type="hidden"]{display:none!important}
+#coluna-formulario #corpo-formulario>div:nth-of-type(1),
+#coluna-formulario #corpo-formulario>div:nth-of-type(2),
+#coluna-formulario #corpo-formulario>div:nth-of-type(3){
+  grid-column:1/-1!important;
+  display:grid!important;
+  gap:9px!important;
+  min-width:0!important;
+  align-items:end!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(1){grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important}
+#coluna-formulario #corpo-formulario>div:nth-of-type(2){grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important}
+#coluna-formulario #corpo-formulario>div:nth-of-type(3){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#coluna-formulario #corpo-formulario>div:nth-of-type(4){
+  grid-column:span 7!important;
+  min-width:0!important;
+  align-self:stretch!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(5){
+  grid-column:span 5!important;
+  min-width:0!important;
+  padding:7px 8px!important;
+  gap:5px!important;
+  align-self:stretch!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:6px!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(6){
+  grid-column:1/-1!important;
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  gap:7px!important;
+  padding-top:0!important;
+}
+#coluna-formulario #corpo-formulario label,
+#coluna-formulario #corpo-formulario>div:nth-of-type(5) span{
+  line-height:1.2!important;
+  margin-bottom:3px!important;
+}
+#coluna-formulario #corpo-formulario input:not([type="hidden"]),
+#coluna-formulario #corpo-formulario select{
+  width:100%!important;
+  min-width:0!important;
+  height:32px!important;
+  min-height:32px!important;
+  padding:5px 9px!important;
+  border-radius:8px!important;
+  font-size:10.5px!important;
+  line-height:1.2!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(5) input{
+  height:29px!important;
+  min-height:29px!important;
+  padding:4px 6px!important;
+  font-size:9.5px!important;
+}
+#coluna-formulario #btn-salvar-carga{
+  flex:0 0 210px!important;
+  width:210px!important;
+  min-height:33px!important;
+  padding:7px 12px!important;
+  border-radius:8px!important;
+  font-size:10px!important;
+}
+#coluna-formulario #btn-cancelar-edicao{
+  min-height:33px!important;
+  padding:6px 11px!important;
+}
+#coluna-formulario.atag-form-collapsed>.glass-card{gap:0!important}
+@media(max-width:760px){
+  #coluna-formulario #corpo-formulario{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(1),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(2),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(3){grid-column:1/-1!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(4){grid-column:1/-1!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(5){grid-column:1/-1!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(6){grid-column:1/-1!important}
+  #coluna-formulario #btn-salvar-carga{flex:1 1 auto!important;width:auto!important}
+}
+@media(max-width:430px){
+  #coluna-formulario #corpo-formulario>div:nth-of-type(1),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(2){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid{grid-template-columns:1fr!important}
+}
+</style>
+
+<style id="atag-v7-exact-form-grid">
+/* Formulário conforme a distribuição solicitada: 5 linhas, grade de 12 colunas */
+#coluna-formulario>.glass-card{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:6px!important;
+  padding:8px 10px!important;
+}
+#coluna-formulario #corpo-formulario{
+  display:grid!important;
+  grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  grid-template-rows:auto auto auto auto auto!important;
+  grid-auto-flow:row!important;
+  gap:6px 9px!important;
+  align-items:end!important;
+  padding-top:2px!important;
+}
+#coluna-formulario #corpo-formulario>input[type="hidden"]{display:none!important}
+
+/* Desagrupar visualmente os três conjuntos principais sem mover/remover elementos */
+#coluna-formulario #corpo-formulario>div:nth-of-type(1),
+#coluna-formulario #corpo-formulario>div:nth-of-type(2),
+#coluna-formulario #corpo-formulario>div:nth-of-type(3){
+  display:contents!important;
+}
+
+/* Linha 1: NF (4 colunas) | Fornecedor (8 colunas) */
+#coluna-formulario #corpo-formulario>div:nth-of-type(1)>div:nth-child(1){
+  grid-column:1/span 4!important;grid-row:1!important;min-width:0!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(1)>div:nth-child(2){
+  grid-column:5/span 8!important;grid-row:1!important;min-width:0!important;
+}
+
+/* Linha 2: Filial (8 colunas) | Status (4 colunas) */
+#coluna-formulario #corpo-formulario>div:nth-of-type(2)>div:nth-child(1){
+  grid-column:1/span 8!important;grid-row:2!important;min-width:0!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(3)>div:nth-child(2){
+  grid-column:9/span 4!important;grid-row:2!important;min-width:0!important;
+}
+
+/* Linha 3: Transportadora (8 colunas) | Previsão (4 colunas) */
+#coluna-formulario #corpo-formulario>div:nth-of-type(2)>div:nth-child(2){
+  grid-column:1/span 8!important;grid-row:3!important;min-width:0!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(3)>div:nth-child(1){
+  grid-column:9/span 4!important;grid-row:3!important;min-width:0!important;
+}
+
+/* Linha 4: Site | Telefone | WhatsApp — 4 colunas cada */
+#coluna-formulario #corpo-formulario>div:nth-of-type(5){
+  display:contents!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(5)>span:first-child{display:none!important}
+#coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid{
+  display:contents!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid>div:nth-child(1){
+  grid-column:1/span 4!important;grid-row:4!important;min-width:0!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid>div:nth-child(2){
+  grid-column:5/span 4!important;grid-row:4!important;min-width:0!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid>div:nth-child(3){
+  grid-column:9/span 4!important;grid-row:4!important;min-width:0!important;
+}
+
+/* Linha 5: Observações (8 colunas) | Salvar (4 colunas) */
+#coluna-formulario #corpo-formulario>div:nth-of-type(4){
+  grid-column:1/span 8!important;grid-row:5!important;
+  min-width:0!important;align-self:end!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(6){
+  grid-column:9/span 4!important;grid-row:5!important;
+  display:flex!important;align-items:end!important;justify-content:stretch!important;
+  gap:6px!important;min-width:0!important;padding:0!important;
+}
+#coluna-formulario #corpo-formulario label{
+  display:block!important;font-size:9px!important;line-height:1.15!important;
+  letter-spacing:.025em!important;margin:0 0 3px!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(5) span{
+  display:block!important;font-size:9px!important;line-height:1.15!important;
+  margin:0 0 3px!important;
+}
+#coluna-formulario #corpo-formulario input:not([type="hidden"]),
+#coluna-formulario #corpo-formulario select{
+  width:100%!important;min-width:0!important;height:31px!important;min-height:31px!important;
+  padding:4px 8px!important;border-radius:7px!important;font-size:10px!important;line-height:1.2!important;
+}
+#coluna-formulario #corpo-formulario>div:nth-of-type(5) input{
+  height:31px!important;min-height:31px!important;padding:4px 7px!important;font-size:9.5px!important;
+}
+#coluna-formulario #btn-salvar-carga{
+  flex:1 1 auto!important;width:100%!important;min-width:0!important;
+  min-height:31px!important;height:31px!important;padding:5px 8px!important;
+  border-radius:7px!important;font-size:9px!important;white-space:nowrap!important;
+}
+#coluna-formulario #btn-cancelar-edicao{
+  flex:0 0 32px!important;width:32px!important;min-height:31px!important;height:31px!important;
+  padding:4px!important;
+}
+@media(max-width:760px){
+  #coluna-formulario #corpo-formulario{
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    grid-template-rows:auto!important;
+  }
+  #coluna-formulario #corpo-formulario>div:nth-of-type(1)>div:nth-child(1){grid-column:1/span 2!important;grid-row:auto!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(1)>div:nth-child(2){grid-column:3/span 4!important;grid-row:auto!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(2)>div:nth-child(1){grid-column:1/span 3!important;grid-row:auto!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(3)>div:nth-child(2){grid-column:4/span 3!important;grid-row:auto!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(2)>div:nth-child(2){grid-column:1/span 4!important;grid-row:auto!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(3)>div:nth-child(1){grid-column:5/span 2!important;grid-row:auto!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid>div:nth-child(1){grid-column:1/span 2!important;grid-row:auto!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid>div:nth-child(2){grid-column:3/span 2!important;grid-row:auto!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid>div:nth-child(3){grid-column:5/span 2!important;grid-row:auto!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(4){grid-column:1/span 4!important;grid-row:auto!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(6){grid-column:5/span 2!important;grid-row:auto!important}
+}
+@media(max-width:480px){
+  #coluna-formulario #corpo-formulario{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #coluna-formulario #corpo-formulario>div:nth-of-type(1)>div:nth-child(1),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(1)>div:nth-child(2),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(2)>div:nth-child(1),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(2)>div:nth-child(2),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(3)>div:nth-child(1),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(3)>div:nth-child(2),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid>div:nth-child(1),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid>div:nth-child(2),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(5)>.grid>div:nth-child(3),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(4),
+  #coluna-formulario #corpo-formulario>div:nth-of-type(6){grid-column:1/-1!important;grid-row:auto!important}
+}
+</style>
+
+<style id="atag-v8-operational-refinement">
+:root{--atag-v8-font:"Inter","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+body,button,input,select,textarea{font-family:var(--atag-v8-font)!important}
+html{scroll-padding-top:62px}
+#coluna-lista{gap:7px!important}
+#painel-prioridades{padding:8px 11px!important;margin:0 0 1px!important;border-radius:13px!important}
+.atag-dashboard-heading{margin:0 0 5px!important;align-items:center!important}
+.atag-dashboard-heading h2{font-size:16px!important;line-height:1.2!important;letter-spacing:-.04em!important}
+.atag-dashboard-heading p{font-size:9px!important;margin-top:2px!important}
+.atag-eyebrow,.atag-live-label{font-size:8px!important}
+.atag-kpi-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.atag-kpi{min-height:42px!important;padding:5px 8px!important;border-radius:8px!important;display:grid!important;grid-template-columns:auto 1fr!important;align-items:center!important;column-gap:7px!important}
+.atag-kpi-label{font-size:8px!important;grid-column:2!important;grid-row:1!important;align-self:end!important}
+.atag-kpi strong{font-size:17px!important;line-height:1!important;grid-column:1!important;grid-row:1/span 2!important;margin:0!important}
+.atag-kpi small{font-size:7px!important;grid-column:2!important;grid-row:2!important;align-self:start!important}
+.atag-dashboard-foot{font-size:8px!important;margin-top:4px!important;padding-top:4px!important;line-height:1.3!important}
+#coluna-lista>.glass-card,#coluna-lista>.glass-card.sticky{
+ position:relative!important;top:auto!important;inset:auto!important;z-index:3!important;
+ margin:0!important;transform:none!important;padding:8px 9px!important;
+}
+#chips-rapidos{gap:4px!important}
+#chips-rapidos .chip-btn{font-size:8px!important;padding:4px 7px!important;min-height:24px!important}
+#coluna-lista #search-cargas,#coluna-lista select{min-height:29px!important;font-size:10px!important}
+#lista-cargas{display:flex!important;flex-direction:column!important;gap:0!important;min-width:0!important}
+.atag-priority-section{gap:3px!important;margin:0 0 6px!important;padding:0 0 5px!important}
+.atag-priority-title{display:flex!important;align-items:center!important;gap:8px!important;padding:3px 2px!important;cursor:pointer!important;user-select:none!important}
+.atag-priority-title strong{font-size:9px!important;font-weight:750!important;letter-spacing:.02em!important}
+.atag-priority-title span{font-size:8px!important;padding:2px 6px!important}
+.atag-priority-title .atag-section-chevron{margin-left:2px;font-size:8px;transition:transform .15s ease}
+.atag-priority-section.is-collapsed>.atag-priority-title .atag-section-chevron{transform:rotate(-90deg)}
+.atag-priority-section.is-collapsed>.glass-card{display:none!important}
+/* Tabela operacional: identificação, transportadora, previsão, observação e ações */
+body.atag-table-mode #lista-cargas .atag-table-head{
+ display:grid!important;grid-template-columns:minmax(230px,1.45fr) minmax(150px,1fr) minmax(112px,.72fr) minmax(155px,1.05fr) minmax(112px,.72fr)!important;
+ gap:8px!important;padding:4px 9px!important;margin:0 0 3px!important;
+ color:#8290a5!important;font-size:8px!important;font-weight:750!important;
+ text-transform:uppercase!important;letter-spacing:.065em!important;
+ border-bottom:1px solid rgba(148,163,184,.2)!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4{
+ display:grid!important;
+ grid-template-columns:minmax(230px,1.45fr) minmax(150px,1fr) minmax(112px,.72fr) minmax(155px,1.05fr) minmax(112px,.72fr)!important;
+ align-items:center!important;gap:8px!important;
+ min-height:39px!important;padding:4px 9px!important;margin:0 0 3px!important;
+ border-radius:6px!important;box-shadow:none!important;
+ background:rgba(16,27,44,.72)!important;
+ border-top:1px solid rgba(148,163,184,.08)!important;
+ border-right:1px solid rgba(148,163,184,.08)!important;
+ border-bottom:1px solid rgba(148,163,184,.08)!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:first-child{
+ display:flex!important;align-items:center!important;gap:5px!important;
+ width:auto!important;min-width:0!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:first-child span{
+ font-size:9px!important;font-weight:600!important;letter-spacing:-.02em!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:first-child button{
+ font-size:8px!important;padding:2px 5px!important;border-radius:4px!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2){display:contents!important}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2)>select,
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2)>input:not([type=checkbox]){
+ width:100%!important;min-width:0!important;height:27px!important;min-height:27px!important;
+ padding:3px 6px!important;border-radius:5px!important;font-size:9px!important;
+ font-weight:500!important;letter-spacing:-.01em!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ gap:3px!important;min-width:0!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child button,
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child label,
+body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child a{
+ min-height:25px!important;padding:2px 5px!important;font-size:8px!important;
+ border-radius:5px!important;white-space:nowrap!important;
+}
+body.atag-table-mode #lista-cargas .glass-card.border-l-4 input[type=checkbox]{width:12px!important;height:12px!important;flex:0 0 auto!important}
+.atag-inline-date{font-variant-numeric:tabular-nums!important;letter-spacing:.025em!important}
+.atag-inline-date:focus{border-color:#38bdf8!important;box-shadow:0 0 0 2px rgba(56,189,248,.12)!important;outline:none!important}
+#coluna-formulario>.glass-card{padding:8px 10px!important}
+#coluna-formulario #corpo-formulario{gap:5px 8px!important}
+@media(max-width:1100px){
+ body.atag-table-mode #lista-cargas .atag-table-head{display:none!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4{grid-template-columns:minmax(185px,1.2fr) minmax(130px,1fr) minmax(105px,.8fr)!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2)>input:last-child{grid-column:2!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child{grid-column:1/-1!important;justify-content:flex-end!important}
+}
+@media(max-width:700px){
+ .atag-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .atag-kpi{min-height:39px!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:nth-child(2){display:grid!important;grid-template-columns:1fr!important;gap:5px!important}
+ body.atag-table-mode #lista-cargas .glass-card.border-l-4>div:last-child{justify-content:flex-start!important}
+ #painel-prioridades{padding:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.atag-priority-title .atag-section-chevron{transition:none!important}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased relative z-10">
-
-    <!-- HEADER -->
-    <header class="glass-card border-b border-atag-border p-3 px-4 sticky top-0 z-40 shadow-xl flex flex-col lg:flex-row justify-between items-center gap-3 no-print">
-        <div class="flex items-center justify-between w-full lg:w-auto">
-            <div class="flex items-center gap-3">
-                <a href="./index.html" class="bg-slate-900 hover:bg-slate-800 text-atag-accent border border-slate-800 px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow">
-                    <i class="fa-solid fa-arrow-left text-xs"></i>
-                    <span class="hidden sm:inline">Módulos</span>
-                </a>
-                <img src="./atag_logo.png" alt="Logo ATAG" class="h-8 w-auto atag-logo-glow rounded object-contain">
-                <div>
-                    <h1 class="text-xs sm:text-sm font-black text-gray-100 uppercase tracking-wide leading-none">
-                        Gestão de Cargas & Transportes
+<!-- HEADER -->
+<header class="glass-card border-b border-atag-border p-3 px-4 sticky top-0 z-40 shadow-xl flex flex-col lg:flex-row justify-between items-center gap-3 no-print">
+<div class="flex items-center justify-between w-full lg:w-auto">
+<div class="flex items-center gap-3">
+<a class="bg-slate-900 hover:bg-slate-800 text-atag-accent border border-slate-800 px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow" href="./index.html">
+<i class="fa-solid fa-arrow-left text-xs"></i>
+<span class="hidden sm:inline">Módulos</span>
+</a>
+<img alt="Logo ATAG" class="h-8 w-auto atag-logo-glow rounded object-contain" src="./atag_logo.png"/>
+<div>
+<h1 class="text-xs sm:text-sm font-black text-gray-100 uppercase tracking-wide leading-none">
+                        Gestão de Cargas &amp; Transportes
                     </h1>
-                    <p class="text-[10px] text-gray-400 font-medium mt-0.5">
+<p class="text-[10px] text-gray-400 font-medium mt-0.5">
                         ATAG Auto Peças • Dourados / MS
                     </p>
-                </div>
-            </div>
-
-            <div id="status-badge" class="lg:hidden flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] px-2.5 py-1 rounded-full font-semibold">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="status-text-mob">ONLINE</span>
-            </div>
-        </div>
-
-        <!-- NAVEGAÇÃO PRINCIPAL -->
-        <nav class="flex items-center gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800 w-full lg:w-auto justify-center">
-            <button onclick="mudarAba('cargas')" id="nav-desk-cargas" class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40">
-                <i class="fa-solid fa-truck-fast mr-1"></i> Cargas
+</div>
+</div>
+<div class="lg:hidden flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] px-2.5 py-1 rounded-full font-semibold" id="status-badge">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span id="status-text-mob">ONLINE</span>
+</div>
+</div>
+<!-- NAVEGAÇÃO PRINCIPAL -->
+<nav class="flex items-center gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800 w-full lg:w-auto justify-center">
+<button class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-atag-accent/20 text-atag-accent border border-atag-accent/40" id="nav-desk-cargas" onclick="mudarAba('cargas')">
+<i class="fa-solid fa-truck-fast mr-1"></i> Cargas
             </button>
-            <button onclick="mudarAba('historico')" id="nav-desk-historico" class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white">
-                <i class="fa-solid fa-clipboard-check mr-1"></i> Histórico
+<button class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white" id="nav-desk-historico" onclick="mudarAba('historico')">
+<i class="fa-solid fa-clipboard-check mr-1"></i> Histórico
             </button>
-            <button onclick="mudarAba('transp')" id="nav-desk-transp" class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white">
-                <i class="fa-solid fa-address-book mr-1"></i> Transportadoras
+<button class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white" id="nav-desk-transp" onclick="mudarAba('transp')">
+<i class="fa-solid fa-address-book mr-1"></i> Transportadoras
             </button>
-        </nav>
-
-        <!-- INDICADORES & STATUS DESKTOP -->
-        <div class="hidden lg:flex items-center gap-2">
-            <button onclick="sincronizarTudo()" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 text-atag-accent px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer" title="Sincronizar dados com a planilha">
-                <i id="icon-sync" class="fa-solid fa-rotate text-xs"></i>
-                <span>Atualizar</span>
-            </button>
-            <button onclick="filtrarPorEstatistica('transito')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Filtrar cargas em trânsito">
-                <span class="text-[10px] font-bold text-gray-400 uppercase">Trânsito</span>
-                <span id="stat-transito" class="text-xs font-black text-amber-400">0</span>
-            </button>
-            <button onclick="filtrarPorEstatistica('pendentes')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-red-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Filtrar cargas pendentes ou atrasadas">
-                <span class="text-[10px] font-bold text-gray-400 uppercase">Pendentes</span>
-                <span id="stat-pendentes" class="text-xs font-black text-atag-red">0</span>
-            </button>
-            <button onclick="filtrarPorEstatistica('entregues')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" title="Abrir histórico de cargas entregues">
-                <span class="text-[10px] font-bold text-gray-400 uppercase">Entregues</span>
-                <span id="stat-entregues" class="text-xs font-black text-emerald-400">0</span>
-            </button>
-            <div id="status-badge-desk" class="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs px-3 py-1.5 rounded-full font-semibold ml-1">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="status-text">ONLINE</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- MAIN -->
-    <main class="flex-1 max-w-md lg:max-w-7xl w-full mx-auto p-3 sm:p-4 pb-24 lg:pb-8 flex flex-col gap-4 relative z-10">
-
-        <!-- AVISO DE DIAGNÓSTICO QUANDO VAZIO / ERRO API -->
-        <div id="aviso-conexao" class="hidden glass-card border border-amber-500/40 bg-amber-500/10 rounded-2xl p-3.5 text-xs text-amber-200 flex items-center justify-between gap-3">
-            <div class="flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-info text-amber-400 mt-0.5"></i>
-                <div>
-                    <strong id="aviso-conexao-titulo" class="block font-extrabold uppercase text-[11px] text-amber-300">Sem registros retornados pela planilha</strong>
-                    <span id="aviso-conexao-detalhe" class="text-[11px] text-amber-100/90">Verifique se as abas <b>FOLLOW_UP</b> e <b>TRANSPORTADORAS</b> existem e contêm dados na implantação ativa do Apps Script.</span>
-                </div>
-            </div>
-            <button onclick="sincronizarTudo()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-[11px] uppercase shrink-0 cursor-pointer">
+</nav>
+<!-- INDICADORES & STATUS DESKTOP -->
+<div class="hidden lg:flex items-center gap-2">
+<button class="bg-slate-950 hover:bg-slate-900 border border-slate-800 text-atag-accent px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer" onclick="sincronizarTudo()" title="Sincronizar dados com a planilha">
+<i class="fa-solid fa-rotate text-xs" id="icon-sync"></i>
+<span>Atualizar</span>
+</button>
+<button class="bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" onclick="filtrarPorEstatistica('transito')" title="Filtrar cargas em trânsito">
+<span class="text-[10px] font-bold text-gray-400 uppercase">Trânsito</span>
+<span class="text-xs font-black text-amber-400" id="stat-transito">0</span>
+</button>
+<button class="bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-red-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" onclick="filtrarPorEstatistica('pendentes')" title="Filtrar cargas pendentes ou atrasadas">
+<span class="text-[10px] font-bold text-gray-400 uppercase">Pendentes</span>
+<span class="text-xs font-black text-atag-red" id="stat-pendentes">0</span>
+</button>
+<button class="bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 px-3 py-1 rounded-lg flex items-center gap-2 transition-all cursor-pointer" onclick="filtrarPorEstatistica('entregues')" title="Abrir histórico de cargas entregues">
+<span class="text-[10px] font-bold text-gray-400 uppercase">Entregues</span>
+<span class="text-xs font-black text-emerald-400" id="stat-entregues">0</span>
+</button>
+<div class="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs px-3 py-1.5 rounded-full font-semibold ml-1" id="status-badge-desk">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span id="status-text">ONLINE</span>
+</div>
+</div>
+</header>
+<!-- MAIN -->
+<main class="flex-1 max-w-md lg:max-w-7xl w-full mx-auto p-3 sm:p-4 pb-24 lg:pb-8 flex flex-col gap-4 relative z-10">
+<!-- AVISO DE DIAGNÓSTICO QUANDO VAZIO / ERRO API -->
+<div class="hidden glass-card border border-amber-500/40 bg-amber-500/10 rounded-2xl p-3.5 text-xs text-amber-200 flex items-center justify-between gap-3" id="aviso-conexao">
+<div class="flex items-start gap-2.5">
+<i class="fa-solid fa-circle-info text-amber-400 mt-0.5"></i>
+<div>
+<strong class="block font-extrabold uppercase text-[11px] text-amber-300" id="aviso-conexao-titulo">Sem registros retornados pela planilha</strong>
+<span class="text-[11px] text-amber-100/90" id="aviso-conexao-detalhe">Verifique se as abas <b>FOLLOW_UP</b> e <b>TRANSPORTADORAS</b> existem e contêm dados na implantação ativa do Apps Script.</span>
+</div>
+</div>
+<button class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-[11px] uppercase shrink-0 cursor-pointer" onclick="sincronizarTudo()">
                 Tentar Novamente
             </button>
-        </div>
-
-        <!-- ABA 1: CARGAS -->
-        <section id="view-cargas" class="flex flex-col gap-4">
-            <div id="grid-cargas" class="lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
-
-                <!-- COLUNA ESQUERDA: FORMULÁRIO RECOLHÍVEL -->
-                <div id="coluna-formulario" class="lg:col-span-4 flex flex-col gap-3 mb-3 lg:mb-0 lg:sticky lg:top-20 z-20 no-print">
-                    <div class="glass-card border border-atag-border rounded-2xl p-3.5 shadow-xl flex flex-col gap-3">
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                            <button type="button" onclick="alternarFormulario()" class="text-left flex items-center gap-2 text-xs font-extrabold text-white uppercase tracking-wider cursor-pointer">
-                                <i id="icon-form-toggle" class="fa-solid fa-chevron-down text-atag-accent text-[11px]"></i>
-                                <span id="form-titulo">Registrar ou Editar Carga</span>
-                            </button>
-                            <div class="flex items-center gap-1.5">
-                                <span id="form-badge" class="text-[10px] bg-atag-accent/20 text-atag-accent px-2 py-0.5 rounded-full font-bold">NOVO</span>
-                                <button type="button" onclick="alternarFormulario()" class="text-[10px] text-gray-400 hover:text-white px-1.5 py-0.5 rounded cursor-pointer" title="Recolher ou expandir formulário">
-                                    <span id="texto-form-toggle">Ocultar</span>
+</div>
+<!-- ABA 1: CARGAS -->
+<section class="flex flex-col gap-4" id="view-cargas">
+<div class="lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start" id="grid-cargas">
+<!-- COLUNA ESQUERDA: FORMULÁRIO RECOLHÍVEL -->
+<div class="lg:col-span-4 flex flex-col gap-3 mb-3 lg:mb-0 lg:sticky lg:top-20 z-20 no-print" id="coluna-formulario">
+<div class="glass-card border border-atag-border rounded-2xl p-3.5 shadow-xl flex flex-col gap-3">
+<div class="flex justify-between items-center border-b border-slate-800 pb-2">
+<button class="text-left flex items-center gap-2 text-xs font-extrabold text-white uppercase tracking-wider cursor-pointer" onclick="alternarFormulario()" type="button">
+<i class="fa-solid fa-chevron-down text-atag-accent text-[11px]" id="icon-form-toggle"></i>
+<span id="form-titulo">Registrar ou Editar Carga</span>
+</button>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] bg-atag-accent/20 text-atag-accent px-2 py-0.5 rounded-full font-bold" id="form-badge">NOVO</span>
+<button class="text-[10px] text-gray-400 hover:text-white px-1.5 py-0.5 rounded cursor-pointer" onclick="alternarFormulario()" title="Recolher ou expandir formulário" type="button">
+<span id="texto-form-toggle">Ocultar</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-2.5" id="corpo-formulario">
+<input id="reg-id-edicao" type="hidden" value=""/>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+<div>
+<label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">NF / Nº Pedido *</label>
+<input class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white uppercase font-mono font-bold" id="reg-nf" placeholder="Ex: 45892" type="text"/>
+</div>
+<div>
+<label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Origem / Fornecedor *</label>
+<input class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold" id="reg-origem" onblur="preencherDadosPorFornecedor()" placeholder="Ex: SCHADEK, NGK..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<div>
+<label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Filial Destino *</label>
+<select class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-[11px] font-bold text-atag-accent" id="reg-cnpj" onchange="preencherDadosPorFornecedor()">
+<option value="09.253.819/0001-35">Matriz (Dourados)</option>
+<option value="09.253.819/0002-16">Filial (Campo Grande)</option>
+</select>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<label class="text-[10px] font-bold text-gray-400 uppercase">Transportadora *</label>
+<button class="text-[10px] text-atag-accent hover:underline font-bold" onclick="mudarAba('transp')" type="button">+ Nova</button>
+</div>
+<select class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-[11px] font-bold text-white" id="reg-transp" onchange="preencherDadosTransportadora()">
+<option value="">Selecione...</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Previsão Entrega</label>
+<input class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white" id="reg-previsao" onchange="calcularStatusAutomaticoFormulario()" type="date"/>
+</div>
+<div>
+<label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Status</label>
+<select class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-[11px] font-bold text-amber-400" id="reg-status">
+<option value="EM TRÂNSITO">Em Trânsito</option>
+<option value="PENDENTE / ATRASADA">Pendente / Atrasada</option>
+<option value="ENTREGUE">Entregue</option>
+</select>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Observações</label>
+<input class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" id="reg-obs" placeholder="Ex: Aguardando romaneio ou coleta..." type="text"/>
+</div>
+<!-- CONTATOS / RASTREIO (AUTO-PREENCHIDOS) -->
+<div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/90 flex flex-col gap-2">
+<span class="text-[10px] font-bold text-gray-400 uppercase flex items-center justify-between">
+<span>Contato &amp; Rastreio</span>
+<span class="text-[9px] text-slate-500 font-normal">Auto ao escolher transp.</span>
+</span>
+<div class="grid grid-cols-3 gap-1.5">
+<div>
+<span class="text-[9px] text-gray-400 font-semibold block uppercase">Site</span>
+<input class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5" id="reg-site" placeholder="URL..." type="text"/>
+</div>
+<div>
+<span class="text-[9px] text-gray-400 font-semibold block uppercase">Telefone</span>
+<input class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5" id="reg-fone" placeholder="Tel..." type="text"/>
+</div>
+<div>
+<span class="text-[9px] text-gray-400 font-semibold block uppercase">WhatsApp</span>
+<input class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5" id="reg-whats" placeholder="Whats..." type="text"/>
+</div>
+</div>
+</div>
+<div class="flex gap-2 pt-1">
+<button class="flex-1 bg-atag-red hover:bg-atag-redDark text-white py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all cursor-pointer" id="btn-salvar-carga" onclick="salvarNovaCarga()">
+<i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Carga
                                 </button>
-                            </div>
-                        </div>
-
-                        <div id="corpo-formulario" class="flex flex-col gap-2.5">
-                            <input type="hidden" id="reg-id-edicao" value="">
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-                                <div>
-                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">NF / Nº Pedido *</label>
-                                    <input type="text" id="reg-nf" placeholder="Ex: 45892" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white uppercase font-mono font-bold">
-                                </div>
-
-                                <div>
-                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Origem / Fornecedor *</label>
-                                    <input type="text" id="reg-origem" onblur="preencherDadosPorFornecedor()" placeholder="Ex: SCHADEK, NGK..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <div>
-                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Filial Destino *</label>
-                                    <select id="reg-cnpj" onchange="preencherDadosPorFornecedor()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-[11px] font-bold text-atag-accent">
-                                        <option value="09.253.819/0001-35">Matriz (Dourados)</option>
-                                        <option value="09.253.819/0002-16">Filial (Campo Grande)</option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between items-center mb-1">
-                                        <label class="text-[10px] font-bold text-gray-400 uppercase">Transportadora *</label>
-                                        <button type="button" onclick="mudarAba('transp')" class="text-[10px] text-atag-accent hover:underline font-bold">+ Nova</button>
-                                    </div>
-                                    <select id="reg-transp" onchange="preencherDadosTransportadora()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-[11px] font-bold text-white">
-                                        <option value="">Selecione...</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2">
-                                <div>
-                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Previsão Entrega</label>
-                                    <input type="date" id="reg-previsao" onchange="calcularStatusAutomaticoFormulario()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white">
-                                </div>
-
-                                <div>
-                                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Status</label>
-                                    <select id="reg-status" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-[11px] font-bold text-amber-400">
-                                        <option value="EM TRÂNSITO">Em Trânsito</option>
-                                        <option value="PENDENTE / ATRASADA">Pendente / Atrasada</option>
-                                        <option value="ENTREGUE">Entregue</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Observações</label>
-                                <input type="text" id="reg-obs" placeholder="Ex: Aguardando romaneio ou coleta..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
-                            </div>
-
-                            <!-- CONTATOS / RASTREIO (AUTO-PREENCHIDOS) -->
-                            <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/90 flex flex-col gap-2">
-                                <span class="text-[10px] font-bold text-gray-400 uppercase flex items-center justify-between">
-                                    <span>Contato & Rastreio</span>
-                                    <span class="text-[9px] text-slate-500 font-normal">Auto ao escolher transp.</span>
-                                </span>
-                                <div class="grid grid-cols-3 gap-1.5">
-                                    <div>
-                                        <span class="text-[9px] text-gray-400 font-semibold block uppercase">Site</span>
-                                        <input type="text" id="reg-site" placeholder="URL..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
-                                    </div>
-                                    <div>
-                                        <span class="text-[9px] text-gray-400 font-semibold block uppercase">Telefone</span>
-                                        <input type="text" id="reg-fone" placeholder="Tel..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
-                                    </div>
-                                    <div>
-                                        <span class="text-[9px] text-gray-400 font-semibold block uppercase">WhatsApp</span>
-                                        <input type="text" id="reg-whats" placeholder="Whats..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-[10px] text-white mt-0.5">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="flex gap-2 pt-1">
-                                <button id="btn-salvar-carga" onclick="salvarNovaCarga()" class="flex-1 bg-atag-red hover:bg-atag-redDark text-white py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all cursor-pointer">
-                                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Carga
+<button class="hidden bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-2.5 rounded-xl font-bold text-xs uppercase transition-all cursor-pointer" id="btn-cancelar-edicao" onclick="limparFormularioCarga()" title="Cancelar edição">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUNA DIREITA: CHIPS RÁPIDOS, FILTROS, AGRUPAMENTO & LISTA -->
+<div class="lg:col-span-8 flex flex-col gap-3" id="coluna-lista">
+<section aria-label="Resumo operacional e prioridades" class="atag-priority-dashboard" id="painel-prioridades">
+<div class="atag-dashboard-heading">
+<div><span class="atag-eyebrow">CENTRAL DE OPERAÇÕES</span><h2>O que precisa da sua atenção</h2><p>Pendências primeiro. Acompanhamento em seguida.</p></div>
+<span class="atag-live-label"><i class="fa-solid fa-circle"></i> VISÃO ATUAL</span>
+</div>
+<div class="atag-kpi-grid">
+<article class="atag-kpi atag-kpi-danger"><span class="atag-kpi-label">Atrasadas / pendentes</span><strong id="atag-kpi-atrasadas">0</strong><small>Exigem acompanhamento</small></article>
+<article class="atag-kpi atag-kpi-warning"><span class="atag-kpi-label">Sem previsão</span><strong id="atag-kpi-sem-prev">0</strong><small>Precisam de informação</small></article>
+<article class="atag-kpi atag-kpi-neutral"><span class="atag-kpi-label">Em trânsito</span><strong id="atag-kpi-transito">0</strong><small>Dentro do acompanhamento</small></article>
+<article class="atag-kpi atag-kpi-success"><span class="atag-kpi-label">Entregues</span><strong id="atag-kpi-entregues">0</strong><small>Fora da fila de trabalho</small></article>
+</div>
+<div class="atag-dashboard-foot"><i class="fa-solid fa-lightbulb"></i><span>Resumo geral das cargas ativas. A fila considera os critérios atuais do sistema; filtros e agrupamentos continuam disponíveis.</span></div>
+</section>
+<div class="glass-card border border-atag-border rounded-2xl p-3 shadow-xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print bg-[#0D1320]/95">
+<!-- CHIPS RÁPIDOS + MODO DE VISUALIZAÇÃO + AGRUPAMENTO -->
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<div class="flex items-center gap-1.5 flex-wrap" id="chips-rapidos">
+<button class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-atag-accent/20 text-atag-accent border-atag-accent/40 cursor-pointer" data-chip="TODAS" onclick="selecionarChip('TODAS')" type="button">
+                                    Todas <span class="opacity-80" id="chip-count-todas">0</span>
+</button>
+<button class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-amber-300 border-slate-800 hover:border-amber-500/40 cursor-pointer" data-chip="SEM_PREVISAO" onclick="selecionarChip('SEM_PREVISAO')" type="button">
+                                    Sem Previsão <span class="opacity-80" id="chip-count-semprev">0</span>
+</button>
+<button class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-red-300 border-slate-800 hover:border-red-500/40 cursor-pointer" data-chip="ATRASADAS" onclick="selecionarChip('ATRASADAS')" type="button">
+                                    Atrasadas <span class="opacity-80" id="chip-count-atrasadas">0</span>
+</button>
+<button class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-sky-300 border-slate-800 hover:border-sky-500/40 cursor-pointer" data-chip="MATRIZ" onclick="selecionarChip('MATRIZ')" type="button">
+                                    Matriz <span class="opacity-80" id="chip-count-matriz">0</span>
+</button>
+<button class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-purple-300 border-slate-800 hover:border-purple-500/40 cursor-pointer" data-chip="FILIAL" onclick="selecionarChip('FILIAL')" type="button">
+                                    Filial <span class="opacity-80" id="chip-count-filial">0</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5">
+<select class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[10px] font-bold text-gray-300" id="select-agrupamento" onchange="resetLimiteERenderizar()" title="Agrupar lista">
+<option value="NENHUM">Sem Agrupar</option>
+<option value="FORNECEDOR">Agrupar: Fornecedor</option>
+<option value="TRANSPORTADORA">Agrupar: Transportadora</option>
+</select>
+<button class="bg-slate-950 hover:bg-slate-900 border border-slate-800 text-atag-accent px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase flex items-center gap-1 cursor-pointer" id="btn-modo-densidade" onclick="alternarDensidade()" title="Alternar entre Cards e Lista Compacta" type="button">
+<i class="fa-solid fa-table-list" id="icon-densidade"></i>
+<span id="texto-densidade">Compacto</span>
+</button>
+</div>
+</div>
+<!-- LINHA 1: BUSCA E FILTROS -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+<div class="sm:col-span-5 relative flex items-center">
+<i class="fa-solid fa-magnifying-glass text-atag-accent text-xs left-3 absolute pointer-events-none"></i>
+<input class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white" id="search-cargas" oninput="buscarComDebounce()" placeholder="Buscar NF, fornecedor ou transp..." type="text"/>
+</div>
+<div class="sm:col-span-4">
+<select class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-bold text-atag-accent truncate" id="filtro-transportadora" onchange="resetLimiteERenderizar()" title="Filtrar por Transportadora">
+<option value="TODAS">Todas Transportadoras</option>
+</select>
+</div>
+<div class="sm:col-span-3">
+<select class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-300" id="select-filtro-status" onchange="resetLimiteERenderizar()">
+<option value="TODAS">Todos Status</option>
+<option value="EM TRÂNSITO">Em Trânsito</option>
+<option value="PENDENTE / ATRASADA">Pendentes / Atrasadas</option>
+<option value="SEM_DADOS">Sem Dados (Agrupado)</option>
+</select>
+</div>
+</div>
+<!-- LINHA 2: AÇÕES RÁPIDAS -->
+<div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-800/90">
+<div class="flex items-center gap-1.5 flex-wrap">
+<button class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shadow transition-all active:scale-95 cursor-pointer" onclick="abrirModalImportacaoLote()">
+<i class="fa-solid fa-file-import"></i>
+<span>Importar Lote</span>
+</button>
+<button class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shadow transition-all active:scale-95 cursor-pointer" onclick="copiarMensagemWhatsAppTransportadora()">
+<i class="fa-brands fa-whatsapp text-sm"></i>
+<span>Cobrar WhatsApp</span>
+</button>
+<button class="bg-slate-900 hover:bg-slate-800 text-gray-200 border border-slate-800 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer" onclick="abrirRelatorioImpressao(false)">
+<i class="fa-solid fa-print text-atag-accent"></i>
+<span>Relatório A4</span>
+</button>
+<button class="bg-slate-900 hover:bg-slate-800 text-gray-200 border border-slate-800 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer" onclick="window.open('https://meudanfe.com.br/', 'MeuDanfeWindow', 'width=1200,height=800,scrollbars=yes,resizable=yes')" title="Consultar Nota Fiscal no Meu Danfe">
+<img alt="Meu Danfe" class="w-3.5 h-3.5 rounded-sm object-contain bg-white p-0.5" src="https://meudanfe.com.br/favicon.ico"/>
+<span>MeuDanfe</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-red-600/15 hover:bg-red-600/25 text-red-400 border border-red-500/30 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer" onclick="apagarSelecionadas()" title="Excluir cargas marcadas">
+<i class="fa-solid fa-trash-can"></i>
+<span>Excluir</span>
+</button>
+<span class="text-[11px] text-atag-accent font-extrabold bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-full" id="total-cargas-contador">0 CARGAS</span>
+</div>
+</div>
+<!-- BARRA DE EDIÇÃO EM LOTE (QUANDO HÁ SELEÇÃO) -->
+<div class="hidden bg-sky-950/40 border border-sky-500/35 rounded-xl p-2 flex flex-wrap items-center justify-between gap-2 animate-fade-in" id="barra-lote-selecao">
+<div class="flex items-center gap-2 text-[11px] font-extrabold text-sky-300">
+<input class="w-3.5 h-3.5 accent-sky-400 cursor-pointer" id="chk-todos-visiveis" onchange="alternarSelecionarTodosVisiveis(this.checked)" type="checkbox"/>
+<span id="texto-selecionados">0 selecionadas</span>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap">
+<select class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-bold text-white" id="lote-acao-transp">
+<option value="">Alterar Transportadora...</option>
+</select>
+<button class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase cursor-pointer" onclick="aplicarLoteTransportadora()" type="button">Aplicar</button>
+<input class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-[11px] text-white" id="lote-acao-previsao" type="date"/>
+<button class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase cursor-pointer" onclick="aplicarLotePrevisao()" type="button">Data</button>
+<button class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase cursor-pointer" onclick="aplicarLoteEntregue()" type="button">
+<i class="fa-solid fa-check mr-0.5"></i> Entregue
                                 </button>
-                                <button id="btn-cancelar-edicao" onclick="limparFormularioCarga()" class="hidden bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-2.5 rounded-xl font-bold text-xs uppercase transition-all cursor-pointer" title="Cancelar edição">
-                                    <i class="fa-solid fa-xmark"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- COLUNA DIREITA: CHIPS RÁPIDOS, FILTROS, AGRUPAMENTO & LISTA -->
-                <div id="coluna-lista" class="lg:col-span-8 flex flex-col gap-3">
-                    <div class="glass-card border border-atag-border rounded-2xl p-3 shadow-xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print bg-[#0D1320]/95">
-
-                        <!-- CHIPS RÁPIDOS + MODO DE VISUALIZAÇÃO + AGRUPAMENTO -->
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <div class="flex items-center gap-1.5 flex-wrap" id="chips-rapidos">
-                                <button type="button" data-chip="TODAS" onclick="selecionarChip('TODAS')" class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-atag-accent/20 text-atag-accent border-atag-accent/40 cursor-pointer">
-                                    Todas <span id="chip-count-todas" class="opacity-80">0</span>
-                                </button>
-                                <button type="button" data-chip="SEM_PREVISAO" onclick="selecionarChip('SEM_PREVISAO')" class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-amber-300 border-slate-800 hover:border-amber-500/40 cursor-pointer">
-                                    Sem Previsão <span id="chip-count-semprev" class="opacity-80">0</span>
-                                </button>
-                                <button type="button" data-chip="ATRASADAS" onclick="selecionarChip('ATRASADAS')" class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-red-300 border-slate-800 hover:border-red-500/40 cursor-pointer">
-                                    Atrasadas <span id="chip-count-atrasadas" class="opacity-80">0</span>
-                                </button>
-                                <button type="button" data-chip="MATRIZ" onclick="selecionarChip('MATRIZ')" class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-sky-300 border-slate-800 hover:border-sky-500/40 cursor-pointer">
-                                    Matriz <span id="chip-count-matriz" class="opacity-80">0</span>
-                                </button>
-                                <button type="button" data-chip="FILIAL" onclick="selecionarChip('FILIAL')" class="chip-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border bg-slate-900 text-purple-300 border-slate-800 hover:border-purple-500/40 cursor-pointer">
-                                    Filial <span id="chip-count-filial" class="opacity-80">0</span>
-                                </button>
-                            </div>
-
-                            <div class="flex items-center gap-1.5">
-                                <select id="select-agrupamento" onchange="resetLimiteERenderizar()" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[10px] font-bold text-gray-300" title="Agrupar lista">
-                                    <option value="NENHUM">Sem Agrupar</option>
-                                    <option value="FORNECEDOR">Agrupar: Fornecedor</option>
-                                    <option value="TRANSPORTADORA">Agrupar: Transportadora</option>
-                                </select>
-
-                                <button type="button" id="btn-modo-densidade" onclick="alternarDensidade()" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 text-atag-accent px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase flex items-center gap-1 cursor-pointer" title="Alternar entre Cards e Lista Compacta">
-                                    <i id="icon-densidade" class="fa-solid fa-table-list"></i>
-                                    <span id="texto-densidade">Compacto</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- LINHA 1: BUSCA E FILTROS -->
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                            <div class="sm:col-span-5 relative flex items-center">
-                                <i class="fa-solid fa-magnifying-glass text-atag-accent text-xs left-3 absolute pointer-events-none"></i>
-                                <input type="text" id="search-cargas" oninput="buscarComDebounce()" placeholder="Buscar NF, fornecedor ou transp..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white">
-                            </div>
-
-                            <div class="sm:col-span-4">
-                                <select id="filtro-transportadora" onchange="resetLimiteERenderizar()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-bold text-atag-accent truncate" title="Filtrar por Transportadora">
-                                    <option value="TODAS">Todas Transportadoras</option>
-                                </select>
-                            </div>
-
-                            <div class="sm:col-span-3">
-                                <select id="select-filtro-status" onchange="resetLimiteERenderizar()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-300">
-                                    <option value="TODAS">Todos Status</option>
-                                    <option value="EM TRÂNSITO">Em Trânsito</option>
-                                    <option value="PENDENTE / ATRASADA">Pendentes / Atrasadas</option>
-                                    <option value="SEM_DADOS">Sem Dados (Agrupado)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- LINHA 2: AÇÕES RÁPIDAS -->
-                        <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-800/90">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <button onclick="abrirModalImportacaoLote()" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shadow transition-all active:scale-95 cursor-pointer">
-                                    <i class="fa-solid fa-file-import"></i>
-                                    <span>Importar Lote</span>
-                                </button>
-
-                                <button onclick="copiarMensagemWhatsAppTransportadora()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shadow transition-all active:scale-95 cursor-pointer">
-                                    <i class="fa-brands fa-whatsapp text-sm"></i>
-                                    <span>Cobrar WhatsApp</span>
-                                </button>
-
-                                <button onclick="abrirRelatorioImpressao(false)" class="bg-slate-900 hover:bg-slate-800 text-gray-200 border border-slate-800 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer">
-                                    <i class="fa-solid fa-print text-atag-accent"></i>
-                                    <span>Relatório A4</span>
-                                </button>
-
-                                <button onclick="window.open('https://meudanfe.com.br/', 'MeuDanfeWindow', 'width=1200,height=800,scrollbars=yes,resizable=yes')" class="bg-slate-900 hover:bg-slate-800 text-gray-200 border border-slate-800 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer" title="Consultar Nota Fiscal no Meu Danfe">
-                                    <img src="https://meudanfe.com.br/favicon.ico" alt="Meu Danfe" class="w-3.5 h-3.5 rounded-sm object-contain bg-white p-0.5">
-                                    <span>MeuDanfe</span>
-                                </button>
-                            </div>
-
-                            <div class="flex items-center gap-2">
-                                <button onclick="apagarSelecionadas()" class="bg-red-600/15 hover:bg-red-600/25 text-red-400 border border-red-500/30 px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer" title="Excluir cargas marcadas">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                    <span>Excluir</span>
-                                </button>
-                                <span id="total-cargas-contador" class="text-[11px] text-atag-accent font-extrabold bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-full">0 CARGAS</span>
-                            </div>
-                        </div>
-
-                        <!-- BARRA DE EDIÇÃO EM LOTE (QUANDO HÁ SELEÇÃO) -->
-                        <div id="barra-lote-selecao" class="hidden bg-sky-950/40 border border-sky-500/35 rounded-xl p-2 flex flex-wrap items-center justify-between gap-2 animate-fade-in">
-                            <div class="flex items-center gap-2 text-[11px] font-extrabold text-sky-300">
-                                <input type="checkbox" id="chk-todos-visiveis" onchange="alternarSelecionarTodosVisiveis(this.checked)" class="w-3.5 h-3.5 accent-sky-400 cursor-pointer">
-                                <span id="texto-selecionados">0 selecionadas</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <select id="lote-acao-transp" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-bold text-white">
-                                    <option value="">Alterar Transportadora...</option>
-                                </select>
-                                <button type="button" onclick="aplicarLoteTransportadora()" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase cursor-pointer">Aplicar</button>
-
-                                <input type="date" id="lote-acao-previsao" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-[11px] text-white">
-                                <button type="button" onclick="aplicarLotePrevisao()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase cursor-pointer">Data</button>
-
-                                <button type="button" onclick="aplicarLoteEntregue()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase cursor-pointer">
-                                    <i class="fa-solid fa-check mr-0.5"></i> Entregue
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="lista-cargas" class="flex flex-col gap-2"></div>
-                    <div id="paginacao-cargas" class="hidden justify-center pt-1 no-print"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ABA 2: HISTÓRICO -->
-        <section id="view-historico" class="hidden flex-col gap-3">
-            <div class="glass-card border border-atag-border rounded-2xl p-3.5 shadow-xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print bg-[#0D1320]/95">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div class="relative flex items-center flex-1 min-w-[200px]">
-                        <i class="fa-solid fa-magnifying-glass text-emerald-400 text-xs left-3 absolute pointer-events-none"></i>
-                        <input type="text" id="search-historico" oninput="renderizarHistorico()" placeholder="Buscar NF, fornecedor ou transportadora no histórico..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white">
-                    </div>
-                    <button onclick="abrirRelatorioImpressao(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer">
-                        <i class="fa-solid fa-print"></i>
-                        <span>Relatório A4 (Histórico)</span>
-                    </button>
-                </div>
-                <div class="flex justify-between items-center text-[10px] text-gray-400 border-t border-slate-800 pt-2 font-semibold uppercase">
-                    <span>Cargas já entregues (com data de baixa)</span>
-                    <span id="total-historico-contador" class="text-emerald-400 font-black">0 ENTREGUES</span>
-                </div>
-            </div>
-
-            <div id="lista-historico" class="flex flex-col gap-2.5"></div>
-        </section>
-
-        <!-- ABA 3: TRANSPORTADORAS -->
-        <section id="view-transp" class="hidden flex-col gap-3">
-            <div class="glass-card border border-atag-border rounded-2xl p-4 shadow-xl flex flex-col gap-3">
-                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                    <h3 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
-                        <i class="fa-solid fa-truck text-atag-accent"></i>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2" id="lista-cargas"></div>
+<div class="hidden justify-center pt-1 no-print" id="paginacao-cargas"></div>
+</div>
+</div>
+</section>
+<!-- ABA 2: HISTÓRICO -->
+<section class="hidden flex-col gap-3" id="view-historico">
+<div class="glass-card border border-atag-border rounded-2xl p-3.5 shadow-xl flex flex-col gap-2.5 sticky top-[72px] lg:top-[76px] z-30 no-print bg-[#0D1320]/95">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<div class="relative flex items-center flex-1 min-w-[200px]">
+<i class="fa-solid fa-magnifying-glass text-emerald-400 text-xs left-3 absolute pointer-events-none"></i>
+<input class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white" id="search-historico" oninput="renderizarHistorico()" placeholder="Buscar NF, fornecedor ou transportadora no histórico..." type="text"/>
+</div>
+<button class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer" onclick="abrirRelatorioImpressao(true)">
+<i class="fa-solid fa-print"></i>
+<span>Relatório A4 (Histórico)</span>
+</button>
+</div>
+<div class="flex justify-between items-center text-[10px] text-gray-400 border-t border-slate-800 pt-2 font-semibold uppercase">
+<span>Cargas já entregues (com data de baixa)</span>
+<span class="text-emerald-400 font-black" id="total-historico-contador">0 ENTREGUES</span>
+</div>
+</div>
+<div class="flex flex-col gap-2.5" id="lista-historico"></div>
+</section>
+<!-- ABA 3: TRANSPORTADORAS -->
+<section class="hidden flex-col gap-3" id="view-transp">
+<div class="glass-card border border-atag-border rounded-2xl p-4 shadow-xl flex flex-col gap-3">
+<div class="flex justify-between items-center border-b border-slate-800 pb-2">
+<h3 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
+<i class="fa-solid fa-truck text-atag-accent"></i>
                         Cadastrar ou Atualizar Transportadora
                     </h3>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                    <input type="text" id="transp-nome" placeholder="Nome da transportadora *" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold">
-                    <input type="text" id="transp-site" placeholder="Site de rastreio..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
-                    <input type="text" id="transp-fone" placeholder="Telefone..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
-                    <input type="text" id="transp-whats" placeholder="WhatsApp..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
-                </div>
-                <button onclick="salvarTransportadora()" class="bg-atag-accent hover:bg-sky-400 text-slate-950 py-2.5 rounded-xl font-black text-xs uppercase shadow transition-all cursor-pointer">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+<input class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold" id="transp-nome" placeholder="Nome da transportadora *" type="text"/>
+<input class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" id="transp-site" placeholder="Site de rastreio..." type="text"/>
+<input class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" id="transp-fone" placeholder="Telefone..." type="text"/>
+<input class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" id="transp-whats" placeholder="WhatsApp..." type="text"/>
+</div>
+<button class="bg-atag-accent hover:bg-sky-400 text-slate-950 py-2.5 rounded-xl font-black text-xs uppercase shadow transition-all cursor-pointer" onclick="salvarTransportadora()">
                     Salvar Transportadora
                 </button>
-            </div>
-
-            <div id="lista-transp" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER MOBILE -->
-    <footer class="lg:hidden glass-card border-t border-atag-border p-1.5 fixed bottom-0 left-0 right-0 z-30 shadow-2xl no-print">
-        <div class="max-w-md mx-auto grid grid-cols-3 gap-1">
-            <button onclick="mudarAba('cargas')" id="nav-mob-cargas" class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-900 text-atag-accent border border-atag-accent/40">
-                <i class="fa-solid fa-truck-fast text-xs"></i>
-                <span>CARGAS</span>
-            </button>
-            <button onclick="mudarAba('historico')" id="nav-mob-historico" class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-900">
-                <i class="fa-solid fa-clipboard-check text-xs"></i>
-                <span>HISTÓRICO</span>
-            </button>
-            <button onclick="mudarAba('transp')" id="nav-mob-transp" class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-900">
-                <i class="fa-solid fa-address-book text-xs"></i>
-                <span>TRANSP.</span>
-            </button>
-        </div>
-    </footer>
-
-    <!-- MODAL RELATÓRIO A4 -->
-    <div id="modal-relatorio-a4" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[999] hidden flex flex-col items-center justify-start p-2 sm:p-6 overflow-y-auto">
-        <div class="w-full max-w-4xl bg-slate-900 border border-slate-700 rounded-xl p-4 shadow-2xl mb-4 flex justify-between items-center no-print flex-wrap gap-2">
-            <h3 class="text-sm font-black text-white uppercase">
-                <i class="fa-solid fa-file-pdf text-atag-accent mr-2"></i> Relatório A4
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5" id="lista-transp"></div>
+</section>
+</main>
+<!-- FOOTER MOBILE -->
+<footer class="lg:hidden glass-card border-t border-atag-border p-1.5 fixed bottom-0 left-0 right-0 z-30 shadow-2xl no-print">
+<div class="max-w-md mx-auto grid grid-cols-3 gap-1">
+<button class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 bg-slate-900 text-atag-accent border border-atag-accent/40" id="nav-mob-cargas" onclick="mudarAba('cargas')">
+<i class="fa-solid fa-truck-fast text-xs"></i>
+<span>CARGAS</span>
+</button>
+<button class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-900" id="nav-mob-historico" onclick="mudarAba('historico')">
+<i class="fa-solid fa-clipboard-check text-xs"></i>
+<span>HISTÓRICO</span>
+</button>
+<button class="py-2 rounded-xl font-bold text-[10px] flex flex-col items-center gap-0.5 text-gray-400 hover:bg-slate-900" id="nav-mob-transp" onclick="mudarAba('transp')">
+<i class="fa-solid fa-address-book text-xs"></i>
+<span>TRANSP.</span>
+</button>
+</div>
+</footer>
+<!-- MODAL RELATÓRIO A4 -->
+<div class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[999] hidden flex flex-col items-center justify-start p-2 sm:p-6 overflow-y-auto" id="modal-relatorio-a4">
+<div class="w-full max-w-4xl bg-slate-900 border border-slate-700 rounded-xl p-4 shadow-2xl mb-4 flex justify-between items-center no-print flex-wrap gap-2">
+<h3 class="text-sm font-black text-white uppercase">
+<i class="fa-solid fa-file-pdf text-atag-accent mr-2"></i> Relatório A4
             </h3>
-
-            <div class="flex items-center gap-2 flex-wrap">
-                <select id="filtro-relatorio-filial" onchange="atualizarVisualizacaoRelatorioA4()" class="bg-slate-800 text-white text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 font-bold">
-                    <option value="TODAS">Todas as Filiais</option>
-                    <option value="09.253.819/0001-35">Matriz (Dourados)</option>
-                    <option value="09.253.819/0002-16">Filial (Campo Grande)</option>
-                </select>
-
-                <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs">
-                    <span class="text-[10px] font-bold text-gray-400 uppercase px-1">De:</span>
-                    <input type="date" id="filtro-relatorio-data-inicio" onchange="atualizarVisualizacaoRelatorioA4()" class="bg-slate-900 text-white text-[11px] p-1 rounded border border-slate-700">
-                    <span class="text-[10px] font-bold text-gray-400 uppercase px-1">Até:</span>
-                    <input type="date" id="filtro-relatorio-data-fim" onchange="atualizarVisualizacaoRelatorioA4()" class="bg-slate-900 text-white text-[11px] p-1 rounded border border-slate-700">
-                    <button onclick="limparFiltroDataRelatorio()" class="text-gray-400 hover:text-white px-1" title="Limpar datas">
-                        <i class="fa-solid fa-eraser text-xs"></i>
-                    </button>
-                </div>
-
-                <button onclick="window.print()" class="bg-atag-red hover:bg-atag-redDark text-white px-4 py-1.5 rounded-lg text-xs font-extrabold uppercase shadow flex items-center gap-1.5">
-                    <i class="fa-solid fa-print"></i> Imprimir / PDF
+<div class="flex items-center gap-2 flex-wrap">
+<select class="bg-slate-800 text-white text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 font-bold" id="filtro-relatorio-filial" onchange="atualizarVisualizacaoRelatorioA4()">
+<option value="TODAS">Todas as Filiais</option>
+<option value="09.253.819/0001-35">Matriz (Dourados)</option>
+<option value="09.253.819/0002-16">Filial (Campo Grande)</option>
+</select>
+<div class="flex items-center gap-1 bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs">
+<span class="text-[10px] font-bold text-gray-400 uppercase px-1">De:</span>
+<input class="bg-slate-900 text-white text-[11px] p-1 rounded border border-slate-700" id="filtro-relatorio-data-inicio" onchange="atualizarVisualizacaoRelatorioA4()" type="date"/>
+<span class="text-[10px] font-bold text-gray-400 uppercase px-1">Até:</span>
+<input class="bg-slate-900 text-white text-[11px] p-1 rounded border border-slate-700" id="filtro-relatorio-data-fim" onchange="atualizarVisualizacaoRelatorioA4()" type="date"/>
+<button class="text-gray-400 hover:text-white px-1" onclick="limparFiltroDataRelatorio()" title="Limpar datas">
+<i class="fa-solid fa-eraser text-xs"></i>
+</button>
+</div>
+<button class="bg-atag-red hover:bg-atag-redDark text-white px-4 py-1.5 rounded-lg text-xs font-extrabold uppercase shadow flex items-center gap-1.5" onclick="window.print()">
+<i class="fa-solid fa-print"></i> Imprimir / PDF
                 </button>
-                <button onclick="fecharRelatorioA4()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold uppercase">
-                    <i class="fa-solid fa-xmark"></i> Fechar
+<button class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold uppercase" onclick="fecharRelatorioA4()">
+<i class="fa-solid fa-xmark"></i> Fechar
                 </button>
-            </div>
-        </div>
-
-        <div id="relatorio-a4-container" class="w-[210mm] min-h-[297mm] bg-white text-slate-900 p-[10mm_15mm_10mm_15mm] shadow-2xl rounded-none flex flex-col justify-between font-sans relative">
-            <div id="relatorio-a4-conteudo"></div>
-        </div>
-    </div>
-
-    <!-- MODAL IMPORTAÇÃO EM LOTE -->
-    <div id="modal-import-lote" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="glass-card border border-slate-700 rounded-2xl w-full max-w-lg p-5 shadow-2xl flex flex-col gap-4 bg-slate-900 text-white">
-            <div class="flex justify-between items-center border-b border-slate-700 pb-2.5">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-atag-accent flex items-center gap-2">
-                    <i class="fa-solid fa-list-check"></i> Importar Lote (NF + Fornecedor)
+</div>
+</div>
+<div class="w-[210mm] min-h-[297mm] bg-white text-slate-900 p-[10mm_15mm_10mm_15mm] shadow-2xl rounded-none flex flex-col justify-between font-sans relative" id="relatorio-a4-container">
+<div id="relatorio-a4-conteudo"></div>
+</div>
+</div>
+<!-- MODAL IMPORTAÇÃO EM LOTE -->
+<div class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" id="modal-import-lote">
+<div class="glass-card border border-slate-700 rounded-2xl w-full max-w-lg p-5 shadow-2xl flex flex-col gap-4 bg-slate-900 text-white">
+<div class="flex justify-between items-center border-b border-slate-700 pb-2.5">
+<h3 class="text-xs font-bold uppercase tracking-wider text-atag-accent flex items-center gap-2">
+<i class="fa-solid fa-list-check"></i> Importar Lote (NF + Fornecedor)
                 </h3>
-                <button onclick="fecharModalImportacaoLote()" class="text-gray-400 hover:text-white">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <div class="flex flex-col gap-3">
-                <div class="bg-amber-500/10 border border-amber-500/30 p-2.5 rounded-xl text-[11px] text-amber-300 flex items-start gap-2">
-                    <i class="fa-solid fa-triangle-exclamation text-amber-400 text-sm mt-0.5 shrink-0"></i>
-                    <div>
-                        <strong class="block uppercase font-black text-amber-400 mb-0.5">Aviso: Importação Completa por Filial</strong>
+<button class="text-gray-400 hover:text-white" onclick="fecharModalImportacaoLote()">
+<i class="fa-solid fa-xmark text-lg"></i>
+</button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-amber-500/10 border border-amber-500/30 p-2.5 rounded-xl text-[11px] text-amber-300 flex items-start gap-2">
+<i class="fa-solid fa-triangle-exclamation text-amber-400 text-sm mt-0.5 shrink-0"></i>
+<div>
+<strong class="block uppercase font-black text-amber-400 mb-0.5">Aviso: Importação Completa por Filial</strong>
                         Cole o lote completo de notas em aberto da filial selecionada. Notas que não aparecerem no lote serão marcadas como <b>Entregues</b> com a data de hoje.
                     </div>
-                </div>
-
-                <div>
-                    <label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Filial Destinatária *</label>
-                    <select id="select-lote-cnpj" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs font-bold text-atag-accent">
-                        <option value="09.253.819/0001-35">Matriz (Dourados) - 09.253.819/0001-35</option>
-                        <option value="09.253.819/0002-16">Filial (Campo Grande) - 09.253.819/0002-16</option>
-                    </select>
-                </div>
-
-                <div class="flex flex-col gap-1">
-                    <label class="text-[10px] font-bold text-gray-400 uppercase">Cole os dados (NF e Fornecedor separados por TAB, ponto e vírgula ou espaço):</label>
-                    <textarea id="textarea-lote-nfs" rows="6" placeholder="Ex:&#10;105432&#9;SCHADEK&#10;105433&#9;NGK&#10;105434&#9;BOSCH" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white font-mono placeholder-gray-600 resize-none"></textarea>
-                </div>
-            </div>
-
-            <div class="flex gap-2 pt-2 border-t border-slate-800">
-                <button onclick="fecharModalImportacaoLote()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-gray-300 py-2.5 rounded-xl text-xs font-bold uppercase">Cancelar</button>
-                <button onclick="processarImportacaoLote()" class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 py-2.5 rounded-xl text-xs font-black uppercase shadow">Processar Lote</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- TOAST -->
-    <div id="toast-copia" class="fixed bottom-16 lg:bottom-6 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-2xl z-[80] hidden transition-all">
+</div>
+<div>
+<label class="text-[10px] font-bold text-gray-400 uppercase block mb-1">Filial Destinatária *</label>
+<select class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs font-bold text-atag-accent" id="select-lote-cnpj">
+<option value="09.253.819/0001-35">Matriz (Dourados) - 09.253.819/0001-35</option>
+<option value="09.253.819/0002-16">Filial (Campo Grande) - 09.253.819/0002-16</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[10px] font-bold text-gray-400 uppercase">Cole os dados (NF e Fornecedor separados por TAB, ponto e vírgula ou espaço):</label>
+<textarea class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white font-mono placeholder-gray-600 resize-none" id="textarea-lote-nfs" placeholder="Ex:
+105432	SCHADEK
+105433	NGK
+105434	BOSCH" rows="6"></textarea>
+</div>
+</div>
+<div class="flex gap-2 pt-2 border-t border-slate-800">
+<button class="flex-1 bg-slate-800 hover:bg-slate-700 text-gray-300 py-2.5 rounded-xl text-xs font-bold uppercase" onclick="fecharModalImportacaoLote()">Cancelar</button>
+<button class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 py-2.5 rounded-xl text-xs font-black uppercase shadow" onclick="processarImportacaoLote()">Processar Lote</button>
+</div>
+</div>
+</div>
+<!-- TOAST -->
+<div class="fixed bottom-16 lg:bottom-6 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-2xl z-[80] hidden transition-all" id="toast-copia">
         Copiado com sucesso! ✓
     </div>
-
-    <script>
+<script>
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzQDDnTJjPoOSnEOT97bOazZURRjXWGk_VXAwwaNlzA3bP5lEKJ8FqJjiAe45ZM0zhQ/exec";
         const LOTE_RENDER = 50;
 
@@ -2396,5 +2983,294 @@
         window.addEventListener("load", iniciarFollowUp);
         setTimeout(iniciarFollowUp, 150);
     </script>
+
+<script id="atag-operational-dashboard-layer">
+(function(){
+  if(window.__atagPriorityLayerInstalled)return;
+  const originalRender=window.renderizarCargas;
+  if(typeof originalRender!=="function")return;
+  window.__atagPriorityLayerInstalled=true;
+  const delivered=item=>{const s=String(item.status||item["Entregue? (checkbox)"]||"").toUpperCase();return s==="TRUE"||s==="SIM"||s==="ENTREGUE";};
+  const hasDate=item=>String(item.previsao||item["Previsão Entrega"]||item["Previsao Entrega"]||item["Previsão"]||item["Previsao"]||"").trim()!=="";
+  function updateDashboard(){
+    if(typeof baseCargas==="undefined"||!Array.isArray(baseCargas))return;
+    let urgent=0,missing=0,normal=0,done=0;
+    baseCargas.forEach(item=>{
+      if(delivered(item)){done++;return;}
+      if(typeof estaAtrasada==="function"&&estaAtrasada(item)){urgent++;return;}
+      if(!hasDate(item)){missing++;return;}
+      normal++;
+    });
+    const values={"atag-kpi-atrasadas":urgent,"atag-kpi-sem-prev":missing,"atag-kpi-transito":normal,"atag-kpi-entregues":done};
+    Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value);});
+  }
+  function makeSection(kind,title,nodes){
+    const section=document.createElement("section");section.className="atag-priority-section";section.dataset.kind=kind;
+    const heading=document.createElement("div");heading.className="atag-priority-title";
+    const label=document.createElement("strong");label.textContent=title;
+    const count=document.createElement("span");count.textContent=String(nodes.length);
+    heading.append(label,count);section.appendChild(heading);
+    if(nodes.length)nodes.forEach(node=>section.appendChild(node));
+    else{const empty=document.createElement("div");empty.className="atag-priority-empty";empty.textContent=kind==="urgent"?"Nenhuma carga atrasada ou pendente na lista atual.":kind==="missing"?"Nenhuma carga sem previsão na lista atual.":"Nenhuma carga em acompanhamento nesta lista.";section.appendChild(empty);}
+    return section;
+  }
+  window.renderizarCargas=function(){
+    originalRender.apply(this,arguments);
+    updateDashboard();
+    const list=document.getElementById("lista-cargas");
+    const grouping=document.getElementById("select-agrupamento");
+    const status=document.getElementById("select-filtro-status");
+    if(!list||!grouping||grouping.value!=="NENHUM"||(status&&status.value==="SEM_DADOS"))return;
+    const cards=Array.from(list.children).filter(node=>node.classList&&node.classList.contains("border-l-4"));
+    if(!cards.length)return;
+    const urgent=[],missing=[],normal=[];
+    cards.forEach(card=>{
+      if(card.classList.contains("border-l-atag-red")){urgent.push(card);return;}
+      const date=card.querySelector('input[type="date"]');
+      if(date&&!date.value){missing.push(card);return;}
+      normal.push(card);
+    });
+    list.replaceChildren(
+      makeSection("urgent","Prioridade 1 · Atrasadas e pendentes",urgent),
+      makeSection("missing","Prioridade 2 · Sem previsão de entrega",missing),
+      makeSection("normal","Acompanhamento normal",normal)
+    );
+  };
+  function collapseFormOnEntry(){
+    const body=document.getElementById("corpo-formulario");
+    const form=document.getElementById("coluna-formulario");
+    if(!body||!form)return;
+    /* Estado inicial visual explícito: recolhido sem depender de classe responsiva antiga. */
+    if(!body.classList.contains("hidden")){
+      if(typeof window.alternarFormulario==="function")window.alternarFormulario();
+      else body.classList.add("hidden");
+    }
+    form.classList.add("atag-form-collapsed");
+  }
+  function syncFormState(){
+    const body=document.getElementById("corpo-formulario");
+    const form=document.getElementById("coluna-formulario");
+    if(body&&form)form.classList.toggle("atag-form-collapsed",body.classList.contains("hidden"));
+  }
+  function initialize(){
+    collapseFormOnEntry();
+    updateDashboard();
+    if(typeof window.renderizarCargas==="function")window.renderizarCargas();
+    const body=document.getElementById("corpo-formulario");
+    if(body){
+      new MutationObserver(syncFormState).observe(body,{attributes:true,attributeFilter:["class"]});
+    }
+    /* Edição mantém o formulário original e conduz o foco até ele sem alterar os dados. */
+    if(typeof window.prepararEdicao==="function"&&!window.__atagEditScrollPatched){
+      const originalEdit=window.prepararEdicao;
+      window.prepararEdicao=function(){
+        const result=originalEdit.apply(this,arguments);
+        requestAnimationFrame(()=>{
+          syncFormState();
+          const form=document.getElementById("coluna-formulario");
+          if(form)form.scrollIntoView({behavior:"smooth",block:"start"});
+        });
+        return result;
+      };
+      window.__atagEditScrollPatched=true;
+    }
+    const list=document.getElementById("lista-cargas");
+    if(list)new MutationObserver(()=>updateDashboard()).observe(list,{childList:true,subtree:false});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialize,{once:true});else initialize();
+})();
+</script>
+<script id="atag-v4-table-mode">
+(function(){
+  function syncMode(){
+    try{document.body.classList.toggle("atag-table-mode",!!modoCompacto);}
+    catch(_){document.body.classList.remove("atag-table-mode");}
+  }
+  document.addEventListener("click",function(ev){
+    if(ev.target.closest("#btn-modo-densidade")) requestAnimationFrame(syncMode);
+  });
+  document.addEventListener("DOMContentLoaded",syncMode,{once:true});
+  window.addEventListener("load",syncMode,{once:true});
+})();
+</script>
+
+<script id="atag-v5-date-and-density">
+(function(){
+  const $=(sel,root=document)=>root.querySelector(sel);
+  function isoToBR(value){
+    const s=String(value||"").trim();
+    if(!s)return "";
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)){const [y,m,d]=s.split("-");return `${d}/${m}/${y}`;}
+    if(/^\d{2}\/\d{2}\/\d{4}$/.test(s))return s;
+    return s;
+  }
+  function brToISO(value){
+    const s=String(value||"").trim();
+    if(!s)return "";
+    let d,m,y;
+    if(/^\d{2}\/\d{2}\/\d{4}$/.test(s)){[d,m,y]=s.split("/").map(Number);}
+    else if(/^\d{4}-\d{2}-\d{2}$/.test(s)){[y,m,d]=s.split("-").map(Number);}
+    else return null;
+    const date=new Date(y,m-1,d);
+    if(date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)return null;
+    return `${String(y).padStart(4,"0")}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  }
+  function maskDate(value){
+    const digits=String(value||"").replace(/\D/g,"").slice(0,8);
+    if(digits.length<=2)return digits;
+    if(digits.length<=4)return digits.slice(0,2)+"/"+digits.slice(2);
+    return digits.slice(0,2)+"/"+digits.slice(2,4)+"/"+digits.slice(4);
+  }
+  window.salvarDataInline=function(input,id){
+    const raw=input.value.trim();
+    if(!raw){
+      input.dataset.original="";
+      if(typeof window.salvarEdicaoRapida==="function")window.salvarEdicaoRapida(id,"previsao","");
+      return;
+    }
+    const iso=brToISO(raw);
+    if(!iso){
+      input.value=input.dataset.original||"";
+      if(typeof window.mostrarToast==="function")window.mostrarToast("Data incompleta ou inválida. Use DD/MM/AAAA.");
+      return;
+    }
+    input.value=isoToBR(iso);
+    input.dataset.original=input.value;
+    if(typeof window.salvarEdicaoRapida==="function")window.salvarEdicaoRapida(id,"previsao",iso);
+  };
+  function upgradeDateFields(root){
+    (root||document).querySelectorAll('#lista-cargas input[type="date"][onchange*="salvarEdicaoRapida"]').forEach(input=>{
+      if(input.dataset.atagDateReady==="1")return;
+      const handler=input.getAttribute("onchange")||"";
+      const match=handler.match(/salvarEdicaoRapida\('([^']+)'/);
+      if(!match)return;
+      const id=match[1];
+      const iso=input.value;
+      input.type="text";
+      input.value=isoToBR(iso);
+      input.placeholder="DD/MM/AAAA";
+      input.inputMode="numeric";
+      input.maxLength=10;
+      input.autocomplete="off";
+      input.dataset.original=input.value;
+      input.dataset.atagDateReady="1";
+      input.classList.add("atag-inline-date");
+      input.removeAttribute("onchange");
+      input.setAttribute("oninput","this.value=("+maskDate.toString()+")(this.value)");
+      input.addEventListener("blur",()=>window.salvarDataInline(input,id));
+      input.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();input.blur();}});
+      input.setAttribute("aria-label","Previsão de entrega. Digite dia, mês e ano.");
+    });
+  }
+  function syncDensity(){
+    if(typeof modoCompacto!=="undefined"){
+      modoCompacto=true;
+      document.body.classList.add("atag-table-mode");
+      const icon=$("#icon-densidade"),label=$("#texto-densidade");
+      if(icon)icon.className="fa-solid fa-grip";
+      if(label)label.textContent="Cards";
+      if(typeof window.renderizarCargas==="function")window.renderizarCargas();
+    }
+  }
+  function start(){
+    syncDensity();
+    const list=$("#lista-cargas");
+    if(list){
+      upgradeDateFields(list);
+      new MutationObserver(records=>{
+        for(const record of records){
+          record.addedNodes.forEach(node=>{
+            if(node.nodeType===1)upgradeDateFields(node);
+          });
+        }
+      }).observe(list,{childList:true,subtree:true});
+    }
+    document.addEventListener("click",ev=>{
+      if(ev.target.closest("#btn-modo-densidade")){
+        requestAnimationFrame(()=>{
+          document.body.classList.toggle("atag-table-mode",!!modoCompacto);
+          const icon=$("#icon-densidade"),label=$("#texto-densidade");
+          if(icon)icon.className=modoCompacto?"fa-solid fa-grip":"fa-solid fa-table-list";
+          if(label)label.textContent=modoCompacto?"Cards":"Compacto";
+          upgradeDateFields(document);
+        });
+      }
+    });
+    /* Corrige o alinhamento após a abertura/fechamento do formulário. */
+    const form=$("#corpo-formulario");
+    if(form)new MutationObserver(()=>form.classList.toggle("atag-form-open",!form.classList.contains("hidden"))).observe(form,{attributes:true,attributeFilter:["class"]});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
+
+<script id="atag-v8-priority-and-table-layer">
+(function(){
+  if(window.__atagV8Installed)return;
+  window.__atagV8Installed=true;
+  const originalRender=window.renderizarCargas;
+  function addTableHeader(section){
+    if(!document.body.classList.contains("atag-table-mode"))return;
+    if(section.querySelector(":scope > .atag-table-head"))return;
+    const head=document.createElement("div");
+    head.className="atag-table-head";
+    ["NF / FILIAL / FORNECEDOR","TRANSPORTADORA","PREVISÃO","OBSERVAÇÃO","AÇÕES"].forEach(label=>{
+      const cell=document.createElement("span");cell.textContent=label;head.appendChild(cell);
+    });
+    const title=section.querySelector(":scope > .atag-priority-title");
+    if(title)title.after(head);else section.prepend(head);
+  }
+  function decorateSections(){
+    const list=document.getElementById("lista-cargas");
+    if(!list)return;
+    list.querySelectorAll(":scope > .atag-priority-section").forEach((section,index)=>{
+      const title=section.querySelector(":scope > .atag-priority-title");
+      if(!title)return;
+      title.setAttribute("role","button");
+      title.setAttribute("tabindex","0");
+      title.setAttribute("aria-expanded",String(!section.classList.contains("is-collapsed")));
+      let chevron=title.querySelector(".atag-section-chevron");
+      if(!chevron){chevron=document.createElement("i");chevron.className="fa-solid fa-chevron-down atag-section-chevron";chevron.setAttribute("aria-hidden","true");title.appendChild(chevron);}
+      /* Acompanhamento normal inicia recolhido; demais prioridades permanecem visíveis. */
+      if(index===2&&!section.dataset.userToggled)section.classList.add("is-collapsed");
+      addTableHeader(section);
+    });
+  }
+  function toggleSection(title){
+    const section=title.closest(".atag-priority-section");
+    if(!section)return;
+    section.classList.toggle("is-collapsed");
+    section.dataset.userToggled="1";
+    title.setAttribute("aria-expanded",String(!section.classList.contains("is-collapsed")));
+  }
+  document.addEventListener("click",ev=>{
+    const title=ev.target.closest(".atag-priority-title");
+    if(title)toggleSection(title);
+  });
+  document.addEventListener("keydown",ev=>{
+    const title=ev.target.closest(".atag-priority-title");
+    if(title&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();toggleSection(title);}
+  });
+  function start(){
+    document.body.classList.add("atag-table-mode");
+    decorateSections();
+    const list=document.getElementById("lista-cargas");
+    if(list)new MutationObserver(()=>decorateSections()).observe(list,{childList:true,subtree:true});
+    const modeButton=document.getElementById("btn-modo-densidade");
+    if(modeButton)modeButton.addEventListener("click",()=>requestAnimationFrame(()=>{
+      document.body.classList.toggle("atag-table-mode",!!modoCompacto);
+      decorateSections();
+    }));
+  }
+  if(typeof originalRender==="function"){
+    window.renderizarCargas=function(){
+      const result=originalRender.apply(this,arguments);
+      requestAnimationFrame(decorateSections);
+      return result;
+    };
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
 </body>
 </html>
